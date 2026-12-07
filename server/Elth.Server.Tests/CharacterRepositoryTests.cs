@@ -137,6 +137,22 @@ public sealed class CharacterRepositoryTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task ZoneSpawnsTheStoredCharacterAtItsSavedPosition()
+    {
+        var id = await CreateAsync();
+        var loaded = (await Repo.GetAsync(id))!;
+        await Repo.SaveAsync(loaded with { Character = loaded.Character with { PosX = 4f, PosY = 5f, PosZ = -6f } });
+
+        var spawn = await new Elth.Zone.DbCharacterSource(Repo, "zone_01").LoadForAccount(_accountId);
+        Assert.NotNull(spawn);
+        Assert.Equal((id, 4f, 5f, -6f), (spawn.CharacterId, spawn.X, spawn.Y, spawn.Z));
+
+        // No character of this account in another zone, and no character for an unknown account.
+        Assert.Null(await new Elth.Zone.DbCharacterSource(Repo, "zone_02").LoadForAccount(_accountId));
+        Assert.Null(await new Elth.Zone.DbCharacterSource(Repo, "zone_01").LoadForAccount(long.MaxValue));
+    }
+
+    [DbFact]
     public async Task MissingCharacterReturnsNull() =>
         Assert.Null(await Repo.GetAsync(long.MaxValue));
 }

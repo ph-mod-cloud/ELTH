@@ -48,6 +48,23 @@ public sealed class CharacterRepository(NpgsqlDataSource db)
         return (long)(await cmd.ExecuteScalarAsync(ct))!;
     }
 
+    /// <summary>The account's character in this zone (lowest id if several), without skills; null if none.</summary>
+    public async Task<CharacterRecord?> FindInZoneAsync(long accountId, string zoneId, CancellationToken ct = default)
+    {
+        await using var cmd = db.CreateCommand(
+            $"SELECT {Columns} FROM \"character\" WHERE account_id = $1 AND zone_id = $2 ORDER BY id LIMIT 1");
+        cmd.Parameters.Add(new() { Value = accountId });
+        cmd.Parameters.Add(new() { Value = zoneId });
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        return await r.ReadAsync(ct) ? Read(r) : null;
+    }
+
+    private static CharacterRecord Read(NpgsqlDataReader r) => new(
+        r.GetInt64(0), r.GetInt64(1), r.GetString(2), r.GetString(3), r.GetString(4),
+        r.GetInt32(5), r.GetInt64(6), r.GetInt32(7), r.GetInt32(8),
+        r.GetString(9), r.GetFloat(10), r.GetFloat(11), r.GetFloat(12),
+        r.GetInt64(13), r.GetFieldValue<DateTimeOffset>(14));
+
     public async Task<CharacterState?> GetAsync(long id, CancellationToken ct = default)
     {
         await using var conn = await db.OpenConnectionAsync(ct);
@@ -58,11 +75,7 @@ public sealed class CharacterRepository(NpgsqlDataSource db)
             cmd.Parameters.Add(new() { Value = id });
             await using var r = await cmd.ExecuteReaderAsync(ct);
             if (!await r.ReadAsync(ct)) return null;
-            character = new CharacterRecord(
-                r.GetInt64(0), r.GetInt64(1), r.GetString(2), r.GetString(3), r.GetString(4),
-                r.GetInt32(5), r.GetInt64(6), r.GetInt32(7), r.GetInt32(8),
-                r.GetString(9), r.GetFloat(10), r.GetFloat(11), r.GetFloat(12),
-                r.GetInt64(13), r.GetFieldValue<DateTimeOffset>(14));
+            character = Read(r);
         }
 
         var skills = new List<CharacterSkillRecord>();
