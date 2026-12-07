@@ -187,6 +187,7 @@ public partial class Main : Node3D
             AlbedoColor = color,
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
             BillboardMode = BaseMaterial3D.BillboardModeEnum.Enabled,
+            BillboardKeepScale = true,   // without this the billboard drops the fill's HP scale
             NoDepthTest = true,
         },
     };
@@ -439,7 +440,8 @@ public partial class Main : Node3D
             {
                 _tickAccumulator -= Movement.TickSeconds;
                 var dir = ReadDirection();
-                if (dir != Vector2.Zero) _autoAttack = false;   // moving by hand cancels auto-attack
+                if (dir != Vector2.Zero || (_avatars.TryGetValue(_myEntityId, out var self) && self.Hp <= 0))
+                    _autoAttack = false;   // moving by hand or dying cancels auto-attack
                 else if (_autoAttack) dir = AutoAttack();
                 _prevPredicted = new Vector2(_prediction.X, _prediction.Z);
                 Send(_prediction.Apply(dir.X, dir.Y), DeliveryMethod.Sequenced);
