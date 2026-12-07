@@ -33,7 +33,7 @@ Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلم
 
 ## Progression rules to protect in code
 
-- Keep six separate stored values: Character Level, JP, Skill Points, Skill Level, Companion Level, Companion Evolution Stage. No field, function or UI may merge or derive one from another.
+- Keep seven separate stored values: Character Level, JP, Skill Points, Skill Level, Companion Level, Companion Evolution Stage, Companion Enhancement (D13). No field, function or UI may merge or derive one from another.
 - Evolving a companion never changes its Companion Level. Leveling a companion never triggers evolution.
 
 ## Mandatory AI rules (from the owner, do not edit)
@@ -78,6 +78,8 @@ Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلم
 - (2026-12-06) Companion Level 120: final evolution (Stage 3), largest form, advanced skill tree with the best skills for its category, type and orientation.
 - (2026-12-06) Every remaining proposal in docs/ELTH_DESIGN.md is approved as the working baseline (decision D8), using the recommended option of each open decision. Names stay placeholders until the owner names them.
 - The owner's progression structure is inspired by an existing game: borrow the structural idea only, never names, art, story or content.
+- (2026-12-07) D9: every specialization, sub-specialization and Sovereign specialization has its own active and passive skills.
+- (2026-12-07) D10 to D13: the owner adopted the reference game's whole system (structure and mechanics). `docs/INSPIRATION_MAP.md` is approved and overrides older design text where they differ: a companion specialization per race with 1 sub-specialization, 6 companion rarity tiers, card + fight + chance taming with card merging, companion fusion (Companion Enhancement is a seventh stored value). Names, content and numbers stay ELTH's own.
 
 ## Working conventions
 

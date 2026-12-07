@@ -2,7 +2,9 @@
 
 > On 2026-12-07 the owner shared a description of the reference game (the existing game whose structure inspired ELTH, already noted in CLAUDE.md) and asked that ELTH take inspiration from its whole system.
 >
-> **Rule:** ELTH borrows structure and mechanics only. Names, races, classes, creatures, cities, art, story and numbers from the reference stay out of ELTH. Everything new here is **[PROPOSAL – needs owner approval]**. Where an idea conflicts with an **[APPROVED]** item, it is listed as a decision (section 3) and nothing changes until the owner chooses.
+> **Rule:** ELTH borrows structure and mechanics only. Names, races, classes, creatures, cities, art, story and numbers from the reference stay out of ELTH. Everything new here is **[APPROVED]**. Where an idea conflicts with an **[APPROVED]** item, it is listed as a decision (section 3) and nothing changes until the owner chooses.
+
+> **Owner decision (2026-12-07):** adopt the whole system, with no conflicts left: every row below is **[APPROVED]** and, where it differs from older text in `ELTH_DESIGN.md`, this file wins. Decisions D10 to D13 are resolved in favour of the reference structure (see section 3 and `docs/decisions/`). Only names, content and numbers stay original.
 
 ## 1. Systems in the reference and how ELTH maps them
 
@@ -32,11 +34,44 @@
 
 Names of races, classes, cities, NPCs, creatures, items and skills; creature designs; numbers (success rates, buff values); story and lore; art and UI. ELTH's creatures stay original mythical companions with their own identity (AI rules 6 and 13).
 
-## 3. Decisions for the owner
+## 3. Decisions (resolved by the owner, 2026-12-07)
 
-| # | Decision | Options | Recommended | Why |
-|---|---|---|---|---|
-| D10 | Class structure per race | **A:** keep the approved template (3 specs, Tamer under Hunter, every race covers all 6 roles). **B:** reference structure: one companion specialization per race at Level 10, races cover different roles, still 2 sub-specs each. | **B** | It is what the owner asked for and makes races feel truly different; the Tamer rules (50/50 budget, no faster swaps) still apply to all three companion specs. Requires redoing section 2.2 and the Race A kits. |
-| D11 | Companion rarity tiers | 5 tiers (approved) / 6 tiers like the reference | **5 tiers** | A sixth tier adds content cost without a new play pattern; the "special" tier can be a flag on T5. |
-| D12 | Taming model | **A:** progress-based (approved) plus taming cards as the method. **B:** reference chance model with cards and merged cards. | **A** | Keeps the approved visible progress (no pure luck) while adding the card, the fight and card merging from the reference. |
-| D13 | Companion fusion that resets level | Leave out / Add | **Leave out** | It would add a seventh progression value and break "no new player-facing progression value" (approved). |
+| # | Decision | Result |
+|---|---|---|
+| D10 | Class structure per race | Reference structure: one companion specialization per race at Level 10 with **1** sub-specialization; combat specializations keep 2; roles spread across races. |
+| D11 | Companion rarity tiers | **6 tiers** (T1 to T6). |
+| D12 | Taming model | **Card, fight and success chance**, with card merging. Replaces progress-based taming. |
+| D13 | Companion fusion | **Added**: enhancement +1 per fusion, Companion Level resets to 1, Evolution Stage unchanged. Companion Enhancement is a seventh stored value, approved by the owner. |
+
+## 4. Class tree per race (placeholders)
+
+| Race | Specialization (L10 + JP10) | Sub-specializations (L60 + JP50) |
+|---|---|---|
+| **Race A** (light; water, earth; defense and healing) | A1 Guardian-type: best defender, self-heal, block, taunt (spear, sword 1H/2H, shield with mace) | A1a offensive knight (Warrior); A1b shield wall (Tank) |
+| | A2 Healer-type: main healer, heal, revive, some attack and drain (mace 2H or mace and shield; staff in groups) | A2a team doctor (Support/Healer, weak attack); A2b battle sage (offensive magic plus extra heals: Mage) |
+| | A3 Companion-type: protects and heals the companion, tames more (sword 1H with heavy armor, sword 2H, mace 2H) | A3a companion master (Tamer) |
+| **Race B** (neutral; four elements; balanced) | B1 Fighter-type: high damage, strong attack and defense (longbow or axe 1H/2H) | B1a steel frontliner (Warrior, can replace a tank); B1b long-range archer (Assassin/Ranger) |
+| | B2 Hybrid-type: high physical and magic attack, low physical defense, light healing (axe 2H, staff) | B2a defensive buffer (Tank, party buffs); B2b duelist (Warrior: heals, buffs, magic, control) |
+| | B3 Beast-type: grows both player and companion; can fuse with the companion into one body (axe 2H, dual axes) | B3a beast lord (Tamer) |
+| **Race C** (shadow; fire, air; evasion) | C1 Skirmisher-type: very evasive, fast light hits (crossbow, dual swords, dagger) | C1a stealth assassin (Assassin/Ranger, dual daggers, stealth); C1b crossbow stalker (Assassin/Ranger, ranged, fast movement) |
+| | C2 Sorcerer-type: several skill trees, drain and weaken (staff 2H, dagger) | C2a dark nuker (Mage, strongest single spell, weak physical defense); C2b breaker (Mage: magic attacks, magic traps, strong buffs) |
+| | C3 Nightmare-type: commands and charges the companion (dagger with shield) | C3a wilds lord (Tamer) |
+
+Every sub-specialization has a Sovereign version at Level 150 (D4). Each specialization keeps its own actives and passives (D9).
+
+## 5. Starter numbers (ELTH's own, for balancing)
+
+| System | Starter rule |
+|---|---|
+| Taming chance | Base by tier: T1 65%, T2 45%, T3 20%, T4 8%, T5 4%, T6 2%. Each taming skill rank above 1 multiplies by 1.03; each card level above +1 multiplies by 1.05; Tamer ×1.3 (approved advantage). Capped at 95%. Server-side roll. |
+| Taming fight | The creature turns hostile when the skill is used; the player must defeat it within 60 s; losing or leaving consumes the card. |
+| Card merge | Two cards of the same species and level, +N, become one card of +N+1; maximum +10. |
+| Fusion | Consumes a companion of the same species; enhancement +1 (max +10), each +1 adds 4% to all companion stats; Companion Level and XP reset to 1 and 0. |
+| Unit skill | One aura per species that buffs the companion and its owner while summoned; counts toward the passive caps. |
+| Pocket bonus | A small owner stat bonus while the companion is in the loadout: unlocks at Companion Level 40, grows at 90; at most +5% per stat. |
+| Companion gear | Weapon and armor slots by companion style (physical, magic, ranged); gems allowed. |
+| Mounts | Selected species gain "ride" at Companion Level 100. |
+| Care farm | A one-use farm card (3 or 7 days) levels a left companion over time; never above the owner's level or the stage cap. |
+| Guild | Creation fee 100,000 gold (sink); guild chat. |
+| Guild dungeons | Two copies per siege dungeon; one weekly siege window; owner guild sets a tax of 0 to 10%; anyone may enter. |
+| Auction | Buyout and bids; listing fee 1% plus the approved 5% sale tax; delivery to an auction storage box. |
