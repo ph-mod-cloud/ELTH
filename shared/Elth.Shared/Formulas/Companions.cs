@@ -34,7 +34,24 @@ public static class Companions
 /// </summary>
 public readonly record struct CompanionProgress(int Level, long Xp, int Stage)
 {
+    public const int MaxEnhancement = 10;
+    public const double StatPctPerEnhancement = 4;
+
     public static CompanionProgress New => new(1, 0, 1);
+
+    /// <summary>Companion Enhancement (D13): a seventh stored value, raised only by fusion.</summary>
+    public int Enhancement { get; init; }
+
+    /// <summary>Stat multiplier from enhancement: +4% per +1.</summary>
+    public double EnhancementStatMult => 1 + StatPctPerEnhancement / 100 * Enhancement;
+
+    /// <summary>
+    /// Fusion (D13): consumes another companion of the same species (checked by the caller), raises enhancement by 1
+    /// and resets Companion Level and XP. Evolution Stage is unchanged.
+    /// </summary>
+    public CompanionProgress Fuse() =>
+        Enhancement >= MaxEnhancement ? throw new InvalidOperationException("companion is at max enhancement")
+        : this with { Level = 1, Xp = 0, Enhancement = Enhancement + 1 };
 
     /// <summary>Adds XP; levels stop at the stage cap and at owner level + 5, XP keeps accumulating.</summary>
     public CompanionProgress AddXp(long amount, int ownerLevel)

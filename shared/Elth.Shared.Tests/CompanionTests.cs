@@ -50,4 +50,22 @@ public class CompanionTests
                 Assert.Equal(c.Level, c.Evolve(true, true).Level);
         }
     }
+
+    [Fact]
+    public void FusionRaisesEnhancementAndResetsLevelButKeepsStage()
+    {
+        var c = new CompanionProgress(90, 1234, 2) { Enhancement = 3 };
+        var fused = c.Fuse();
+        Assert.Equal((1, 0L, 2, 4), (fused.Level, fused.Xp, fused.Stage, fused.Enhancement));
+        Assert.Equal(1.16, fused.EnhancementStatMult, 6);
+        Assert.Throws<InvalidOperationException>(() => (c with { Enhancement = 10 }).Fuse());
+    }
+
+    [Fact]
+    public void LevelingAndEvolvingNeverChangeEnhancement()
+    {
+        var c = CompanionProgress.New.AddXp(1_000_000_000, 150) with { Enhancement = 2 };
+        Assert.Equal(2, c.AddXp(500, 150).Enhancement);
+        Assert.Equal(2, c.Evolve(true, true).Enhancement);
+    }
 }

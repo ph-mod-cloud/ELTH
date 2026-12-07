@@ -155,7 +155,7 @@ public sealed class ContentRegistry
         {
             var at = $"species '{sp.Id}'";
             if (sp.BaseStats.Total != 100) errors.Add($"{at}: base stat total must be 100 (budget), got {sp.BaseStats.Total}");
-            if (sp.RarityTier is < 1 or > 5) errors.Add($"{at}: rarityTier must be 1 to 5");
+            if (sp.RarityTier is < 1 or > 6) errors.Add($"{at}: rarityTier must be 1 to 6"); // D11: six tiers
             if (!sp.Stages.Select(s => s.StageIndex).SequenceEqual([1, 2, 3])) errors.Add($"{at}: stages must be exactly 1, 2, 3 in order");
             if (!sp.Passives.Select(p => p.Key).Order().SequenceEqual([PassiveKey.A, PassiveKey.B, PassiveKey.C]))
                 errors.Add($"{at}: passive pool must be exactly A, B, C");

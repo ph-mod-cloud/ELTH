@@ -1,59 +1,54 @@
 namespace Elth.Shared.Formulas;
 
-public enum MethodMatch { Preferred, Neutral, Disliked }
-
-/// <summary>Progress-based taming (docs/ELTH_DESIGN.md 2.7). Runs on the server only; the random source is injected.</summary>
+/// <summary>
+/// Card, fight and chance taming (D12; starter numbers in docs/INSPIRATION_MAP.md section 5).
+/// Runs on the server only; the random source is injected.
+/// </summary>
 public static class Taming
 {
-    public const double TamerMult = 1.3;
-    public const int AgitationLimit = 100;
+    public const double TamerMult = 1.3;               // approved Tamer advantage
+    public const double MaxChancePct = 95;
+    public const double SkillRankMult = 1.03;          // per taming skill rank above 1
+    public const double CardLevelMult = 1.05;          // per card level above +1
+    public const int MaxCardLevel = 10;
+    public const double FightTimeLimitSeconds = 60;
     public const int TamerLevelAllowance = 5;
 
-    /// <summary>Progress required by rarity tier T1-T5.</summary>
-    public static int ProgressRequired(int tier) => tier switch
+    /// <summary>Base success chance by companion rarity tier T1 to T6 (D11).</summary>
+    public static double BaseChancePct(int tier) => tier switch
     {
-        1 => 100, 2 => 150, 3 => 220, 4 => 300, 5 => 400,
+        1 => 65, 2 => 45, 3 => 20, 4 => 8, 5 => 4, 6 => 2,
         _ => throw new ArgumentOutOfRangeException(nameof(tier)),
     };
 
-    public static double MatchMult(MethodMatch m) => m switch
+    public static double ChancePct(int tier, int skillRank, int cardLevel, bool isTamer)
     {
-        MethodMatch.Preferred => 1.5, MethodMatch.Neutral => 1.0, _ => 0.5,
-    };
+        if (skillRank < 1) throw new ArgumentOutOfRangeException(nameof(skillRank));
+        if (cardLevel is < 1 or > MaxCardLevel) throw new ArgumentOutOfRangeException(nameof(cardLevel));
+        var chance = BaseChancePct(tier) * Math.Pow(SkillRankMult, skillRank - 1) * Math.Pow(CardLevelMult, cardLevel - 1)
+                     * (isTamer ? TamerMult : 1.0);
+        return Math.Min(chance, MaxChancePct);
+    }
 
-    public static int AgitationPerAttempt(MethodMatch m) => m switch
-    {
-        MethodMatch.Preferred => 8, MethodMatch.Neutral => 12, _ => 25,
-    };
-
-    public static double LevelFactor(int creatureLevel, int playerLevel) =>
-        Math.Clamp(1 - 0.05 * (creatureLevel - playerLevel), 0.25, 1.2);
+    /// <summary>Two cards of the same species and level +N merge into one card of +N+1.</summary>
+    public static int MergeCards(int levelA, int levelB) =>
+        levelA != levelB ? throw new InvalidOperationException("cards must have the same level")
+        : levelA >= MaxCardLevel ? throw new InvalidOperationException("card is at max level")
+        : levelA + 1;
 
     /// <summary>Level gate for level-gated creatures: player level >= creature level (Tamer: creature level - 5).</summary>
     public static bool MeetsLevelGate(int playerLevel, int creatureLevel, bool isTamer) =>
         playerLevel >= creatureLevel - (isTamer ? TamerLevelAllowance : 0);
 
-    /// <param name="conditionMod">1.0 normally, up to 1.25 under a bonus condition.</param>
-    public static double ProgressPerAttempt(double baseProgress, MethodMatch match, int creatureLevel, int playerLevel,
-        bool isTamer, double conditionMod, Random rng) =>
-        baseProgress * MatchMult(match) * LevelFactor(creatureLevel, playerLevel) * (isTamer ? TamerMult : 1.0)
-        * Math.Clamp(conditionMod, 1.0, 1.25) * (0.85 + 0.3 * rng.NextDouble());
+    /// <summary>
+    /// Ends a taming attempt. The card is consumed on every failure; on success it turns active.
+    /// The chance is rolled only when the player defeated the creature within the time limit.
+    /// </summary>
+    public static TamingOutcome Resolve(int tier, int skillRank, int cardLevel, bool isTamer,
+        bool creatureDefeated, double fightSeconds, Random rng) =>
+        !creatureDefeated || fightSeconds > FightTimeLimitSeconds ? TamingOutcome.FailedFight
+        : rng.NextDouble() * 100 < ChancePct(tier, skillRank, cardLevel, isTamer) ? TamingOutcome.Tamed
+        : TamingOutcome.FailedRoll;
 }
 
-public enum TamingOutcome { InProgress, Tamed, Fled }
-
-/// <summary>One player's taming state on one creature instance.</summary>
-public readonly record struct TamingState(double Progress, int Agitation, int Required)
-{
-    public static TamingState Start(int tier) => new(0, 0, Taming.ProgressRequired(tier));
-
-    public TamingOutcome Outcome =>
-        Progress >= Required ? TamingOutcome.Tamed
-        : Agitation >= Taming.AgitationLimit ? TamingOutcome.Fled
-        : TamingOutcome.InProgress;
-
-    public TamingState Attempt(double progressGain, MethodMatch match) =>
-        Outcome != TamingOutcome.InProgress
-            ? throw new InvalidOperationException("taming already ended")
-            : this with { Progress = Progress + progressGain, Agitation = Agitation + Taming.AgitationPerAttempt(match) };
-}
+public enum TamingOutcome { Tamed, FailedRoll, FailedFight }
