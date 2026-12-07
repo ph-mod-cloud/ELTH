@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 
-public class AuthTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+public class AuthTests(WebApplicationFactory<TokenService> factory) : IClassFixture<WebApplicationFactory<TokenService>>
 {
     const string Key = "test-signing-key-at-least-32-bytes-long!!";
 

@@ -3,6 +3,12 @@
   <ItemGroup>
     <ProjectReference Include="..\..\shared\Elth.Shared\Elth.Shared.csproj" />
     <ProjectReference Include="..\Elth.Persistence\Elth.Persistence.csproj" />
+    <!-- For TokenService only: one JWT format for issuing and checking. -->
+    <ProjectReference Include="..\Elth.Auth\Elth.Auth.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LiteNetLib" Version="2.1.5" />
   </ItemGroup>
 
   <PropertyGroup>

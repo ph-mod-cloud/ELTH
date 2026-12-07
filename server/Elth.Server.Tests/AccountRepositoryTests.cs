@@ -7,8 +7,8 @@ using Npgsql;
 namespace Elth.Server.Tests;
 
 /// <summary>Account storage against the local Docker database; skipped when it is not running.</summary>
-public sealed class AccountRepositoryTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>, IAsyncLifetime
+public sealed class AccountRepositoryTests(WebApplicationFactory<TokenService> factory)
+    : IClassFixture<WebApplicationFactory<TokenService>>, IAsyncLifetime
 {
     private readonly NpgsqlDataSource _db = NpgsqlDataSource.Create(DbFactAttribute.ConnectionString);
     private readonly string _tag = Guid.NewGuid().ToString("N");
