@@ -27,6 +27,11 @@ public sealed class ZoneServer : IDisposable
     public const float TickSeconds = 1f / TickRate;
     public const float MoveSpeed = 5f;                 // metres per second; starter value
     public const string ConnectionKey = "elth";
+    public const float CellSize = 32f;                 // interest grid: each player sees its cell and the 8 around it
+    public const int MaxInputsPerTick = 3;             // a 20 Hz client sends 1; more is flooding
+
+    /// <summary>Raised for suspicious input: (characterId, kind). The host writes these to audit_event.</summary>
+    public event Action<long, string>? Anomaly;
 
     sealed class Player(NetPeer peer, uint entityId, SpawnInfo spawn)
     {
@@ -37,6 +42,7 @@ public sealed class ZoneServer : IDisposable
         public int Hp = spawn.Hp, MaxHp = spawn.MaxHp;
         public MoveInput? LastInput;
         public uint LastProcessedSeq;
+        public int InputsThisTick;
     }
 
     readonly NetManager net;
@@ -79,7 +85,7 @@ public sealed class ZoneServer : IDisposable
     {
         net.PollEvents();
         FinishHandshakes();
-        foreach (var p in players.Values) Move(p);
+        foreach (var p in players.Values) { Move(p); p.InputsThisTick = 0; }
         CurrentTick++;
         Broadcast();
     }
@@ -98,6 +104,13 @@ public sealed class ZoneServer : IDisposable
                 pendingHandshakes.Add((peer, Authenticate(h.Token)));
                 break;
             case MoveInput m when player is not null:
+                if (++player.InputsThisTick == MaxInputsPerTick + 1) Anomaly?.Invoke(player.CharacterId, "input flood");
+                if (m.DirX * m.DirX + m.DirZ * m.DirZ > 1.0001f)
+                {
+                    Anomaly?.Invoke(player.CharacterId, "speed hack: move direction longer than 1");
+                    var len = MathF.Sqrt(m.DirX * m.DirX + m.DirZ * m.DirZ);
+                    m = m with { DirX = m.DirX / len, DirZ = m.DirZ / len };        // corrected, not trusted
+                }
                 if (m.Seq > player.LastProcessedSeq) player.LastInput = m;   // drop stale or replayed inputs
                 break;
             case SkillIntent when player is not null:
@@ -135,22 +148,42 @@ public sealed class ZoneServer : IDisposable
     /// <summary>The rejection travels as the disconnect payload, so it cannot be lost behind the disconnect.</summary>
     void Reject(NetPeer peer, string reason) => net.DisconnectPeer(peer, Protocol.Write(new HandshakeResult(false, 0, reason)));
 
-    static void Move(Player p)
+    void Move(Player p)
     {
         if (p.LastInput is not { } m) return;
-        // Protocol.ReadClient already rejects direction length > 1, so speed can never exceed MoveSpeed.
+        var (oldX, oldZ) = (p.X, p.Z);
         p.X += m.DirX * MoveSpeed * TickSeconds;
         p.Z += m.DirZ * MoveSpeed * TickSeconds;
+        // Teleport check: no code path may move a player further than one tick of max speed.
+        var step = MathF.Sqrt((p.X - oldX) * (p.X - oldX) + (p.Z - oldZ) * (p.Z - oldZ));
+        if (step > MoveSpeed * TickSeconds * 1.01f)
+        {
+            Anomaly?.Invoke(p.CharacterId, "teleport: moved further than max speed allows");
+            (p.X, p.Z) = (oldX, oldZ);
+        }
         if (m.DirX != 0 || m.DirZ != 0) p.Yaw = MathF.Atan2(m.DirX, m.DirZ) * 180 / MathF.PI;
         p.LastProcessedSeq = m.Seq;
     }
 
+    static (int, int) Cell(Player p) => ((int)MathF.Floor(p.X / CellSize), (int)MathF.Floor(p.Z / CellSize));
+
     void Broadcast()
     {
-        // shortcut: every player sees every entity; interest management by grid cells comes with task 23.
-        var states = players.Values.Select(p => new EntityState(p.EntityId, p.X, p.Y, p.Z, p.Yaw, p.Hp, p.MaxHp)).ToArray();
+        var grid = new Dictionary<(int, int), List<EntityState>>();
         foreach (var p in players.Values)
-            Send(p.Peer, new EntitySnapshot(CurrentTick, p.LastProcessedSeq, states));
+        {
+            if (!grid.TryGetValue(Cell(p), out var list)) grid[Cell(p)] = list = [];
+            list.Add(new EntityState(p.EntityId, p.X, p.Y, p.Z, p.Yaw, p.Hp, p.MaxHp));
+        }
+        foreach (var p in players.Values)
+        {
+            var (cx, cz) = Cell(p);
+            var visible = new List<EntityState>();
+            for (var dx = -1; dx <= 1; dx++)
+                for (var dz = -1; dz <= 1; dz++)
+                    if (grid.TryGetValue((cx + dx, cz + dz), out var list)) visible.AddRange(list);
+            Send(p.Peer, new EntitySnapshot(CurrentTick, p.LastProcessedSeq, [.. visible]));
+        }
     }
 
     // shortcut: snapshots go reliable-ordered so LiteNetLib can fragment large ones; switch to sequenced once

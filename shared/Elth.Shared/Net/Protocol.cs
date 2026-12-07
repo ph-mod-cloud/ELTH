@@ -107,9 +107,9 @@ public static class Protocol
         catch (EndOfStreamException) { throw new ProtocolException("message truncated"); }
     }
 
+    /// <summary>Rejects non-finite values only. Over-length directions are a speed hack: the zone clamps and logs them.</summary>
     static MoveInput ValidMove(MoveInput m) =>
-        float.IsFinite(m.DirX) && float.IsFinite(m.DirZ) && m.DirX * m.DirX + m.DirZ * m.DirZ <= 1.0001f
-            ? m : throw new ProtocolException("invalid move direction");
+        float.IsFinite(m.DirX) && float.IsFinite(m.DirZ) ? m : throw new ProtocolException("invalid move direction");
 
     static EntitySnapshot ReadSnapshot(BinaryReader r)
     {

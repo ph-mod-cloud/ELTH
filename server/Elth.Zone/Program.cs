@@ -18,6 +18,7 @@ ICharacterSource characters = db is null
     : new DbCharacterSource(new CharacterRepository(db), zoneId);
 
 using var zone = new ZoneServer(new TokenService(key), characters);
+zone.Anomaly += (characterId, kind) => Console.WriteLine($"ANOMALY character={characterId} {kind}"); // shortcut: console until audit_event writes are wired
 zone.Start(port);
 Console.WriteLine($"Zone {zoneId} listening on UDP {zone.Port}, {ZoneServer.TickRate} Hz, characters from {(db is null ? "dev source" : "PostgreSQL")}");
 using var cts = new CancellationTokenSource();

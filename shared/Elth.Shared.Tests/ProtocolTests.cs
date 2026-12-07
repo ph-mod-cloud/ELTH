@@ -26,8 +26,8 @@ public class ProtocolTests
         Assert.Throws<ProtocolException>(() => Protocol.ReadClient(Protocol.Write(new DamageEvent(1, 1, 2, 999_999, true))));
 
     [Theory]
-    [InlineData(5f, 0f)] [InlineData(float.NaN, 0f)] [InlineData(0f, float.PositiveInfinity)]
-    public void SpeedHackDirectionIsRejected(float x, float z) =>
+    [InlineData(float.NaN, 0f)] [InlineData(0f, float.PositiveInfinity)]
+    public void NonFiniteDirectionIsRejected(float x, float z) =>
         Assert.Throws<ProtocolException>(() => Protocol.ReadClient(Protocol.Write(new MoveInput(1, x, z))));
 
     [Fact]
