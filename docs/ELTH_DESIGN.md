@@ -26,6 +26,7 @@ The owner approved the plan's direction and clarified the progression structure 
 | D6 | When the companion's **second evolution** is unlocked, its form changes to a larger, stronger one, and its **skill tree grows** with skills that serve the companion and its role. | [APPROVED] |
 | D7 | At **Companion Level 120**
 | D8 | **All remaining proposals in this document are approved as the working baseline**, with the recommended option of every open decision in section 9. Names of races, classes, companions, kingdoms, zones and characters stay placeholders until the owner names them (AI rule 3). Decisions with no recommendation (monetization model beyond its hard rule, which race the vertical slice uses, team and budget) still need the owner. All numbers stay starter values for balancing. | [APPROVED] | the companion reaches its **final evolution**: largest form, the **advanced skill tree** opens, with the best skills for its category, type and orientation. | [APPROVED] |
+| D9 | (2026-12-07) **Every specialization, sub-specialization and Sovereign specialization has its own active and passive skills that fit it.** Kits are in section 2.4.1. How specialization passives unlock is still waiting for the owner; section 2.4.1 uses the recommended option (one passive each at Level 10, 60 and 150). | [APPROVED] (the unlock rule is pending) |
 
 **How this document reads D5 to D7.** Each companion has three forms. Stage 1 (first form) covers Companion Level 1 to 60. Stage 2 (the owner's "second evolution", the second form) starts at Companion Level 60 and covers levels up to 120. Stage 3 (the "final evolution") starts at Companion Level 120. Companion Level and Evolution Stage stay two separately stored values; the stage sets the companion's level cap, which is the link the owner chose. In older text below, "1st evolution" means the evolution into Stage 2 and "2nd evolution" means the evolution into Stage 3. Details these decisions left open were approved with D8, using the recommended options in section 9.
 
@@ -224,6 +225,119 @@ Rule: each tier skill has a **different job** in the rotation (filler, burst/uti
 **Active skill data shape (proposal)**
 
 Every active skill defines: `id`, `ownerType` (Character or Companion), `ownerRef` (class or species), `tier` (0 Trainee, 1 first spec, 20, 40, 60), `job` (filler, burst, utility, defensive, signature, capstone), `targeting`, `range`, `castTime`, `cooldown`, `resourceCost`, `basePower`, `scalingStat`, `element`, `effects[]`, `rankMilestones{5, 10}`, `pvpScalar`. [APPROVED] Reason: one shape for character and companion skills keeps tooling and balancing uniform.
+
+#### 2.4.1 Specialization kits (Race A example)
+
+> Owner request (2026-12-07): every specialization gets its own active and passive skills that fit it. **Everything in this subsection is [PROPOSAL – needs owner approval]**; all names are placeholders. The unlock rule for specialization passives is owner decision D9 (pending; the recommended option is used here).
+
+**Character passive rules**
+
+| Item | Starter value | Tag |
+|---|---|---|
+| Unlock | One passive with the specialization (Level 10), one with the sub-specialization (Level 60), one with the Sovereign specialization (Level 150). Earlier passives are kept. | [PROPOSAL – needs owner approval] (D9) |
+| Ranks | 1 to 5. Rank 1 is free on unlock; ranks 2 to 5 cost 1 Skill Point each (the same Skill Points as active skills; no new progression value). | [PROPOSAL – needs owner approval] |
+| Caps | A stat passive adds at most +15% at rank 5; proc passives have an internal cooldown of at least 8 s; all passives together respect the global +25% cap per stat. | [PROPOSAL – needs owner approval] (same caps as companion passives) |
+| Identity | Each passive changes how the class plays (a mechanic), not only a number. | [PROPOSAL – needs owner approval] (AI rule 7 spirit) |
+
+**Active skill cadence used below:** specialization skills at Level 10 (×3), 20 (×2) and 40 (×2, including the signature); sub-specialization skills at Level 60 (×2), 80, 100, 120 and 140 (×1 each); Sovereign at Level 150: one capstone plus an upgraded signature. Each skill has a different job in the rotation.
+
+**Spec 1: Frontline (Tank / melee hybrid; Race A is sturdy and martial)**
+
+| Level | Skill (placeholder) | Job | What it does |
+|---|---|---|---|
+| 10 | PLACEHOLDER_SKILL_Shield_Bash | filler | Strike that builds threat and a short slow. |
+| 10 | PLACEHOLDER_SKILL_Brace | defensive | 4 s damage reduction; perfect timing reflects part of the hit. |
+| 10 | PLACEHOLDER_SKILL_Charge | utility | Dash to a target and briefly stun it. |
+| 20 | PLACEHOLDER_SKILL_Cleave | burst | Wide arc that hits up to 4 enemies. |
+| 20 | PLACEHOLDER_SKILL_War_Cry | utility | Taunts nearby enemies and buffs the party's defense. |
+| 40 | PLACEHOLDER_SKILL_Iron_Bulwark | signature | Plants the shield: a frontal wall that blocks projectiles for allies. |
+| 40 | PLACEHOLDER_SKILL_Rally | defensive | Converts recent damage taken into a heal over time. |
+| Passive (L10) | PLACEHOLDER_PASSIVE_Unbroken | | Each hit taken adds a Resolve stack (max 5, +2% defense each); Resolve fades out of combat. |
+
+| Sub-specialization | Level | Skill (placeholder) | Job | What it does |
+|---|---|---|---|---|
+| **Tank** | 60 | PLACEHOLDER_SKILL_Fortress_Stance | defensive | Stance: much higher threat and armor, slower movement. |
+| | 60 | PLACEHOLDER_SKILL_Chain_Pull | utility | Pulls one enemy to you. |
+| | 80 | PLACEHOLDER_SKILL_Guardian_Link | utility | Redirects 30% of an ally's damage to you. |
+| | 100 | PLACEHOLDER_SKILL_Earthbreaker | burst | Ground slam that knocks down nearby enemies. |
+| | 120 | PLACEHOLDER_SKILL_Last_Stand | defensive | Cannot drop below 1 HP for 5 s. |
+| | 140 | PLACEHOLDER_SKILL_Aegis_Dome | signature | Dome that halves damage for allies inside. |
+| | Passive (L60) | PLACEHOLDER_PASSIVE_Bastion | | Blocking an attack lowers Brace's cooldown by 1 s. |
+| | Sovereign (L150) | PLACEHOLDER_SKILL_Immortal_Wall + upgraded Iron Bulwark; passive PLACEHOLDER_PASSIVE_Unyielding (Resolve stacks also add threat) | capstone | Immortal Wall: the whole party ignores the next lethal hit. |
+| **Warrior** | 60 | PLACEHOLDER_SKILL_Rending_Strike | filler | Bleed that stacks 3 times. |
+| | 60 | PLACEHOLDER_SKILL_Berserk | burst | 8 s of faster attacks; lower defense. |
+| | 80 | PLACEHOLDER_SKILL_Whirlwind | burst | Spinning attack while moving. |
+| | 100 | PLACEHOLDER_SKILL_Execute | burst | Big hit on targets under 30% HP. |
+| | 120 | PLACEHOLDER_SKILL_Battle_Leap | utility | Leap to a location and stun on landing. |
+| | 140 | PLACEHOLDER_SKILL_Titan_Blade | signature | Charged two-handed blow that breaks armor. |
+| | Passive (L60) | PLACEHOLDER_PASSIVE_Bloodlust | | Each kill refreshes Berserk's duration by 2 s. |
+| | Sovereign (L150) | PLACEHOLDER_SKILL_Warlord_Fury + upgraded Titan Blade; passive PLACEHOLDER_PASSIVE_Relentless (bleeds heal you for 2% of damage) | capstone | Warlord Fury: chain of five strikes across nearby enemies. |
+
+**Spec 2: Arcane (ranged magic plus light healing)**
+
+| Level | Skill (placeholder) | Job | What it does |
+|---|---|---|---|
+| 10 | PLACEHOLDER_SKILL_Arcane_Bolt | filler | Ranged bolt; builds Charge. |
+| 10 | PLACEHOLDER_SKILL_Mend | defensive | Small heal on an ally. |
+| 10 | PLACEHOLDER_SKILL_Blink | utility | Short teleport. |
+| 20 | PLACEHOLDER_SKILL_Arcane_Burst | burst | Spends Charge for a big hit. |
+| 20 | PLACEHOLDER_SKILL_Ward | defensive | Absorb shield on an ally. |
+| 40 | PLACEHOLDER_SKILL_Star_Rift | signature | Rift that pulls enemies and damages them over time. |
+| 40 | PLACEHOLDER_SKILL_Silence | utility | Interrupts and silences a caster. |
+| Passive (L10) | PLACEHOLDER_PASSIVE_Resonance | | Every third spell costs no resource. |
+
+| Sub-specialization | Level | Skill (placeholder) | Job | What it does |
+|---|---|---|---|---|
+| **Mage** | 60 | PLACEHOLDER_SKILL_Flame_Lance | filler | Fire line that pierces enemies. |
+| | 60 | PLACEHOLDER_SKILL_Frost_Nova | utility | Freezes nearby enemies for 2 s. |
+| | 80 | PLACEHOLDER_SKILL_Meteor | burst | Delayed large area hit. |
+| | 100 | PLACEHOLDER_SKILL_Mana_Shield | defensive | Damage taken is paid from the resource. |
+| | 120 | PLACEHOLDER_SKILL_Chain_Lightning | burst | Jumps between 5 enemies. |
+| | 140 | PLACEHOLDER_SKILL_Cataclysm | signature | Huge channelled area spell. |
+| | Passive (L60) | PLACEHOLDER_PASSIVE_Elemental_Flow | | Alternating elements gives +3% damage per rank (cap +15%). |
+| | Sovereign (L150) | PLACEHOLDER_SKILL_Arcane_Singularity + upgraded Star Rift; passive PLACEHOLDER_PASSIVE_Overflow (crits refund resource) | capstone | Singularity: collapses all nearby enemies into one point. |
+| **Support/Healer** | 60 | PLACEHOLDER_SKILL_Renew | filler | Heal over time. |
+| | 60 | PLACEHOLDER_SKILL_Purify | utility | Removes one debuff. |
+| | 80 | PLACEHOLDER_SKILL_Circle_of_Light | burst | Area heal. |
+| | 100 | PLACEHOLDER_SKILL_Haste_Hymn | utility | Party attack and cast speed buff. |
+| | 120 | PLACEHOLDER_SKILL_Guardian_Spirit | defensive | Saves an ally from death once. |
+| | 140 | PLACEHOLDER_SKILL_Sanctuary | signature | Zone that heals and cleanses each second. |
+| | Passive (L60) | PLACEHOLDER_PASSIVE_Echo_of_Grace | | Overhealing becomes a small shield. |
+| | Sovereign (L150) | PLACEHOLDER_SKILL_Rebirth + upgraded Sanctuary; passive PLACEHOLDER_PASSIVE_Lightbearer (heals also cleanse) | capstone | Rebirth: revives fallen allies in an area. |
+
+**Spec 3: Hunter (agile damage with a companion focus)**
+
+| Level | Skill (placeholder) | Job | What it does |
+|---|---|---|---|
+| 10 | PLACEHOLDER_SKILL_Quick_Shot | filler | Fast attack; marks the target. |
+| 10 | PLACEHOLDER_SKILL_Evasive_Roll | defensive | Roll that dodges one attack. |
+| 10 | PLACEHOLDER_SKILL_Command_Strike | utility | Companion strikes the marked target. |
+| 20 | PLACEHOLDER_SKILL_Twin_Fang | burst | You and the companion hit together for bonus damage. |
+| 20 | PLACEHOLDER_SKILL_Snare_Trap | utility | Trap that roots an enemy. |
+| 40 | PLACEHOLDER_SKILL_Pack_Hunt | signature | For 8 s, your hits on a marked target trigger companion attacks. |
+| 40 | PLACEHOLDER_SKILL_Smoke_Veil | defensive | Drops threat and grants brief stealth. |
+| Passive (L10) | PLACEHOLDER_PASSIVE_Bond | | When you and your companion hit the same target within 2 s, both gain +3% damage per rank (cap +15%). |
+
+| Sub-specialization | Level | Skill (placeholder) | Job | What it does |
+|---|---|---|---|---|
+| **Assassin/Ranger** | 60 | PLACEHOLDER_SKILL_Backstab | burst | Big hit from behind or stealth. |
+| | 60 | PLACEHOLDER_SKILL_Poison_Blade | filler | Stacking poison. |
+| | 80 | PLACEHOLDER_SKILL_Shadow_Step | utility | Teleport behind a target. |
+| | 100 | PLACEHOLDER_SKILL_Volley | burst | Rain of bolts on an area. |
+| | 120 | PLACEHOLDER_SKILL_Vanish | defensive | Full stealth and threat reset. |
+| | 140 | PLACEHOLDER_SKILL_Death_Mark | signature | Marks a target; it takes more damage and the mark explodes. |
+| | Passive (L60) | PLACEHOLDER_PASSIVE_Opportunist | | Crits against slowed or rooted targets reset Evasive Roll. |
+| | Sovereign (L150) | PLACEHOLDER_SKILL_Thousand_Cuts + upgraded Death Mark; passive PLACEHOLDER_PASSIVE_Ghost (first hit from stealth always crits) | capstone | Thousand Cuts: flurry that hits every marked enemy. |
+| **Tamer** | 60 | PLACEHOLDER_SKILL_Focus_Target | utility | Companion focuses a target (command skill). |
+| | 60 | PLACEHOLDER_SKILL_Hold_Position | utility | Companion holds a spot (command skill). |
+| | 80 | PLACEHOLDER_SKILL_Unleash | burst | Companion uses its strongest skill now (command skill). |
+| | 100 | PLACEHOLDER_SKILL_Soothing_Bond | defensive | Heals the companion and shares damage with it. |
+| | 120 | PLACEHOLDER_SKILL_Primal_Roar | utility | Amplifies the companion's existing role for 10 s (never adds a role). |
+| | 140 | PLACEHOLDER_SKILL_Twin_Souls | signature | You and the companion swap positions and share buffs. |
+| | Passive (L60) | PLACEHOLDER_PASSIVE_Beast_Master | | The Tamer's approved advantages (taming ×1.3, +10 roster, 4 loadout slots, tame up to 5 levels above). |
+| | Sovereign (L150) | PLACEHOLDER_SKILL_Apex_Command + upgraded Twin Souls; passive PLACEHOLDER_PASSIVE_Kinship (companion crits shorten your command cooldowns) | capstone | Apex Command: the companion's role skill is empowered for 15 s. Respects the 50/50 budget and never lowers the shared swap cooldown. |
+
+Reason: each specialization and sub-specialization has its own rotation, its own mechanic and a passive that changes how it plays, so no two feel the same (AI rules 6, 13 and 16 applied to classes). Race B and Race C get their own kits on the same cadence and role skeleton, with different themes and mechanics.
 
 **Passive philosophy by companion nature (owner's examples, not a final list)**
 
