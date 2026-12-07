@@ -1,0 +1,11 @@
+{
+  "id": "race_a_bulwark_sovereign_immortal_wall",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Immortal_Wall",
+  "ownerType": "character",
+  "ownerRef": "race_a_bulwark_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "vitality",
+  "cooldown": 90
+}

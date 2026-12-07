@@ -1,0 +1,11 @@
+{
+  "id": "race_a_guardian_provoke",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Provoke",
+  "ownerType": "character",
+  "ownerRef": "race_a_guardian",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "vitality",
+  "cooldown": 15
+}

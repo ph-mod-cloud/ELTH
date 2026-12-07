@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beastlord_savage_unleash",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Savage_Unleash",
+  "ownerType": "character",
+  "ownerRef": "race_b_beastlord",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "power",
+  "cooldown": 12
+}

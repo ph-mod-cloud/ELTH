@@ -1,0 +1,12 @@
+{
+  "id": "race_c_nightmare_shroud",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shroud",
+  "ownerType": "character",
+  "ownerRef": "race_c_nightmare",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "shadow"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "race_c_stalker_wind_runner",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Wind_Runner",
+  "classId": "race_c_stalker",
+  "effect": "Movement speed +3% per rank.",
+  "statPctPerRank": 3
+}

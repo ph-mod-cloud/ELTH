@@ -1,0 +1,11 @@
+{
+  "id": "race_b_sniper_disengage",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Disengage",
+  "ownerType": "character",
+  "ownerRef": "race_b_sniper",
+  "unlockLevel": 120,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "agility",
+  "cooldown": 20
+}

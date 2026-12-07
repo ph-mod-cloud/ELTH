@@ -1,0 +1,12 @@
+{
+  "id": "race_c_nightmare_nightmare_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Nightmare_Strike",
+  "ownerType": "character",
+  "ownerRef": "race_c_nightmare",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "shadow"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_b_hybrid_gale_step",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Gale_Step",
+  "ownerType": "character",
+  "ownerRef": "race_b_hybrid",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "air"
+}

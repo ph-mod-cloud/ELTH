@@ -1,0 +1,12 @@
+{
+  "id": "race_a_bulwark_aegis_dome",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Aegis_Dome",
+  "ownerType": "character",
+  "ownerRef": "race_a_bulwark",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "vitality",
+  "cooldown": 45,
+  "element": "earth"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "race_b_buffer_sovereign",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_BUFFER_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_b_buffer",
+  "roles": [
+    "tank"
+  ]
+}

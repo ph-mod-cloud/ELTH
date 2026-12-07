@@ -1,0 +1,12 @@
+{
+  "id": "race_c_sorcerer_siphon_life",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Siphon_Life",
+  "ownerType": "character",
+  "ownerRef": "race_c_sorcerer",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "shadow"
+}

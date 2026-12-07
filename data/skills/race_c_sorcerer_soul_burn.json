@@ -1,0 +1,12 @@
+{
+  "id": "race_c_sorcerer_soul_burn",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Soul_Burn",
+  "ownerType": "character",
+  "ownerRef": "race_c_sorcerer",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "fire"
+}

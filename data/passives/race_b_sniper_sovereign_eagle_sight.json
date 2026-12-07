@@ -1,0 +1,7 @@
+{
+  "id": "race_b_sniper_sovereign_eagle_sight",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Eagle_Sight",
+  "classId": "race_b_sniper_sovereign",
+  "effect": "Hits from max range mark the target for 5 s.",
+  "internalCooldownSeconds": 8
+}

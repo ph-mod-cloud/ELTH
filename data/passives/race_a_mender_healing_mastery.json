@@ -1,0 +1,7 @@
+{
+  "id": "race_a_mender_healing_mastery",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Healing_Mastery",
+  "classId": "race_a_mender",
+  "effect": "Healing done +3% per rank.",
+  "statPctPerRank": 3
+}

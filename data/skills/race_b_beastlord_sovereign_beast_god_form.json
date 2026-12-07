@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beastlord_sovereign_beast_god_form",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Beast_God_Form",
+  "ownerType": "character",
+  "ownerRef": "race_b_beastlord_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "power",
+  "cooldown": 90
+}

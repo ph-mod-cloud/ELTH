@@ -1,0 +1,11 @@
+{
+  "id": "race_c_stalker_pinning_bolt",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Pinning_Bolt",
+  "ownerType": "character",
+  "ownerRef": "race_c_stalker",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "agility",
+  "cooldown": 15
+}

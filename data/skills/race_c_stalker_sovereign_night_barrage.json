@@ -1,0 +1,11 @@
+{
+  "id": "race_c_stalker_sovereign_night_barrage",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Night_Barrage",
+  "ownerType": "character",
+  "ownerRef": "race_c_stalker_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "agility",
+  "cooldown": 90
+}

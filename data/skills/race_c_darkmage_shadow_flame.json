@@ -1,0 +1,12 @@
+{
+  "id": "race_c_darkmage_shadow_flame",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shadow_Flame",
+  "ownerType": "character",
+  "ownerRef": "race_c_darkmage",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "fire"
+}

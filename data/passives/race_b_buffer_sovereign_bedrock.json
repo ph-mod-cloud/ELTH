@@ -1,0 +1,6 @@
+{
+  "id": "race_b_buffer_sovereign_bedrock",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Bedrock",
+  "classId": "race_b_buffer_sovereign",
+  "effect": "Party buffs you cast last 2 s longer."
+}

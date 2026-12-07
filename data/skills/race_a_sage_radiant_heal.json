@@ -1,0 +1,12 @@
+{
+  "id": "race_a_sage_radiant_heal",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Radiant_Heal",
+  "ownerType": "character",
+  "ownerRef": "race_a_sage",
+  "unlockLevel": 100,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "light"
+}

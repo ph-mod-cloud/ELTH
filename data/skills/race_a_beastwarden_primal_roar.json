@@ -1,0 +1,11 @@
+{
+  "id": "race_a_beastwarden_primal_roar",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Primal_Roar",
+  "ownerType": "character",
+  "ownerRef": "race_a_beastwarden",
+  "unlockLevel": 120,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15
+}

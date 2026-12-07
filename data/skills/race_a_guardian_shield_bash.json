@@ -1,0 +1,11 @@
+{
+  "id": "race_a_guardian_shield_bash",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shield_Bash",
+  "ownerType": "character",
+  "ownerRef": "race_a_guardian",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "vitality",
+  "cooldown": 0
+}

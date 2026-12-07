@@ -1,0 +1,12 @@
+{
+  "id": "race_a_sage_holy_nova",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Holy_Nova",
+  "ownerType": "character",
+  "ownerRef": "race_a_sage",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "light"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_breaker_rune_blast",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Rune_Blast",
+  "ownerType": "character",
+  "ownerRef": "race_c_breaker",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "intellect",
+  "cooldown": 0,
+  "element": "fire"
+}

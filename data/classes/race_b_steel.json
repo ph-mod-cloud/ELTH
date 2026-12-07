@@ -1,0 +1,10 @@
+{
+  "id": "race_b_steel",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_STEEL",
+  "tier": "subSpecialization",
+  "parentClassId": "race_b_fighter",
+  "roles": [
+    "warrior"
+  ]
+}

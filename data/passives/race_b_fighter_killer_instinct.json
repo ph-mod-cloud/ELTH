@@ -1,0 +1,7 @@
+{
+  "id": "race_b_fighter_killer_instinct",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Killer_Instinct",
+  "classId": "race_b_fighter",
+  "effect": "Critical chance +2% per rank.",
+  "statPctPerRank": 2
+}

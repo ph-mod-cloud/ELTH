@@ -1,0 +1,12 @@
+{
+  "id": "race_a_sage_divine_storm",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Divine_Storm",
+  "ownerType": "character",
+  "ownerRef": "race_a_sage",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45,
+  "element": "light"
+}

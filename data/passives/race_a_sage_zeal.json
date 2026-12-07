@@ -1,0 +1,7 @@
+{
+  "id": "race_a_sage_zeal",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Zeal",
+  "classId": "race_a_sage",
+  "effect": "Damaging spells heal the most injured nearby ally.",
+  "internalCooldownSeconds": 8
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_b_fighter",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_FIGHTER",
+  "tier": "specialization",
+  "parentClassId": "race_b_trainee",
+  "roles": [
+    "warrior",
+    "assassinRanger"
+  ]
+}

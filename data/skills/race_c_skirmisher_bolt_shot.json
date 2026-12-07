@@ -1,0 +1,11 @@
+{
+  "id": "race_c_skirmisher_bolt_shot",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Bolt_Shot",
+  "ownerType": "character",
+  "ownerRef": "race_c_skirmisher",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "agility",
+  "cooldown": 15
+}

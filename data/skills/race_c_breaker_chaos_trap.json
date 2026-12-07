@@ -1,0 +1,12 @@
+{
+  "id": "race_c_breaker_chaos_trap",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Chaos_Trap",
+  "ownerType": "character",
+  "ownerRef": "race_c_breaker",
+  "unlockLevel": 100,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "fire"
+}

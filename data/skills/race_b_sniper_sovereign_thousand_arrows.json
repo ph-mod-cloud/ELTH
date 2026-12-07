@@ -1,0 +1,11 @@
+{
+  "id": "race_b_sniper_sovereign_thousand_arrows",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Thousand_Arrows",
+  "ownerType": "character",
+  "ownerRef": "race_b_sniper_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "agility",
+  "cooldown": 90
+}

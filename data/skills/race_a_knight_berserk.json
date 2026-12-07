@@ -1,0 +1,11 @@
+{
+  "id": "race_a_knight_berserk",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Berserk",
+  "ownerType": "character",
+  "ownerRef": "race_a_knight",
+  "unlockLevel": 60,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "power",
+  "cooldown": 12
+}

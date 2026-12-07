@@ -1,0 +1,12 @@
+{
+  "id": "race_b_hybrid_stone_skin",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Stone_Skin",
+  "ownerType": "character",
+  "ownerRef": "race_b_hybrid",
+  "unlockLevel": 10,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "earth"
+}

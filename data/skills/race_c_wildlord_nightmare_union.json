@@ -1,0 +1,12 @@
+{
+  "id": "race_c_wildlord_nightmare_union",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Nightmare_Union",
+  "ownerType": "character",
+  "ownerRef": "race_c_wildlord",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45,
+  "element": "shadow"
+}

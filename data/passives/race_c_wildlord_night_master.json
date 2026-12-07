@@ -1,0 +1,7 @@
+{
+  "id": "race_c_wildlord_night_master",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Night_Master",
+  "classId": "race_c_wildlord",
+  "effect": "Charged companions gain a burst of speed.",
+  "internalCooldownSeconds": 8
+}

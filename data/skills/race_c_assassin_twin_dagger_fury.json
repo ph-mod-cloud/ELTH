@@ -1,0 +1,11 @@
+{
+  "id": "race_c_assassin_twin_dagger_fury",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Twin_Dagger_Fury",
+  "ownerType": "character",
+  "ownerRef": "race_c_assassin",
+  "unlockLevel": 100,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "agility",
+  "cooldown": 12
+}

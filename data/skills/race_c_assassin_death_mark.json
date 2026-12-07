@@ -1,0 +1,12 @@
+{
+  "id": "race_c_assassin_death_mark",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Death_Mark",
+  "ownerType": "character",
+  "ownerRef": "race_c_assassin",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "agility",
+  "cooldown": 45,
+  "element": "shadow"
+}

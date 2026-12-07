@@ -1,0 +1,12 @@
+{
+  "id": "race_b_duelist_lightning_lunge",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Lightning_Lunge",
+  "ownerType": "character",
+  "ownerRef": "race_b_duelist",
+  "unlockLevel": 60,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "air"
+}

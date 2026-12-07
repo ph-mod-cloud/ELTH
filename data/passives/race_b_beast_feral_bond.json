@@ -1,0 +1,7 @@
+{
+  "id": "race_b_beast_feral_bond",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Feral_Bond",
+  "classId": "race_b_beast",
+  "effect": "You and your companion gain +3% damage per rank while both are in combat.",
+  "statPctPerRank": 3
+}

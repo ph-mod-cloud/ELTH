@@ -1,0 +1,12 @@
+{
+  "id": "race_c_sorcerer_shadow_bolt",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shadow_Bolt",
+  "ownerType": "character",
+  "ownerRef": "race_c_sorcerer",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "intellect",
+  "cooldown": 0,
+  "element": "shadow"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_wildlord_blood_pact",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Blood_Pact",
+  "ownerType": "character",
+  "ownerRef": "race_c_wildlord",
+  "unlockLevel": 100,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "shadow"
+}

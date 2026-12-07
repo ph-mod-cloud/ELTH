@@ -1,0 +1,11 @@
+{
+  "id": "race_a_warden_sword_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Sword_Strike",
+  "ownerType": "character",
+  "ownerRef": "race_a_warden",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "spirit",
+  "cooldown": 0
+}

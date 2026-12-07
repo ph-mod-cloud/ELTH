@@ -1,0 +1,7 @@
+{
+  "id": "race_b_beastlord_sovereign_wild_heart",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Wild_Heart",
+  "classId": "race_b_beastlord_sovereign",
+  "effect": "Companion HP +3% per rank.",
+  "statPctPerRank": 3
+}

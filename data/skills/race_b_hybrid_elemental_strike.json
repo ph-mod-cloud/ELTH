@@ -1,0 +1,12 @@
+{
+  "id": "race_b_hybrid_elemental_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Elemental_Strike",
+  "ownerType": "character",
+  "ownerRef": "race_b_hybrid",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "intellect",
+  "cooldown": 0,
+  "element": "fire"
+}

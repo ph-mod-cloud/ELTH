@@ -1,0 +1,7 @@
+{
+  "id": "race_c_wildlord_sovereign_endless_night",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Endless_Night",
+  "classId": "race_c_wildlord_sovereign",
+  "effect": "Companion skill cooldowns -2% per rank.",
+  "statPctPerRank": 2
+}

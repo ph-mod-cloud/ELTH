@@ -1,0 +1,12 @@
+{
+  "id": "race_a_mender_first_aid",
+  "namePlaceholder": "PLACEHOLDER_SKILL_First_Aid",
+  "ownerType": "character",
+  "ownerRef": "race_a_mender",
+  "unlockLevel": 10,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "spirit",
+  "cooldown": 20,
+  "element": "water"
+}

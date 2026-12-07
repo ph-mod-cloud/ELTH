@@ -1,0 +1,11 @@
+{
+  "id": "race_b_sniper_arrow_rain",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Arrow_Rain",
+  "ownerType": "character",
+  "ownerRef": "race_b_sniper",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "agility",
+  "cooldown": 12
+}

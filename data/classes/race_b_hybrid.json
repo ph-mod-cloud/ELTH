@@ -1,0 +1,11 @@
+{
+  "id": "race_b_hybrid",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_HYBRID",
+  "tier": "specialization",
+  "parentClassId": "race_b_trainee",
+  "roles": [
+    "tank",
+    "warrior"
+  ]
+}

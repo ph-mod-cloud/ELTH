@@ -1,0 +1,11 @@
+{
+  "id": "race_a_sage_sovereign_avatar_of_light",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Avatar_of_Light",
+  "ownerType": "character",
+  "ownerRef": "race_a_sage_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "intellect",
+  "cooldown": 90
+}

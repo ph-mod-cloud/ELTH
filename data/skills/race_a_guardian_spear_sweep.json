@@ -1,0 +1,11 @@
+{
+  "id": "race_a_guardian_spear_sweep",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Spear_Sweep",
+  "ownerType": "character",
+  "ownerRef": "race_a_guardian",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "vitality",
+  "cooldown": 12
+}

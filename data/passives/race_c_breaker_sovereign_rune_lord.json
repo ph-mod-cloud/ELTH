@@ -1,0 +1,7 @@
+{
+  "id": "race_c_breaker_sovereign_rune_lord",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Rune_Lord",
+  "classId": "race_c_breaker_sovereign",
+  "effect": "Party buffs you cast are 3% stronger per rank.",
+  "statPctPerRank": 3
+}

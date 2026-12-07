@@ -1,0 +1,7 @@
+{
+  "id": "race_c_assassin_opportunist",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Opportunist",
+  "classId": "race_c_assassin",
+  "effect": "Critical hits against slowed or rooted targets reset Dodge Step.",
+  "internalCooldownSeconds": 8
+}

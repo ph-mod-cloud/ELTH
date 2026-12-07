@@ -1,0 +1,12 @@
+{
+  "id": "race_c_nightmare_dark_pact",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Dark_Pact",
+  "ownerType": "character",
+  "ownerRef": "race_c_nightmare",
+  "unlockLevel": 40,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45,
+  "element": "shadow"
+}

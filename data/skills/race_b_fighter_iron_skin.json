@@ -1,0 +1,12 @@
+{
+  "id": "race_b_fighter_iron_skin",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Iron_Skin",
+  "ownerType": "character",
+  "ownerRef": "race_b_fighter",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20,
+  "element": "earth"
+}

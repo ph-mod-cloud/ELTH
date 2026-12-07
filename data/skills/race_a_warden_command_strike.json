@@ -1,0 +1,11 @@
+{
+  "id": "race_a_warden_command_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Command_Strike",
+  "ownerType": "character",
+  "ownerRef": "race_a_warden",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15
+}

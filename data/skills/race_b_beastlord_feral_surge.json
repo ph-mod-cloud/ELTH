@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beastlord_feral_surge",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Feral_Surge",
+  "ownerType": "character",
+  "ownerRef": "race_b_beastlord",
+  "unlockLevel": 120,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 15
+}

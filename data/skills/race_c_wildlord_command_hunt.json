@@ -1,0 +1,11 @@
+{
+  "id": "race_c_wildlord_command_hunt",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Command_Hunt",
+  "ownerType": "character",
+  "ownerRef": "race_c_wildlord",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_a_warden_mend_companion",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Mend_Companion",
+  "ownerType": "character",
+  "ownerRef": "race_a_warden",
+  "unlockLevel": 10,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "spirit",
+  "cooldown": 20,
+  "element": "water"
+}

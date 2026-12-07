@@ -232,6 +232,8 @@ Every active skill defines: `id`, `ownerType` (Character or Companion), `ownerRe
 
 #### 2.4.1 Specialization kits (Race A example)
 
+> **Superseded by D10 (2026-12-07):** the class tree now follows `docs/INSPIRATION_MAP.md` section 4, and the kits for all three races live in `data/classes`, `data/skills` and `data/passives`. The passive rules and the cadence below still apply; the Race A kit tables are kept for history.
+
 > Owner request (2026-12-07): every specialization gets its own active and passive skills that fit it. **Everything in this subsection is [PROPOSAL – needs owner approval]**; all names are placeholders. The unlock rule for specialization passives is owner decision D9 (pending; the recommended option is used here).
 
 **Character passive rules**

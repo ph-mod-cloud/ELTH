@@ -1,0 +1,12 @@
+{
+  "id": "race_c_skirmisher_blade_dance",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Blade_Dance",
+  "ownerType": "character",
+  "ownerRef": "race_c_skirmisher",
+  "unlockLevel": 40,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "agility",
+  "cooldown": 45,
+  "element": "air"
+}

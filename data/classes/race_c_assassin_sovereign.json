@@ -1,0 +1,10 @@
+{
+  "id": "race_c_assassin_sovereign",
+  "raceId": "race_c",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_C_ASSASSIN_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_c_assassin",
+  "roles": [
+    "assassinRanger"
+  ]
+}

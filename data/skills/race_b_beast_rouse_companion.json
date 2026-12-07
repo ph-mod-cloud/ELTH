@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beast_rouse_companion",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Rouse_Companion",
+  "ownerType": "character",
+  "ownerRef": "race_b_beast",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 15
+}

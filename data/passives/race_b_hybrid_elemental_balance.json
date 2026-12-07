@@ -1,0 +1,7 @@
+{
+  "id": "race_b_hybrid_elemental_balance",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Elemental_Balance",
+  "classId": "race_b_hybrid",
+  "effect": "Using a different element than the last skill grants a short damage bonus.",
+  "internalCooldownSeconds": 8
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beastlord_shared_hide",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shared_Hide",
+  "ownerType": "character",
+  "ownerRef": "race_b_beastlord",
+  "unlockLevel": 100,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_a_beastwarden_hold_position",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Hold_Position",
+  "ownerType": "character",
+  "ownerRef": "race_a_beastwarden",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15
+}

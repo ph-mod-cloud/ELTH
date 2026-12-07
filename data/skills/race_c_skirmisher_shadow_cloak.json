@@ -1,0 +1,12 @@
+{
+  "id": "race_c_skirmisher_shadow_cloak",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shadow_Cloak",
+  "ownerType": "character",
+  "ownerRef": "race_c_skirmisher",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "agility",
+  "cooldown": 20,
+  "element": "shadow"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_b_fighter_battle_stance",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Battle_Stance",
+  "ownerType": "character",
+  "ownerRef": "race_b_fighter",
+  "unlockLevel": 10,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20
+}

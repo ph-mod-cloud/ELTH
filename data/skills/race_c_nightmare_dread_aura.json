@@ -1,0 +1,12 @@
+{
+  "id": "race_c_nightmare_dread_aura",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Dread_Aura",
+  "ownerType": "character",
+  "ownerRef": "race_c_nightmare",
+  "unlockLevel": 20,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "shadow"
+}

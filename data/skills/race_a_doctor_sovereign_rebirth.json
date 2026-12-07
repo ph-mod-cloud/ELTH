@@ -1,0 +1,11 @@
+{
+  "id": "race_a_doctor_sovereign_rebirth",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Rebirth",
+  "ownerType": "character",
+  "ownerRef": "race_a_doctor_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "spirit",
+  "cooldown": 90
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_b_fighter_axe_chop",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Axe_Chop",
+  "ownerType": "character",
+  "ownerRef": "race_b_fighter",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "power",
+  "cooldown": 0
+}

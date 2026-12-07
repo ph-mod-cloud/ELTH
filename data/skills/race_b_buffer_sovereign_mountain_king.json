@@ -1,0 +1,11 @@
+{
+  "id": "race_b_buffer_sovereign_mountain_king",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Mountain_King",
+  "ownerType": "character",
+  "ownerRef": "race_b_buffer_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "vitality",
+  "cooldown": 90
+}

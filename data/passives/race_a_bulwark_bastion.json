@@ -1,0 +1,7 @@
+{
+  "id": "race_a_bulwark_bastion",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Bastion",
+  "classId": "race_a_bulwark",
+  "effect": "Blocking an attack lowers Brace's cooldown by 1 s.",
+  "internalCooldownSeconds": 8
+}

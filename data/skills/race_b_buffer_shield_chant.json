@@ -1,0 +1,11 @@
+{
+  "id": "race_b_buffer_shield_chant",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shield_Chant",
+  "ownerType": "character",
+  "ownerRef": "race_b_buffer",
+  "unlockLevel": 100,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "vitality",
+  "cooldown": 20
+}

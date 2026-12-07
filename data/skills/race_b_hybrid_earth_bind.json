@@ -1,0 +1,12 @@
+{
+  "id": "race_b_hybrid_earth_bind",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Earth_Bind",
+  "ownerType": "character",
+  "ownerRef": "race_b_hybrid",
+  "unlockLevel": 40,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "earth"
+}

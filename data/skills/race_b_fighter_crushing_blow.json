@@ -1,0 +1,11 @@
+{
+  "id": "race_b_fighter_crushing_blow",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Crushing_Blow",
+  "ownerType": "character",
+  "ownerRef": "race_b_fighter",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "power",
+  "cooldown": 12
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_b_sniper_long_shot",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Long_Shot",
+  "ownerType": "character",
+  "ownerRef": "race_b_sniper",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "agility",
+  "cooldown": 0
+}

@@ -1,0 +1,7 @@
+{
+  "id": "race_a_knight_bloodlust",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Bloodlust",
+  "classId": "race_a_knight",
+  "effect": "Each kill extends Berserk by 2 s.",
+  "internalCooldownSeconds": 8
+}

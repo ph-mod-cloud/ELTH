@@ -1,0 +1,7 @@
+{
+  "id": "race_b_steel_vigor",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Vigor",
+  "classId": "race_b_steel",
+  "effect": "Vitality +3% per rank.",
+  "statPctPerRank": 3
+}

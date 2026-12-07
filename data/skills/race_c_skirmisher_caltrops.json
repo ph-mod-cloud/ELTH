@@ -1,0 +1,11 @@
+{
+  "id": "race_c_skirmisher_caltrops",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Caltrops",
+  "ownerType": "character",
+  "ownerRef": "race_c_skirmisher",
+  "unlockLevel": 20,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "agility",
+  "cooldown": 15
+}

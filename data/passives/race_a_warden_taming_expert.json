@@ -1,0 +1,6 @@
+{
+  "id": "race_a_warden_taming_expert",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Taming_Expert",
+  "classId": "race_a_warden",
+  "effect": "Taming success chance and roster slots follow the approved Tamer advantages."
+}

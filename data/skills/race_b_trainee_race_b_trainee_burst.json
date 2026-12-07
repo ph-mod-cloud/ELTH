@@ -1,0 +1,11 @@
+{
+  "id": "race_b_trainee_race_b_trainee_burst",
+  "namePlaceholder": "PLACEHOLDER_SKILL_RACE_B_TRAINEE_BURST",
+  "ownerType": "character",
+  "ownerRef": "race_b_trainee",
+  "unlockLevel": 6,
+  "job": "burst",
+  "basePower": 2.4,
+  "scalingStat": "power",
+  "cooldown": 8
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beast_beast_hide",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Beast_Hide",
+  "ownerType": "character",
+  "ownerRef": "race_b_beast",
+  "unlockLevel": 10,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20
+}

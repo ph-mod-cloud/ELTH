@@ -1,0 +1,7 @@
+{
+  "id": "race_c_skirmisher_fleetfoot",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Fleetfoot",
+  "classId": "race_c_skirmisher",
+  "effect": "Evasion +3% per rank.",
+  "statPctPerRank": 3
+}

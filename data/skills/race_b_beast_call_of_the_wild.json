@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beast_call_of_the_wild",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Call_of_the_Wild",
+  "ownerType": "character",
+  "ownerRef": "race_b_beast",
+  "unlockLevel": 20,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 15
+}

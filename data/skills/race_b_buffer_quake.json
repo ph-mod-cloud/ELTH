@@ -1,0 +1,12 @@
+{
+  "id": "race_b_buffer_quake",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Quake",
+  "ownerType": "character",
+  "ownerRef": "race_b_buffer",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "vitality",
+  "cooldown": 12,
+  "element": "earth"
+}

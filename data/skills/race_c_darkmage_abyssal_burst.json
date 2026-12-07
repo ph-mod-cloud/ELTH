@@ -1,0 +1,12 @@
+{
+  "id": "race_c_darkmage_abyssal_burst",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Abyssal_Burst",
+  "ownerType": "character",
+  "ownerRef": "race_c_darkmage",
+  "unlockLevel": 60,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "shadow"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "race_b_duelist_sovereign_flow_state",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Flow_State",
+  "classId": "race_b_duelist_sovereign",
+  "effect": "Attack speed +2% per rank.",
+  "statPctPerRank": 2
+}

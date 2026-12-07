@@ -1,0 +1,12 @@
+{
+  "id": "race_a_sage_chain_light",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Chain_Light",
+  "ownerType": "character",
+  "ownerRef": "race_a_sage",
+  "unlockLevel": 120,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "light"
+}

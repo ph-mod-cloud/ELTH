@@ -1,0 +1,11 @@
+{
+  "id": "race_a_knight_sovereign_warlord_fury",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Warlord_Fury",
+  "ownerType": "character",
+  "ownerRef": "race_a_knight_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "power",
+  "cooldown": 90
+}

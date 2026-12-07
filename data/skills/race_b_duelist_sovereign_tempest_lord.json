@@ -1,0 +1,11 @@
+{
+  "id": "race_b_duelist_sovereign_tempest_lord",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Tempest_Lord",
+  "ownerType": "character",
+  "ownerRef": "race_b_duelist_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "intellect",
+  "cooldown": 90
+}

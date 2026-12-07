@@ -1,0 +1,7 @@
+{
+  "id": "race_c_breaker_trap_master",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Trap_Master",
+  "classId": "race_c_breaker",
+  "effect": "Traps arm instantly and slow on trigger.",
+  "internalCooldownSeconds": 8
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_stalker_phantom_volley",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Phantom_Volley",
+  "ownerType": "character",
+  "ownerRef": "race_c_stalker",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "agility",
+  "cooldown": 45,
+  "element": "shadow"
+}

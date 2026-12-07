@@ -1,0 +1,11 @@
+{
+  "id": "race_b_duelist_subdue",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Subdue",
+  "ownerType": "character",
+  "ownerRef": "race_b_duelist",
+  "unlockLevel": 80,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15
+}

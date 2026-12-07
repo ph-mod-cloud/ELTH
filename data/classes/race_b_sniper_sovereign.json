@@ -1,0 +1,10 @@
+{
+  "id": "race_b_sniper_sovereign",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_SNIPER_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_b_sniper",
+  "roles": [
+    "assassinRanger"
+  ]
+}

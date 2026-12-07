@@ -1,0 +1,12 @@
+{
+  "id": "race_a_warden_protective_aura",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Protective_Aura",
+  "ownerType": "character",
+  "ownerRef": "race_a_warden",
+  "unlockLevel": 20,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15,
+  "element": "earth"
+}

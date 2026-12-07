@@ -1,0 +1,10 @@
+{
+  "id": "race_a_sage_sovereign",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_SAGE_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_a_sage",
+  "roles": [
+    "mage"
+  ]
+}

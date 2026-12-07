@@ -1,0 +1,12 @@
+{
+  "id": "race_b_steel_steel_wall",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Steel_Wall",
+  "ownerType": "character",
+  "ownerRef": "race_b_steel",
+  "unlockLevel": 120,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20,
+  "element": "earth"
+}

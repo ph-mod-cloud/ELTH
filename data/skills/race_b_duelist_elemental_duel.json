@@ -1,0 +1,11 @@
+{
+  "id": "race_b_duelist_elemental_duel",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Elemental_Duel",
+  "ownerType": "character",
+  "ownerRef": "race_b_duelist",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45
+}

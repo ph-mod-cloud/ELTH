@@ -1,0 +1,11 @@
+{
+  "id": "race_a_warden_twin_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Twin_Strike",
+  "ownerType": "character",
+  "ownerRef": "race_a_warden",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "spirit",
+  "cooldown": 12
+}

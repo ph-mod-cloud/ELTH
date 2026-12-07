@@ -1,0 +1,12 @@
+{
+  "id": "race_c_sorcerer_weaken",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Weaken",
+  "ownerType": "character",
+  "ownerRef": "race_c_sorcerer",
+  "unlockLevel": 20,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "shadow"
+}

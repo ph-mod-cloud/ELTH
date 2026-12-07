@@ -1,0 +1,11 @@
+{
+  "id": "race_b_steel_taunting_roar",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Taunting_Roar",
+  "ownerType": "character",
+  "ownerRef": "race_b_steel",
+  "unlockLevel": 100,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 15
+}

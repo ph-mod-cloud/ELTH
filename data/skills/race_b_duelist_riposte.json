@@ -1,0 +1,11 @@
+{
+  "id": "race_b_duelist_riposte",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Riposte",
+  "ownerType": "character",
+  "ownerRef": "race_b_duelist",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "intellect",
+  "cooldown": 0
+}

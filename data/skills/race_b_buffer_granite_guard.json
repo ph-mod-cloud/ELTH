@@ -1,0 +1,12 @@
+{
+  "id": "race_b_buffer_granite_guard",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Granite_Guard",
+  "ownerType": "character",
+  "ownerRef": "race_b_buffer",
+  "unlockLevel": 60,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "vitality",
+  "cooldown": 20,
+  "element": "earth"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_sorcerer_void_rift",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Void_Rift",
+  "ownerType": "character",
+  "ownerRef": "race_c_sorcerer",
+  "unlockLevel": 40,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45,
+  "element": "shadow"
+}

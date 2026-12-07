@@ -1,0 +1,10 @@
+{
+  "id": "race_b_duelist_sovereign",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_DUELIST_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_b_duelist",
+  "roles": [
+    "warrior"
+  ]
+}

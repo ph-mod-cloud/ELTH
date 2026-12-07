@@ -1,0 +1,6 @@
+{
+  "id": "race_c_assassin_sovereign_ghost",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Ghost",
+  "classId": "race_c_assassin_sovereign",
+  "effect": "The first hit from stealth always crits."
+}

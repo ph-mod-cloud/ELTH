@@ -1,0 +1,11 @@
+{
+  "id": "race_c_breaker_shatter_field",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shatter_Field",
+  "ownerType": "character",
+  "ownerRef": "race_c_breaker",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45
+}

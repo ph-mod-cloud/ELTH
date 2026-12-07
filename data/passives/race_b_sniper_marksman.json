@@ -1,0 +1,7 @@
+{
+  "id": "race_b_sniper_marksman",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Marksman",
+  "classId": "race_b_sniper",
+  "effect": "Ranged damage +3% per rank.",
+  "statPctPerRank": 3
+}

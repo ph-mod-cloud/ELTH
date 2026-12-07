@@ -1,0 +1,12 @@
+{
+  "id": "race_c_sorcerer_mana_drain",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Mana_Drain",
+  "ownerType": "character",
+  "ownerRef": "race_c_sorcerer",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "shadow"
+}

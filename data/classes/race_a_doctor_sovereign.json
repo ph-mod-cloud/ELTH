@@ -1,0 +1,10 @@
+{
+  "id": "race_a_doctor_sovereign",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_DOCTOR_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_a_doctor",
+  "roles": [
+    "supportHealer"
+  ]
+}

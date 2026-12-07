@@ -1,0 +1,12 @@
+{
+  "id": "race_c_darkmage_despair",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Despair",
+  "ownerType": "character",
+  "ownerRef": "race_c_darkmage",
+  "unlockLevel": 120,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "shadow"
+}

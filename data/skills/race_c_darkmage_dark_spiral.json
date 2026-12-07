@@ -1,0 +1,12 @@
+{
+  "id": "race_c_darkmage_dark_spiral",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Dark_Spiral",
+  "ownerType": "character",
+  "ownerRef": "race_c_darkmage",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45,
+  "element": "shadow"
+}

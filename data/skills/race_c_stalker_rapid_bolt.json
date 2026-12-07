@@ -1,0 +1,11 @@
+{
+  "id": "race_c_stalker_rapid_bolt",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Rapid_Bolt",
+  "ownerType": "character",
+  "ownerRef": "race_c_stalker",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "agility",
+  "cooldown": 0
+}

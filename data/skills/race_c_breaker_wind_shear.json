@@ -1,0 +1,12 @@
+{
+  "id": "race_c_breaker_wind_shear",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Wind_Shear",
+  "ownerType": "character",
+  "ownerRef": "race_c_breaker",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "air"
+}

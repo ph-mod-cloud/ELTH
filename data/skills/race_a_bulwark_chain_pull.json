@@ -1,0 +1,11 @@
+{
+  "id": "race_a_bulwark_chain_pull",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Chain_Pull",
+  "ownerType": "character",
+  "ownerRef": "race_a_bulwark",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "vitality",
+  "cooldown": 15
+}

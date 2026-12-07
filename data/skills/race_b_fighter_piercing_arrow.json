@@ -1,0 +1,11 @@
+{
+  "id": "race_b_fighter_piercing_arrow",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Piercing_Arrow",
+  "ownerType": "character",
+  "ownerRef": "race_b_fighter",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "power",
+  "cooldown": 12
+}

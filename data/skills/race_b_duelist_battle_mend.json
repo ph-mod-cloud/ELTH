@@ -1,0 +1,12 @@
+{
+  "id": "race_b_duelist_battle_mend",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Battle_Mend",
+  "ownerType": "character",
+  "ownerRef": "race_b_duelist",
+  "unlockLevel": 100,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "water"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_assassin_vanish",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Vanish",
+  "ownerType": "character",
+  "ownerRef": "race_c_assassin",
+  "unlockLevel": 120,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "agility",
+  "cooldown": 20,
+  "element": "shadow"
+}

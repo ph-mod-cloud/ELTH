@@ -1,0 +1,7 @@
+{
+  "id": "race_c_sorcerer_leech",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Leech",
+  "classId": "race_c_sorcerer",
+  "effect": "Drain spells restore extra resource.",
+  "internalCooldownSeconds": 8
+}

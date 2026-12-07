@@ -1,0 +1,11 @@
+{
+  "id": "race_c_skirmisher_swift_slash",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Swift_Slash",
+  "ownerType": "character",
+  "ownerRef": "race_c_skirmisher",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "agility",
+  "cooldown": 0
+}

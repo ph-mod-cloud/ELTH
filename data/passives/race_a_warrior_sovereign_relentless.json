@@ -1,7 +1,0 @@
-{
-  "id": "race_a_warrior_sovereign_relentless",
-  "namePlaceholder": "PLACEHOLDER_PASSIVE_Relentless",
-  "classId": "race_a_warrior_sovereign",
-  "effect": "Bleeds heal you for 2% of their damage per rank.",
-  "statPctPerRank": 2
-}

@@ -1,0 +1,10 @@
+{
+  "id": "race_b_beast",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_BEAST",
+  "tier": "specialization",
+  "parentClassId": "race_b_trainee",
+  "roles": [
+    "tamer"
+  ]
+}

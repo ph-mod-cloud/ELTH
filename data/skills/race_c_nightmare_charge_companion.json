@@ -1,0 +1,12 @@
+{
+  "id": "race_c_nightmare_charge_companion",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Charge_Companion",
+  "ownerType": "character",
+  "ownerRef": "race_c_nightmare",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "shadow"
+}

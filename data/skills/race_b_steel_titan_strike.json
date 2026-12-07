@@ -1,0 +1,11 @@
+{
+  "id": "race_b_steel_titan_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Titan_Strike",
+  "ownerType": "character",
+  "ownerRef": "race_b_steel",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "power",
+  "cooldown": 45
+}

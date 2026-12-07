@@ -1,0 +1,7 @@
+{
+  "id": "race_c_stalker_sovereign_untouchable",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Untouchable",
+  "classId": "race_c_stalker_sovereign",
+  "effect": "After dodging, your next bolt deals bonus damage.",
+  "internalCooldownSeconds": 8
+}

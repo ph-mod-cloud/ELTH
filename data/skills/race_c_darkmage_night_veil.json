@@ -1,0 +1,12 @@
+{
+  "id": "race_c_darkmage_night_veil",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Night_Veil",
+  "ownerType": "character",
+  "ownerRef": "race_c_darkmage",
+  "unlockLevel": 100,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "shadow"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "race_c_darkmage_shadow_mastery",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Shadow_Mastery",
+  "classId": "race_c_darkmage",
+  "effect": "Shadow damage +3% per rank.",
+  "statPctPerRank": 3
+}

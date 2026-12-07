@@ -1,0 +1,12 @@
+{
+  "id": "race_a_mender_purify",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Purify",
+  "ownerType": "character",
+  "ownerRef": "race_a_mender",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15,
+  "element": "light"
+}

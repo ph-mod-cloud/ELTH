@@ -1,0 +1,7 @@
+{
+  "id": "race_c_darkmage_sovereign_umbral_overflow",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Umbral_Overflow",
+  "classId": "race_c_darkmage_sovereign",
+  "effect": "Critical spells refund resource.",
+  "internalCooldownSeconds": 8
+}

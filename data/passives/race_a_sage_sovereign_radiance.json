@@ -1,0 +1,7 @@
+{
+  "id": "race_a_sage_sovereign_radiance",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Radiance",
+  "classId": "race_a_sage_sovereign",
+  "effect": "Light damage +3% per rank.",
+  "statPctPerRank": 3
+}

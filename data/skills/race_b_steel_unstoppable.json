@@ -1,0 +1,11 @@
+{
+  "id": "race_b_steel_unstoppable",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Unstoppable",
+  "ownerType": "character",
+  "ownerRef": "race_b_steel",
+  "unlockLevel": 60,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20
+}

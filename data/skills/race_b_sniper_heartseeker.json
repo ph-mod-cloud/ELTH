@@ -1,0 +1,11 @@
+{
+  "id": "race_b_sniper_heartseeker",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Heartseeker",
+  "ownerType": "character",
+  "ownerRef": "race_b_sniper",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "agility",
+  "cooldown": 45
+}

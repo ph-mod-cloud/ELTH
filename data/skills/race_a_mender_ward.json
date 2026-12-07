@@ -1,0 +1,11 @@
+{
+  "id": "race_a_mender_ward",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Ward",
+  "ownerType": "character",
+  "ownerRef": "race_a_mender",
+  "unlockLevel": 20,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "spirit",
+  "cooldown": 20
+}

@@ -122,6 +122,24 @@ public sealed class ContentRegistry
             if (p.InternalCooldownSeconds is { } icd && icd < Formulas.Passives.MinInternalCooldownSeconds)
                 errors.Add($"{at}: internalCooldownSeconds must be at least {Formulas.Passives.MinInternalCooldownSeconds}");
         }
+        // D10: per race 3 specializations; exactly one is the companion specialization (Tamer role) with 1
+        // sub-specialization, the others have 2; every sub-specialization has exactly one Sovereign version.
+        foreach (var race in Races.Values)
+        {
+            var specs = Classes.Values.Where(c => c.RaceId == race.Id && c.Tier == ClassTier.Specialization).ToList();
+            if (specs.Count != 3) errors.Add($"race '{race.Id}': needs 3 specializations, has {specs.Count}");
+            if (specs.Count(c => c.Roles.Contains(Role.Tamer)) != 1)
+                errors.Add($"race '{race.Id}': needs exactly one companion specialization (Tamer role)");
+            foreach (var spec in specs)
+            {
+                var subs = Classes.Values.Count(c => c.ParentClassId == spec.Id);
+                var expected = spec.Roles.Contains(Role.Tamer) ? 1 : 2;
+                if (subs != expected) errors.Add($"class '{spec.Id}': needs {expected} sub-specializations, has {subs}");
+            }
+        }
+        foreach (var sub in Classes.Values.Where(c => c.Tier == ClassTier.SubSpecialization))
+            if (Classes.Values.Count(c => c.ParentClassId == sub.Id && c.Tier == ClassTier.Sovereign) != 1)
+                errors.Add($"class '{sub.Id}': needs exactly one Sovereign version");
         // D9: every specialization, sub-specialization and Sovereign class has exactly one passive of its own.
         foreach (var c in Classes.Values.Where(c => c.Tier != ClassTier.Trainee))
         {

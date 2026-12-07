@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beast_double_axe",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Double_Axe",
+  "ownerType": "character",
+  "ownerRef": "race_b_beast",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "power",
+  "cooldown": 12
+}

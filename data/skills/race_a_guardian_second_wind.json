@@ -1,0 +1,11 @@
+{
+  "id": "race_a_guardian_second_wind",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Second_Wind",
+  "ownerType": "character",
+  "ownerRef": "race_a_guardian",
+  "unlockLevel": 20,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "vitality",
+  "cooldown": 20
+}

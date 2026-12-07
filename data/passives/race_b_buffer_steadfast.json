@@ -1,0 +1,7 @@
+{
+  "id": "race_b_buffer_steadfast",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Steadfast",
+  "classId": "race_b_buffer",
+  "effect": "Defense +3% per rank.",
+  "statPctPerRank": 3
+}

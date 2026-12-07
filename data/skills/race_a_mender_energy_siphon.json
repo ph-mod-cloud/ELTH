@@ -1,0 +1,12 @@
+{
+  "id": "race_a_mender_energy_siphon",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Energy_Siphon",
+  "ownerType": "character",
+  "ownerRef": "race_a_mender",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "spirit",
+  "cooldown": 12,
+  "element": "water"
+}

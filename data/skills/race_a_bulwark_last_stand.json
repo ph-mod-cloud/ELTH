@@ -1,0 +1,11 @@
+{
+  "id": "race_a_bulwark_last_stand",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Last_Stand",
+  "ownerType": "character",
+  "ownerRef": "race_a_bulwark",
+  "unlockLevel": 120,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "vitality",
+  "cooldown": 20
+}

@@ -1,0 +1,10 @@
+{
+  "id": "race_c_skirmisher",
+  "raceId": "race_c",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_C_SKIRMISHER",
+  "tier": "specialization",
+  "parentClassId": "race_c_trainee",
+  "roles": [
+    "assassinRanger"
+  ]
+}

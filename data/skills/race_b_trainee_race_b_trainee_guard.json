@@ -1,0 +1,11 @@
+{
+  "id": "race_b_trainee_race_b_trainee_guard",
+  "namePlaceholder": "PLACEHOLDER_SKILL_RACE_B_TRAINEE_GUARD",
+  "ownerType": "character",
+  "ownerRef": "race_b_trainee",
+  "unlockLevel": 1,
+  "job": "defensive",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 12
+}

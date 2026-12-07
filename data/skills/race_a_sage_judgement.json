@@ -1,0 +1,12 @@
+{
+  "id": "race_a_sage_judgement",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Judgement",
+  "ownerType": "character",
+  "ownerRef": "race_a_sage",
+  "unlockLevel": 60,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "light"
+}

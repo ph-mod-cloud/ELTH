@@ -1,0 +1,12 @@
+{
+  "id": "race_c_stalker_bolt_storm",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Bolt_Storm",
+  "ownerType": "character",
+  "ownerRef": "race_c_stalker",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "agility",
+  "cooldown": 12,
+  "element": "fire"
+}

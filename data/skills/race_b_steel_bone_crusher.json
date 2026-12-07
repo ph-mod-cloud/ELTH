@@ -1,0 +1,11 @@
+{
+  "id": "race_b_steel_bone_crusher",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Bone_Crusher",
+  "ownerType": "character",
+  "ownerRef": "race_b_steel",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "power",
+  "cooldown": 12
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_skirmisher_dodge_step",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Dodge_Step",
+  "ownerType": "character",
+  "ownerRef": "race_c_skirmisher",
+  "unlockLevel": 10,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "agility",
+  "cooldown": 20,
+  "element": "air"
+}

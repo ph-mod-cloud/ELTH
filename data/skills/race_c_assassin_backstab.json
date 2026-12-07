@@ -1,0 +1,12 @@
+{
+  "id": "race_c_assassin_backstab",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Backstab",
+  "ownerType": "character",
+  "ownerRef": "race_c_assassin",
+  "unlockLevel": 60,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "agility",
+  "cooldown": 12,
+  "element": "shadow"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_stalker_smoke_bomb",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Smoke_Bomb",
+  "ownerType": "character",
+  "ownerRef": "race_c_stalker",
+  "unlockLevel": 120,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "agility",
+  "cooldown": 20,
+  "element": "shadow"
+}

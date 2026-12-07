@@ -1,0 +1,7 @@
+{
+  "id": "race_b_steel_sovereign_indomitable",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Indomitable",
+  "classId": "race_b_steel_sovereign",
+  "effect": "Below 30% HP, gain a short damage barrier.",
+  "internalCooldownSeconds": 30
+}

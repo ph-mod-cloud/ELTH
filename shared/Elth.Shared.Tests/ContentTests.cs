@@ -99,13 +99,18 @@ public class ContentTests
     [Fact]
     public void ClassWithoutPassiveIsRejected()
     {
-        var errors = ErrorsAfterEdit("passives/race_a_mage_elemental_flow.json", s => s.Replace("race_a_mage", "race_a_healer"));
-        Assert.Contains(errors, m => m.Contains("class 'race_a_mage': needs exactly one passive, has 0"));
-        Assert.Contains(errors, m => m.Contains("class 'race_a_healer': needs exactly one passive, has 2"));
+        var errors = ErrorsAfterEdit("passives/race_a_sage_zeal.json", s => s.Replace("race_a_sage", "race_a_doctor"));
+        Assert.Contains(errors, m => m.Contains("class 'race_a_sage': needs exactly one passive, has 0"));
+        Assert.Contains(errors, m => m.Contains("class 'race_a_doctor': needs exactly one passive, has 2"));
     }
 
     [Fact]
     public void SkillBelowItsTierLevelIsRejected() =>
-        Assert.Contains(ErrorsAfterEdit("skills/race_a_mage_meteor.json", s => s.Replace("\"unlockLevel\": 80", "\"unlockLevel\": 30")),
+        Assert.Contains(ErrorsAfterEdit("skills/race_a_sage_holy_nova.json", s => s.Replace("\"unlockLevel\": 80", "\"unlockLevel\": 30")),
             m => m.Contains("below its class tier's level 60"));
+
+    [Fact]
+    public void CompanionSpecializationWithTwoSubsIsRejected() =>
+        Assert.Contains(ErrorsAfterEdit("classes/race_a_knight.json", s => s.Replace("race_a_guardian", "race_a_warden")),
+            m => m.Contains("class 'race_a_warden': needs 1 sub-specializations, has 2"));
 }

@@ -1,7 +1,0 @@
-{
-  "id": "race_a_warrior_bloodlust",
-  "namePlaceholder": "PLACEHOLDER_PASSIVE_Bloodlust",
-  "classId": "race_a_warrior",
-  "effect": "Each kill refreshes Berserk's duration by 2 s.",
-  "internalCooldownSeconds": 8
-}

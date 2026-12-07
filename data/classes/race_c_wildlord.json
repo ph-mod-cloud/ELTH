@@ -1,0 +1,10 @@
+{
+  "id": "race_c_wildlord",
+  "raceId": "race_c",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_C_WILDLORD",
+  "tier": "subSpecialization",
+  "parentClassId": "race_c_nightmare",
+  "roles": [
+    "tamer"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "race_c_nightmare_dark_bond",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Dark_Bond",
+  "classId": "race_c_nightmare",
+  "effect": "Your companion's damage +3% per rank.",
+  "statPctPerRank": 3
+}

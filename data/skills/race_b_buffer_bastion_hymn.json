@@ -1,0 +1,11 @@
+{
+  "id": "race_b_buffer_bastion_hymn",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Bastion_Hymn",
+  "ownerType": "character",
+  "ownerRef": "race_b_buffer",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "vitality",
+  "cooldown": 15
+}

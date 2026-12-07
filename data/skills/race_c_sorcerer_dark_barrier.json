@@ -1,0 +1,12 @@
+{
+  "id": "race_c_sorcerer_dark_barrier",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Dark_Barrier",
+  "ownerType": "character",
+  "ownerRef": "race_c_sorcerer",
+  "unlockLevel": 10,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "intellect",
+  "cooldown": 20,
+  "element": "shadow"
+}

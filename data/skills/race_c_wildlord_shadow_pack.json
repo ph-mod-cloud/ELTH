@@ -1,0 +1,12 @@
+{
+  "id": "race_c_wildlord_shadow_pack",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shadow_Pack",
+  "ownerType": "character",
+  "ownerRef": "race_c_wildlord",
+  "unlockLevel": 120,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "shadow"
+}

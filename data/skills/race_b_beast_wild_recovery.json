@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beast_wild_recovery",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Wild_Recovery",
+  "ownerType": "character",
+  "ownerRef": "race_b_beast",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20
+}

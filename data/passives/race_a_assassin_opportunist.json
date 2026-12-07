@@ -1,7 +1,0 @@
-{
-  "id": "race_a_assassin_opportunist",
-  "namePlaceholder": "PLACEHOLDER_PASSIVE_Opportunist",
-  "classId": "race_a_assassin",
-  "effect": "Critical hits against slowed or rooted targets reset Evasive Roll.",
-  "internalCooldownSeconds": 8
-}

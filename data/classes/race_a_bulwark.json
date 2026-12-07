@@ -1,0 +1,10 @@
+{
+  "id": "race_a_bulwark",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_BULWARK",
+  "tier": "subSpecialization",
+  "parentClassId": "race_a_guardian",
+  "roles": [
+    "tank"
+  ]
+}

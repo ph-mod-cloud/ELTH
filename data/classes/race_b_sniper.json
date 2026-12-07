@@ -1,0 +1,10 @@
+{
+  "id": "race_b_sniper",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_SNIPER",
+  "tier": "subSpecialization",
+  "parentClassId": "race_b_fighter",
+  "roles": [
+    "assassinRanger"
+  ]
+}

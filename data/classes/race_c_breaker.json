@@ -1,0 +1,10 @@
+{
+  "id": "race_c_breaker",
+  "raceId": "race_c",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_C_BREAKER",
+  "tier": "subSpecialization",
+  "parentClassId": "race_c_sorcerer",
+  "roles": [
+    "mage"
+  ]
+}

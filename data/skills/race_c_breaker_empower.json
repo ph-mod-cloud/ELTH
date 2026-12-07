@@ -1,0 +1,11 @@
+{
+  "id": "race_c_breaker_empower",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Empower",
+  "ownerType": "character",
+  "ownerRef": "race_c_breaker",
+  "unlockLevel": 120,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15
+}

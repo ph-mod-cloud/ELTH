@@ -1,0 +1,11 @@
+{
+  "id": "race_b_steel_sovereign_steel_tempest",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Steel_Tempest",
+  "ownerType": "character",
+  "ownerRef": "race_b_steel_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "power",
+  "cooldown": 90
+}

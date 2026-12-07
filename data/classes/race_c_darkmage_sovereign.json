@@ -1,0 +1,10 @@
+{
+  "id": "race_c_darkmage_sovereign",
+  "raceId": "race_c",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_C_DARKMAGE_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_c_darkmage",
+  "roles": [
+    "mage"
+  ]
+}

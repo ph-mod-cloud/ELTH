@@ -1,0 +1,12 @@
+{
+  "id": "race_a_warden_revive_companion",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Revive_Companion",
+  "ownerType": "character",
+  "ownerRef": "race_a_warden",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "spirit",
+  "cooldown": 20,
+  "element": "light"
+}

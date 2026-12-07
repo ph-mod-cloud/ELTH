@@ -1,0 +1,11 @@
+{
+  "id": "race_c_breaker_arcane_trap",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Arcane_Trap",
+  "ownerType": "character",
+  "ownerRef": "race_c_breaker",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15
+}

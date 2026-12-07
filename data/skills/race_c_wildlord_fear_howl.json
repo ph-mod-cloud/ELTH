@@ -1,0 +1,12 @@
+{
+  "id": "race_c_wildlord_fear_howl",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Fear_Howl",
+  "ownerType": "character",
+  "ownerRef": "race_c_wildlord",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "shadow"
+}

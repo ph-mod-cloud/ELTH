@@ -1,0 +1,11 @@
+{
+  "id": "race_b_buffer_war_banner",
+  "namePlaceholder": "PLACEHOLDER_SKILL_War_Banner",
+  "ownerType": "character",
+  "ownerRef": "race_b_buffer",
+  "unlockLevel": 120,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "vitality",
+  "cooldown": 15
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_a_doctor_mass_cleanse",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Mass_Cleanse",
+  "ownerType": "character",
+  "ownerRef": "race_a_doctor",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15,
+  "element": "water"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_c_assassin_shadow_step",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Shadow_Step",
+  "ownerType": "character",
+  "ownerRef": "race_c_assassin",
+  "unlockLevel": 80,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "agility",
+  "cooldown": 15,
+  "element": "shadow"
+}

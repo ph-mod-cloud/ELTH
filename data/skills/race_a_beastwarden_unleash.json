@@ -1,0 +1,11 @@
+{
+  "id": "race_a_beastwarden_unleash",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Unleash",
+  "ownerType": "character",
+  "ownerRef": "race_a_beastwarden",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "spirit",
+  "cooldown": 12
+}

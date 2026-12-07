@@ -1,0 +1,12 @@
+{
+  "id": "race_a_mender_healing_wave",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Healing_Wave",
+  "ownerType": "character",
+  "ownerRef": "race_a_mender",
+  "unlockLevel": 40,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15,
+  "element": "water"
+}

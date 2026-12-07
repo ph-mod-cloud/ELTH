@@ -1,0 +1,7 @@
+{
+  "id": "race_b_duelist_duelist_focus",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Duelist_Focus",
+  "classId": "race_b_duelist",
+  "effect": "Against a single target, every fifth hit is a guaranteed critical.",
+  "internalCooldownSeconds": 8
+}

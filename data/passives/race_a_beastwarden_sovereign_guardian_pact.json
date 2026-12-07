@@ -1,0 +1,7 @@
+{
+  "id": "race_a_beastwarden_sovereign_guardian_pact",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Guardian_Pact",
+  "classId": "race_a_beastwarden_sovereign",
+  "effect": "Your companion takes 3% less damage per rank.",
+  "statPctPerRank": 3
+}

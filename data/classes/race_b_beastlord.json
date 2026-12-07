@@ -1,0 +1,10 @@
+{
+  "id": "race_b_beastlord",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_BEASTLORD",
+  "tier": "subSpecialization",
+  "parentClassId": "race_b_beast",
+  "roles": [
+    "tamer"
+  ]
+}

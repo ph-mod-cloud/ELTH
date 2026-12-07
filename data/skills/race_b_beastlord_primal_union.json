@@ -1,0 +1,11 @@
+{
+  "id": "race_b_beastlord_primal_union",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Primal_Union",
+  "ownerType": "character",
+  "ownerRef": "race_b_beastlord",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "power",
+  "cooldown": 45
+}

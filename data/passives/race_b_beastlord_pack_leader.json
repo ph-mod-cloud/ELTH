@@ -1,0 +1,7 @@
+{
+  "id": "race_b_beastlord_pack_leader",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Pack_Leader",
+  "classId": "race_b_beastlord",
+  "effect": "When fused with the companion, your hits refresh its skill cooldowns.",
+  "internalCooldownSeconds": 8
+}

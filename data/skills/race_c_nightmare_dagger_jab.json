@@ -1,0 +1,11 @@
+{
+  "id": "race_c_nightmare_dagger_jab",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Dagger_Jab",
+  "ownerType": "character",
+  "ownerRef": "race_c_nightmare",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "intellect",
+  "cooldown": 0
+}

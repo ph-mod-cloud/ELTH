@@ -1,0 +1,11 @@
+{
+  "id": "race_c_wildlord_sovereign_lord_of_dread",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Lord_of_Dread",
+  "ownerType": "character",
+  "ownerRef": "race_c_wildlord_sovereign",
+  "unlockLevel": 150,
+  "job": "capstone",
+  "basePower": 4.0,
+  "scalingStat": "intellect",
+  "cooldown": 90
+}

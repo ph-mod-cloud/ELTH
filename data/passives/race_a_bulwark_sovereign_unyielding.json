@@ -1,0 +1,6 @@
+{
+  "id": "race_a_bulwark_sovereign_unyielding",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Unyielding",
+  "classId": "race_a_bulwark_sovereign",
+  "effect": "Resolve stacks also add threat."
+}

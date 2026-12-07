@@ -1,0 +1,11 @@
+{
+  "id": "race_b_fighter_steady_aim",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Steady_Aim",
+  "ownerType": "character",
+  "ownerRef": "race_b_fighter",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 15
+}

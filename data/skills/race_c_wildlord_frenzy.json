@@ -1,0 +1,11 @@
+{
+  "id": "race_c_wildlord_frenzy",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Frenzy",
+  "ownerType": "character",
+  "ownerRef": "race_c_wildlord",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12
+}

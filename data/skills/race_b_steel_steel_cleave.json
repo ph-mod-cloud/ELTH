@@ -1,0 +1,11 @@
+{
+  "id": "race_b_steel_steel_cleave",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Steel_Cleave",
+  "ownerType": "character",
+  "ownerRef": "race_b_steel",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "power",
+  "cooldown": 0
+}

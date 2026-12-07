@@ -1,0 +1,11 @@
+{
+  "id": "race_c_trainee_race_c_trainee_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_RACE_C_TRAINEE_STRIKE",
+  "ownerType": "character",
+  "ownerRef": "race_c_trainee",
+  "unlockLevel": 1,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "agility",
+  "cooldown": 0
+}

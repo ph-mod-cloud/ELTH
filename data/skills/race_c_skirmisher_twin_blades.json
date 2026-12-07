@@ -1,0 +1,11 @@
+{
+  "id": "race_c_skirmisher_twin_blades",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Twin_Blades",
+  "ownerType": "character",
+  "ownerRef": "race_c_skirmisher",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "agility",
+  "cooldown": 12
+}

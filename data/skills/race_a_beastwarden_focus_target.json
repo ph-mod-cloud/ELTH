@@ -1,0 +1,11 @@
+{
+  "id": "race_a_beastwarden_focus_target",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Focus_Target",
+  "ownerType": "character",
+  "ownerRef": "race_a_beastwarden",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "spirit",
+  "cooldown": 15
+}

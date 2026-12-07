@@ -1,6 +1,0 @@
-{
-  "id": "race_a_healer_sovereign_lightbearer",
-  "namePlaceholder": "PLACEHOLDER_PASSIVE_Lightbearer",
-  "classId": "race_a_healer_sovereign",
-  "effect": "Heals also remove one debuff."
-}

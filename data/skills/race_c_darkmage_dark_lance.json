@@ -1,0 +1,12 @@
+{
+  "id": "race_c_darkmage_dark_lance",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Dark_Lance",
+  "ownerType": "character",
+  "ownerRef": "race_c_darkmage",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "intellect",
+  "cooldown": 0,
+  "element": "shadow"
+}

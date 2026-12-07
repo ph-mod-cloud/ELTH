@@ -1,0 +1,12 @@
+{
+  "id": "race_b_sniper_hawk_eye",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Hawk_Eye",
+  "ownerType": "character",
+  "ownerRef": "race_b_sniper",
+  "unlockLevel": 100,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "agility",
+  "cooldown": 15,
+  "element": "air"
+}

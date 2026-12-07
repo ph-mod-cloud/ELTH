@@ -1,0 +1,10 @@
+{
+  "id": "race_b_steel_sovereign",
+  "raceId": "race_b",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_B_STEEL_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_b_steel",
+  "roles": [
+    "warrior"
+  ]
+}

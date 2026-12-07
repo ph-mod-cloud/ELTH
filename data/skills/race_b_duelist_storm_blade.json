@@ -1,0 +1,12 @@
+{
+  "id": "race_b_duelist_storm_blade",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Storm_Blade",
+  "ownerType": "character",
+  "ownerRef": "race_b_duelist",
+  "unlockLevel": 120,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "air"
+}
