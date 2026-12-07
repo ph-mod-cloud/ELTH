@@ -1,0 +1,37 @@
+# Local development stack (task 17).
+# Start:  docker compose -f infra/docker-compose.yml up -d
+# Reset:  docker compose -f infra/docker-compose.yml down -v   (deletes local data, re-runs migrations)
+# Migrations in infra/migrations run in file-name order on the first start of an empty database.
+# Dev-only credentials; never reuse them outside this machine.
+name: elth
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: elth
+      POSTGRES_USER: elth
+      POSTGRES_PASSWORD: ${ELTH_DB_PASSWORD:-elth_dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U elth -d elth"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  valkey:
+    image: valkey/valkey:8
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
