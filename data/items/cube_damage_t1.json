@@ -1,0 +1,9 @@
+{
+  "id": "cube_damage_t1",
+  "namePlaceholder": "PLACEHOLDER_ITEM_CUBE_DAMAGE_T1",
+  "slot": "cube",
+  "itemRarity": 2,
+  "itemLevel": 10,
+  "cube": "damage",
+  "stackSize": 20
+}

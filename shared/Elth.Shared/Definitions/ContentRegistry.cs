@@ -198,6 +198,20 @@ public sealed class ContentRegistry
             foreach (var c in i.ClassRestrictions)
                 if (!Classes.ContainsKey(c)) errors.Add($"item '{i.Id}': unknown class '{c}'");
             if (i.StackSize < 1) errors.Add($"item '{i.Id}': stackSize must be at least 1");
+            foreach (var r in i.RaceRestrictions)
+                if (!Races.ContainsKey(r)) errors.Add($"item '{i.Id}': unknown race '{r}'");
+            if ((i.Slot == ItemSlot.Weapon) != (i.Weapon is not null))
+                errors.Add($"item '{i.Id}': weapon stats are required for weapons and only for weapons");
+            if ((i.Slot == ItemSlot.Cube) != (i.Cube is not null))
+                errors.Add($"item '{i.Id}': cube kind is required for cubes and only for cubes");
+            if ((i.Slot == ItemSlot.TamingCard) != (i.SpeciesId is not null))
+                errors.Add($"item '{i.Id}': speciesId is required for taming cards and only for taming cards");
+            else if (i.SpeciesId is { } sp && !Species.ContainsKey(sp))
+                errors.Add($"item '{i.Id}': unknown species '{sp}'");
+            if (i.Sockets is < 0 or > Formulas.Gear.MaxSockets) errors.Add($"item '{i.Id}': sockets must be 0 to {Formulas.Gear.MaxSockets}");
+            // Cosmetics never add power (approved monetization hard rule).
+            if (i.Slot is ItemSlot.Costume or ItemSlot.Wings && i.Stats.Count > 0)
+                errors.Add($"item '{i.Id}': cosmetics must not add stats");
         }
         foreach (var m in Monsters.Values)
             foreach (var sk in m.Skills)

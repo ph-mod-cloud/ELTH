@@ -1,0 +1,11 @@
+{
+  "id": "gem_power_t1",
+  "namePlaceholder": "PLACEHOLDER_ITEM_GEM_POWER_T1",
+  "slot": "gem",
+  "itemRarity": 2,
+  "itemLevel": 10,
+  "stats": {
+    "power": 2
+  },
+  "stackSize": 20
+}

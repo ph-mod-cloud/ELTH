@@ -1,0 +1,8 @@
+{
+  "id": "wings_festival",
+  "namePlaceholder": "PLACEHOLDER_ITEM_WINGS_FESTIVAL",
+  "slot": "wings",
+  "itemRarity": 3,
+  "durationHours": 168,
+  "bindRule": "onPickup"
+}

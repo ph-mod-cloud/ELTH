@@ -1,0 +1,9 @@
+{
+  "id": "card_dragon_01",
+  "namePlaceholder": "PLACEHOLDER_ITEM_CARD_DRAGON_01",
+  "slot": "tamingCard",
+  "itemRarity": 3,
+  "itemLevel": 12,
+  "speciesId": "dragon_01",
+  "stackSize": 1
+}

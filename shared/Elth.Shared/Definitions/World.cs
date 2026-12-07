@@ -2,7 +2,20 @@ namespace Elth.Shared.Definitions;
 
 // World content (task 6). Balance constants stay in Formulas/*.cs (tested code) until the balance audit needs them as data.
 
-public enum ItemSlot { Material, Weapon, Head, Chest, Hands, Legs, Feet, Accessory }
+// Equipment slots and item kinds follow the reference structure (docs/INSPIRATION_MAP.md rows 4 to 6).
+public enum ItemSlot
+{
+    Material, Weapon, Head, Chest, Hands, Legs, Feet, Accessory,
+    Offhand, Belt, Ring, Earring, Necklace, Mask, Cape, Costume, Wings,   // equipment and cosmetics
+    Gem, Cube, TamingCard,                                              // upgrade and taming items
+}
+
+/// <summary>Twelve weapon types: one- and two-handed sword, mace, staff and axe, plus dagger, spear, crossbow and bow.</summary>
+public enum WeaponType { Sword1H, Sword2H, Mace1H, Mace2H, Staff1H, Staff2H, Axe1H, Axe2H, Dagger, Spear, Crossbow, Bow }
+public enum CubeKind { Damage, Defense }
+
+/// <summary>Every weapon has attack speed (attacks per second), physical damage and magic damage.</summary>
+public sealed record WeaponStats(WeaponType Type, double AttackSpeed, int PhysicalDamage, int MagicDamage);
 public enum BindRule { None, OnPickup, OnEquip }
 public enum MonsterRank { Normal, Elite, Miniboss, Boss }
 public enum QuestType { Story, Class, Trial, Side }
@@ -15,7 +28,13 @@ public sealed record ItemDef
     public required int ItemRarity { get; init; }
     public int ItemLevel { get; init; } = 1;
     public int RequiredLevel { get; init; } = 1;
+    public string[] RaceRestrictions { get; init; } = [];
     public string[] ClassRestrictions { get; init; } = [];
+    public WeaponStats? Weapon { get; init; }            // required for weapons only
+    public int Sockets { get; init; }                    // gem sockets, 0 to 4
+    public CubeKind? Cube { get; init; }                 // cubes only
+    public string? SpeciesId { get; init; }              // taming cards only
+    public double? DurationHours { get; init; }          // temporary cosmetics (for example wings)
     public Dictionary<Stat, int> Stats { get; init; } = [];
     public BindRule BindRule { get; init; } = BindRule.None;
     public int StackSize { get; init; } = 1;

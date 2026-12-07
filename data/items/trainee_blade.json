@@ -5,12 +5,22 @@
   "itemRarity": 1,
   "itemLevel": 1,
   "requiredLevel": 1,
+  "raceRestrictions": [
+    "race_a"
+  ],
   "classRestrictions": [
     "race_a_trainee"
   ],
+  "weapon": {
+    "type": "sword1H",
+    "attackSpeed": 1.2,
+    "physicalDamage": 12,
+    "magicDamage": 0
+  },
   "stats": {
     "power": 3
   },
   "bindRule": "onEquip",
-  "enhanceable": true
+  "enhanceable": true,
+  "sockets": 1
 }
