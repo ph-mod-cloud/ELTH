@@ -29,4 +29,4 @@ Check content data: `dotnet run --project tools/Elth.DataValidator` (prints OK o
 
 Content schemas are the strict C# records in `shared/Elth.Shared/Definitions` (unknown or missing fields are rejected), instead of separate JSON Schema files: one source of truth for client, server and validator.
 
-Done: tasks 1, 2, 4, 7 to 13 (Race/Class/Skill only; companion, item and zone definitions come with their tasks). Next: tasks 14 to 16 (companion, passive and taming rules). Task 3 (CI) waits until the project moves to GitHub.
+Done: tasks 1 to 4, 7 to 16 (Race/Class/Skill definitions only; companion, item and zone definitions come with their tasks). Companion, passive and taming rules live in `shared/Elth.Shared/Formulas/`. CI runs build, tests and the data validator on every push. Next: tasks 5 and 6 (companion and item definitions), then M1.
