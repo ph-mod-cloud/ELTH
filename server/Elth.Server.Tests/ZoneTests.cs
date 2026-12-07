@@ -160,4 +160,68 @@ public class ZoneTests
         Assert.Equal([a, b], seenByNear.Order());
         Assert.Equal([f], seenByFar);
     }
+
+    // Task 27: skills and monsters.
+
+    static string DataDir()
+    {
+        for (var d = new DirectoryInfo(AppContext.BaseDirectory); d is not null; d = d.Parent)
+            if (Directory.Exists(Path.Combine(d.FullName, "data", "races"))) return Path.Combine(d.FullName, "data");
+        throw new DirectoryNotFoundException("data");
+    }
+
+    sealed class TankySource : ICharacterSource
+    {
+        public Task<SpawnInfo?> LoadForAccount(long a) => Task.FromResult<SpawnInfo?>(new(a, 0, 0, 0, 1000, 1000));
+    }
+
+    static (ZoneServer Zone, TestClient Client, uint PlayerId) StartCombat(out uint monsterId, float monsterX = 5)
+    {
+        var zone = new ZoneServer(new TokenService(Key), new TankySource(),
+            Elth.Shared.Definitions.ContentRegistry.Load(DataDir()), new Random(1));
+        zone.Start(0);
+        monsterId = zone.SpawnMonster("ember_imp", monsterX, 0);
+        var c = new TestClient(zone.Port);
+        RunUntil(zone, c, () => c.Server is not null);
+        c.Send(new Handshake(Protocol.Version, new TokenService(Key).Issue(7).Token));
+        RunUntil(zone, c, () => c.Received.OfType<HandshakeResult>().Any());
+        return (zone, c, c.Received.OfType<HandshakeResult>().Single().PlayerEntityId);
+    }
+
+    [Fact]
+    public void ScriptedPlayerKillsMonsterWithServerComputedDamage()
+    {
+        var (zone, c, me) = StartCombat(out var imp);
+        using var _z = zone; using var _c = c;
+        RunUntil(zone, c, () => c.Received.OfType<EntitySnapshot>().Any(s => s.Entities.Any(e => e.Id == imp)));
+        var maxHp = c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == imp).MaxHp;
+
+        uint seq = 0;
+        RunUntil(zone, [c], () =>
+        {
+            c.Send(new SkillIntent(++seq, "race_a_trainee_strike", imp));
+            return c.Received.OfType<DamageEvent>().Where(d => d.SourceId == me && d.TargetId == imp).Sum(d => d.Amount) >= maxHp;
+        }, maxMs: 30000);
+
+        var hits = c.Received.OfType<DamageEvent>().Where(d => d.SourceId == me).ToList();
+        Assert.All(hits, h => Assert.InRange(h.Amount, 1, 50));                            // computed by Combat.Damage, not by the client
+        Assert.True(hits.Zip(hits.Skip(1)).All(p => p.Second.Tick - p.First.Tick >= 20)); // 1 s global cooldown at 20 Hz
+        Assert.Contains(c.Received.OfType<SkillRejected>(), r => r.Reason == "on cooldown");
+        Assert.Contains(c.Received.OfType<DamageEvent>(), d => d.SourceId == imp && d.TargetId == me); // the monster fought back
+        RunUntil(zone, c, () => c.Received.OfType<EntitySnapshot>().Last().Entities.All(e => e.Id != imp)); // dead monsters leave snapshots
+    }
+
+    [Fact]
+    public void InvalidSkillIntentsAreRejected()
+    {
+        var (zone, c, _) = StartCombat(out var imp, monsterX: 100);
+        using var _z = zone; using var _c = c;
+        c.Send(new SkillIntent(1, "race_a_trainee_strike", imp));
+        c.Send(new SkillIntent(2, "race_b_trainee_race_b_trainee_strike", imp));
+        c.Send(new SkillIntent(3, "race_a_trainee_strike", 9999));
+        RunUntil(zone, c, () => c.Received.OfType<SkillRejected>().Count() >= 3);
+        var reasons = c.Received.OfType<SkillRejected>().OrderBy(r => r.Seq).Select(r => r.Reason).ToArray();
+        Assert.Equal(["out of range", "skill not available", "invalid target"], reasons);
+        Assert.Empty(c.Received.OfType<DamageEvent>());
+    }
 }

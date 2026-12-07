@@ -1,4 +1,5 @@
 using Elth.Persistence;
+using Elth.Shared.Definitions;
 using Elth.Zone;
 using Npgsql;
 
@@ -17,10 +18,31 @@ ICharacterSource characters = db is null
     ? new DevCharacterSource()
     : new DbCharacterSource(new CharacterRepository(db), zoneId);
 
-using var zone = new ZoneServer(new TokenService(key), characters);
+// Content: ELTH_DATA, or the nearest "data" folder above the working directory.
+var dataDir = Environment.GetEnvironmentVariable("ELTH_DATA") ?? FindDataDir(Directory.GetCurrentDirectory())
+              ?? throw new InvalidOperationException("data folder not found; set ELTH_DATA");
+var content = ContentRegistry.Load(dataDir);
+
+using var zone = new ZoneServer(new TokenService(key), characters, content);
+// shortcut: zone data has no spawn points yet, so monsters stand in a ring 15-35 m around the origin.
+if (content.Zones.TryGetValue(zoneId, out var zoneDef))
+    foreach (var spawn in zoneDef.MonsterSpawns)
+        for (var i = 0; i < spawn.Count; i++)
+        {
+            var angle = i * 2 * MathF.PI / spawn.Count;
+            var radius = 15 + 20 * (i % 2);
+            zone.SpawnMonster(spawn.MonsterId, radius * MathF.Cos(angle), radius * MathF.Sin(angle), spawn.RespawnSeconds);
+        }
 zone.Anomaly += (characterId, kind) => Console.WriteLine($"ANOMALY character={characterId} {kind}"); // shortcut: console until audit_event writes are wired
 zone.Start(port);
 Console.WriteLine($"Zone {zoneId} listening on UDP {zone.Port}, {ZoneServer.TickRate} Hz, characters from {(db is null ? "dev source" : "PostgreSQL")}");
 using var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); };
 try { await zone.RunAsync(cts.Token); } catch (OperationCanceledException) { }
+
+static string? FindDataDir(string dir)
+{
+    for (var d = new DirectoryInfo(dir); d is not null; d = d.Parent)
+        if (Directory.Exists(Path.Combine(d.FullName, "data", "races"))) return Path.Combine(d.FullName, "data");
+    return null;
+}

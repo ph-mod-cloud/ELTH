@@ -26,6 +26,10 @@ public static class MonsterRanks
     public static long XpForKill(int monsterLevel, MonsterRank rank) => BaseXp(monsterLevel) * Multiplier(rank);
     public static int JpForKill(int monsterLevel, MonsterRank rank) => BaseJp(monsterLevel) * Multiplier(rank);
 
+    // Starter values (proposal): a normal monster's max HP and the damage of one basic hit, before the rank multiplier.
+    public static long BaseHp(int monsterLevel) => 100 + 10L * monsterLevel;
+    public static long BaseHitDamage(int monsterLevel) => 5 + monsterLevel;
+
     /// <summary>HP or damage of a ranked monster from the normal value.</summary>
     public static long Scale(long normalValue, MonsterRank rank) => normalValue * Multiplier(rank);
 }
