@@ -23,9 +23,10 @@ public sealed class DevCharacterSource : ICharacterSource
 /// </summary>
 public sealed class ZoneServer : IDisposable
 {
-    public const int TickRate = 20;
-    public const float TickSeconds = 1f / TickRate;
-    public const float MoveSpeed = 5f;                 // metres per second; starter value
+    public const int TickRate = Movement.TickRate;
+    public const float TickSeconds = Movement.TickSeconds;
+    public const float MoveSpeed = Movement.MoveSpeed;
+    public const int MaxQueuedInputs = 10;             // about half a second of input; more is dropped
     public const string ConnectionKey = "elth";
     public const float CellSize = 32f;                 // interest grid: each player sees its cell and the 8 around it
     public const int MaxInputsPerTick = 3;             // a 20 Hz client sends 1; more is flooding
@@ -40,7 +41,7 @@ public sealed class ZoneServer : IDisposable
         public long CharacterId { get; } = spawn.CharacterId;
         public float X = spawn.X, Y = spawn.Y, Z = spawn.Z, Yaw;
         public int Hp = spawn.Hp, MaxHp = spawn.MaxHp;
-        public MoveInput? LastInput;
+        public readonly Queue<MoveInput> Inputs = new();
         public uint LastProcessedSeq;
         public int InputsThisTick;
     }
@@ -106,12 +107,9 @@ public sealed class ZoneServer : IDisposable
             case MoveInput m when player is not null:
                 if (++player.InputsThisTick == MaxInputsPerTick + 1) Anomaly?.Invoke(player.CharacterId, "input flood");
                 if (m.DirX * m.DirX + m.DirZ * m.DirZ > 1.0001f)
-                {
-                    Anomaly?.Invoke(player.CharacterId, "speed hack: move direction longer than 1");
-                    var len = MathF.Sqrt(m.DirX * m.DirX + m.DirZ * m.DirZ);
-                    m = m with { DirX = m.DirX / len, DirZ = m.DirZ / len };        // corrected, not trusted
-                }
-                if (m.Seq > player.LastProcessedSeq) player.LastInput = m;   // drop stale or replayed inputs
+                    Anomaly?.Invoke(player.CharacterId, "speed hack: move direction longer than 1"); // Movement.Step clamps it
+                var newest = player.Inputs.Count > 0 ? player.Inputs.Last().Seq : player.LastProcessedSeq;
+                if (m.Seq > newest && player.Inputs.Count < MaxQueuedInputs) player.Inputs.Enqueue(m); // drop stale, replayed or excess
                 break;
             case SkillIntent when player is not null:
                 break; // skill handling arrives with task 27
@@ -150,10 +148,10 @@ public sealed class ZoneServer : IDisposable
 
     void Move(Player p)
     {
-        if (p.LastInput is not { } m) return;
+        // One queued input per tick, the same step the client predicts with; no input means no movement.
+        if (!p.Inputs.TryDequeue(out var m)) return;
         var (oldX, oldZ) = (p.X, p.Z);
-        p.X += m.DirX * MoveSpeed * TickSeconds;
-        p.Z += m.DirZ * MoveSpeed * TickSeconds;
+        (p.X, p.Z) = Movement.Step(p.X, p.Z, m.DirX, m.DirZ);
         // Teleport check: no code path may move a player further than one tick of max speed.
         var step = MathF.Sqrt((p.X - oldX) * (p.X - oldX) + (p.Z - oldZ) * (p.Z - oldZ));
         if (step > MoveSpeed * TickSeconds * 1.01f)
