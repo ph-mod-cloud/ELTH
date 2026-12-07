@@ -2,6 +2,15 @@
 
 ELTH is a standalone, original Fantasy MMORPG. This file holds the rules every coding session must follow. The full design is in `docs/ELTH_DESIGN.md`; the reasoning behind it is in `docs/ELTH_DEBATE.md`; owner decisions are recorded one per file in `docs/decisions/`.
 
+## Owner's fixed rule: change only what was asked (never break other code)
+
+Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلمس اي كود ماله دخل نهائيا لا تعدل كود وتخرب غيره"
+
+- Change only the code the current request needs. Never touch, refactor, reformat, rename or "clean up" code that is not part of the request, even if it looks wrong.
+- Before editing, find every caller and test of the code you change; after editing, run the full test suite and the data validator. If anything else breaks, fix your change, not the other code.
+- If a request truly needs a change outside its area, stop and ask the owner first, naming the file and the reason.
+- This rule has no exceptions and overrides convenience.
+
 ## Before you start any task
 
 1. Read the relevant section of `docs/ELTH_DESIGN.md`.
