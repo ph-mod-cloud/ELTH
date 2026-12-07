@@ -17,7 +17,11 @@ public enum CubeKind { Damage, Defense }
 /// <summary>Every weapon has attack speed (attacks per second), physical damage and magic damage.</summary>
 public sealed record WeaponStats(WeaponType Type, double AttackSpeed, int PhysicalDamage, int MagicDamage);
 public enum BindRule { None, OnPickup, OnEquip }
-public enum MonsterRank { Normal, Elite, Miniboss, Boss }
+/// <summary>
+/// Monster ranks (D15): Normal (world), Elite (dungeon "++"), SubBoss ("**"), Boss (main dungeon boss),
+/// FinalBoss (last dungeon boss). Multipliers are in Formulas.MonsterRanks.
+/// </summary>
+public enum MonsterRank { Normal, Elite, SubBoss, Boss, FinalBoss }
 public enum QuestType { Story, Class, Trial, Side }
 
 public sealed record ItemDef

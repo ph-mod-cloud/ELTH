@@ -80,6 +80,7 @@ Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلم
 - The owner's progression structure is inspired by an existing game: borrow the structural idea only, never names, art, story or content.
 - (2026-12-07) D9: every specialization, sub-specialization and Sovereign specialization has its own active and passive skills.
 - (2026-12-07) D10 to D13: the owner adopted the reference game's whole system (structure and mechanics). `docs/INSPIRATION_MAP.md` is approved and overrides older design text where they differ: a companion specialization per race with 1 sub-specialization, 6 companion rarity tiers, card + fight + chance taming with card merging, companion fusion (Companion Enhancement is a seventh stored value). Names, content and numbers stay ELTH's own.
+- (2026-12-07) D14: JP comes from quests and monster kills, scaled by rank. D15: monster ranks normal x1, elite "++" x5, sub-boss "**" x15, main boss x75, final boss x150 (HP, damage, XP, JP).
 
 ## Working conventions
 

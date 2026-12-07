@@ -240,7 +240,7 @@ public sealed class ContentRegistry
                 if (!Bosses.ContainsKey(b)) errors.Add($"dungeon '{d.Id}': unknown boss '{b}'");
         }
         foreach (var b in Bosses.Values)
-            if (!Monsters.TryGetValue(b.MonsterId, out var m) || m.Rank != MonsterRank.Boss)
+            if (!Monsters.TryGetValue(b.MonsterId, out var m) || m.Rank is not (MonsterRank.SubBoss or MonsterRank.Boss or MonsterRank.FinalBoss))
                 errors.Add($"boss '{b.Id}': monsterId '{b.MonsterId}' is not a boss-rank monster");
         foreach (var q in Quests.Values)
         {
