@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/server/">
+    <Project Path="server/Elth.Auth/Elth.Auth.csproj" />
+    <Project Path="server/Elth.Persistence/Elth.Persistence.csproj" />
+    <Project Path="server/Elth.Server.Tests/Elth.Server.Tests.csproj" />
+    <Project Path="server/Elth.Zone/Elth.Zone.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/Elth.Shared.Tests/Elth.Shared.Tests.csproj" />
+    <Project Path="shared/Elth.Shared/Elth.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Elth.BalanceAudit/Elth.BalanceAudit.csproj" />
+    <Project Path="tools/Elth.DataValidator/Elth.DataValidator.csproj" />
+    <Project Path="tools/Elth.LoadBot/Elth.LoadBot.csproj" />
+  </Folder>
+</Solution>

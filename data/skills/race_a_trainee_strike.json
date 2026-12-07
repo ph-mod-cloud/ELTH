@@ -1,0 +1,13 @@
+{
+  "id": "race_a_trainee_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_TRAINEE_STRIKE",
+  "ownerType": "character",
+  "ownerRef": "race_a_trainee",
+  "unlockLevel": 1,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "power",
+  "cooldown": 0,
+  "milestoneRank5": "hits a second target",
+  "milestoneRank10": "applies a short slow"
+}

@@ -1,0 +1,32 @@
+# ELTH
+
+Fantasy MMORPG. Design: `docs/ELTH_DESIGN.md` (English, used by coding agents) and `docs/ELTH_DESIGN.ar.md` (Arabic). Project rules: `CLAUDE.md`.
+
+## First-time setup (Windows)
+
+1. Open PowerShell in this folder and run: `powershell -ExecutionPolicy Bypass -File .\setup.ps1`
+   It installs Git, the .NET 10 SDK, Godot 4 (.NET edition) and Docker Desktop.
+2. Close and reopen PowerShell, then check the build:
+   ```
+   dotnet build
+   dotnet test
+   ```
+   Both should succeed with 0 errors.
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `shared/` | `Elth.Shared`: game rules and formulas, no engine code (net8.0 so the Godot client can use it) |
+| `server/` | `Elth.Auth` (login), `Elth.Zone` (game server), `Elth.Persistence` (database) |
+| `client/` | Godot project (created in backlog task 25) |
+| `data/` | Game content definitions (races, classes, skills, companions, ...) |
+| `tools/` | Data validator, balance audit, load-test bots |
+| `infra/` | Docker Compose and database migrations |
+| `docs/` | Design, debate, owner decisions |
+
+Check content data: `dotnet run --project tools/Elth.DataValidator` (prints OK or every error).
+
+Content schemas are the strict C# records in `shared/Elth.Shared/Definitions` (unknown or missing fields are rejected), instead of separate JSON Schema files: one source of truth for client, server and validator.
+
+Done: tasks 1, 2, 4, 7 to 13 (Race/Class/Skill only; companion, item and zone definitions come with their tasks). Next: tasks 14 to 16 (companion, passive and taming rules). Task 3 (CI) waits until the project moves to GitHub.

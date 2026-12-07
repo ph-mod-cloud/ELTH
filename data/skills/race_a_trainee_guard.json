@@ -1,0 +1,13 @@
+{
+  "id": "race_a_trainee_guard",
+  "namePlaceholder": "PLACEHOLDER_SKILL_TRAINEE_GUARD",
+  "ownerType": "character",
+  "ownerRef": "race_a_trainee",
+  "unlockLevel": 1,
+  "job": "defensive",
+  "basePower": 0.6,
+  "scalingStat": "vitality",
+  "cooldown": 12,
+  "milestoneRank5": "also cleanses one slow",
+  "milestoneRank10": "cooldown 10 s"
+}

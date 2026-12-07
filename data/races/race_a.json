@@ -1,0 +1,6 @@
+{
+  "id": "race_a",
+  "namePlaceholder": "PLACEHOLDER_RACE_A",
+  "baseStats": { "power": 12, "agility": 9, "intellect": 8, "vitality": 12, "spirit": 9 },
+  "trainingClassId": "race_a_trainee"
+}

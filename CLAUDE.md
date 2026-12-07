@@ -1,0 +1,77 @@
+# CLAUDE.md: ELTH project rules
+
+ELTH is a standalone, original Fantasy MMORPG. This file holds the rules every coding session must follow. The full design is in `docs/ELTH_DESIGN.md`; the reasoning behind it is in `docs/ELTH_DEBATE.md`; owner decisions are recorded one per file in `docs/decisions/`.
+
+## Before you start any task
+
+1. Read the relevant section of `docs/ELTH_DESIGN.md`.
+2. Check whether the item you touch is tagged **[APPROVED]** or **[PROPOSAL – needs owner approval]**. Never change an approved item. You may build on a proposal for prototyping, but keep its tag and do not describe it as final.
+3. If a task needs a decision that is not in the design or in `docs/decisions/`, do not invent it. Use the recommended option from section 9 of the design, mark it clearly as a proposal in code comments or data, and list it in your summary.
+
+## Architecture rules
+
+- **Game rules live in `shared/Elth.Shared` and in `data/`, never in engine scripts.** The Godot client in `client/` handles input, rendering, UI and prediction only.
+- **The server is authoritative.** Clients send intent (move input, "use skill X on target Y", "attempt tame"), never results. All randomness, damage, healing, drops, taming, XP, currency and inventory changes happen on the server.
+- **Static content lives in `data/` as schema-validated files.** Player state lives in PostgreSQL. Do not put content definitions in the database.
+- **Every currency or item change** writes a ledger or audit entry with a reason code. Every item instance has a unique ID.
+- Formulas and rules need unit tests. Data changes must pass `tools/Elth.DataValidator` and `tools/Elth.BalanceAudit` in CI.
+- Do not write game code that is not covered by a task in the backlog (section 8 of the design) or a direct request.
+
+## Naming rules
+
+- Use `PLACEHOLDER_` prefixes or letter/number labels (Race A, Family 1, T1 to T5) for every race, class, companion, kingdom, zone, boss and character name until the owner approves a name in `docs/decisions/`.
+- Code, file names, identifiers and technical terms are in English.
+
+## Progression rules to protect in code
+
+- Keep six separate stored values: Character Level, JP, Skill Points, Skill Level, Companion Level, Companion Evolution Stage. No field, function or UI may merge or derive one from another.
+- Evolving a companion never changes its Companion Level. Leveling a companion never triggers evolution.
+
+## Mandatory AI rules (from the owner, do not edit)
+
+1. Treat ELTH as a standalone, original MMORPG.
+2. Do not change approved systems without the owner's approval.
+3. Do not invent final details and claim they are approved; no final names for races, classes, companions, kingdoms or characters.
+4. Always separate "approved" from "new proposal".
+5. Do not make races unequal in total power.
+6. Do not make companions similar to each other.
+7. Do not make evolution just bigger numbers.
+8. Keep the active + passive skill system.
+9. Keep 2 Skill Points per level up to Level 60.
+10. Keep new active skills every 20 levels.
+11. Keep the first specialization requirement: Level 10 + JP 10.
+12. Keep Companion Level independent of Evolution Stage.
+13. Give every companion its own combat and visual identity.
+14. Never make old skills irrelevant to upgrade.
+15. Never make the Tamer class best at everything.
+16. Base balance on different roles, not identical abilities.
+
+## Approved decisions (frozen)
+
+- Project name ELTH; Fantasy MMORPG.
+- Three races equal in total power.
+- Characters start as Trainee.
+- First specialization at Level 10 + JP 10.
+- 2 Skill Points per level up to Level 60.
+- Old skill levels can be upgraded.
+- New active skills every 20 levels.
+- Active and passive skills both exist.
+- Passives start locked and unlock through companion evolutions.
+- Extra passive slot tied to the 2nd evolution.
+- Companions are mythical creatures with visual + combat evolution stages.
+- Tamer class specializes in taming.
+- World, story, zones, bosses and group content exist.
+- (2026-12-06) Trainee first; at Level 10 + JP 10 choose 1 of 3 specializations per race.
+- (2026-12-06) At Level 60 + JP 50 the specialization opens 2 sub-specializations (choose one).
+- (2026-12-06) At Level 150 the Sovereign specialization unlocks: the strongest version of the same specialization. Character Level reaches at least 150.
+- (2026-12-06) Companion Stage 1 covers Companion Level 1 to 60; at 60 the level stops but companion XP keeps accumulating.
+- (2026-12-06) Second evolution (Stage 2): larger, stronger form; the companion's skill tree grows to serve the companion and its role.
+- (2026-12-06) Companion Level 120: final evolution (Stage 3), largest form, advanced skill tree with the best skills for its category, type and orientation.
+- (2026-12-06) Every remaining proposal in docs/ELTH_DESIGN.md is approved as the working baseline (decision D8), using the recommended option of each open decision. Names stay placeholders until the owner names them.
+- The owner's progression structure is inspired by an existing game: borrow the structural idea only, never names, art, story or content.
+
+## Working conventions
+
+- One task, one focused commit; tests pass before committing.
+- When a change affects balance numbers, update `data/balance/` and note the old and new values in the commit message.
+- Record every new owner decision as a file in `docs/decisions/` and update the matching tag in `docs/ELTH_DESIGN.md`.

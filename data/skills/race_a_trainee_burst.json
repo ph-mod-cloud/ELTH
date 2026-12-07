@@ -1,0 +1,13 @@
+{
+  "id": "race_a_trainee_burst",
+  "namePlaceholder": "PLACEHOLDER_SKILL_TRAINEE_BURST",
+  "ownerType": "character",
+  "ownerRef": "race_a_trainee",
+  "unlockLevel": 6,
+  "job": "burst",
+  "basePower": 2.4,
+  "scalingStat": "power",
+  "cooldown": 8,
+  "milestoneRank5": "knocks back",
+  "milestoneRank10": "resets on kill"
+}
