@@ -11,6 +11,13 @@ Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلم
 - If a request truly needs a change outside its area, stop and ask the owner first, naming the file and the reason.
 - This rule has no exceptions and overrides convenience.
 
+## Owner's working method (2026-12-07, strict, not up for debate)
+
+1. **Think before coding.** State assumptions explicitly; if uncertain, ask. If several interpretations exist, present them, never pick silently. If a simpler approach exists, say so and push back when warranted. If something is unclear, stop, name what is confusing, and ask.
+2. **Simplicity first.** Minimum code that solves the problem. No features beyond the request, no abstractions for single-use code, no unrequested flexibility or configurability, no error handling for impossible scenarios. If 200 lines could be 50, rewrite it.
+3. **Surgical changes.** Touch only what you must. Do not "improve" adjacent code, comments or formatting; do not refactor what is not broken; match the existing style. Mention unrelated dead code, never delete it. Remove only the imports, variables and functions your own change made unused. Every changed line must trace to the request.
+4. **Goal-driven execution.** Turn each task into verifiable goals (a test that reproduces the bug, tests for invalid input, tests passing before and after a refactor). For multi-step tasks state a brief plan: `1. [Step] -> verify: [check]`. Loop until verified.
+
 ## Before you start any task
 
 1. Read the relevant section of `docs/ELTH_DESIGN.md`.
