@@ -1,0 +1,140 @@
+using System.Text;
+
+namespace Elth.Shared.Net;
+
+// Wire protocol (task 21). Transport-independent: LiteNetLib carries the bytes.
+// Clients send intent only; every result (position, damage, HP) comes from the server.
+
+public enum MessageType : byte
+{
+    // client -> server (intent)
+    Handshake = 1, MoveInput = 2, SkillIntent = 3,
+    // server -> client (results)
+    HandshakeResult = 64, EntitySnapshot = 65, DamageEvent = 66, SkillRejected = 67,
+}
+
+public interface IMessage { MessageType Type { get; } }
+public interface IClientMessage : IMessage;
+public interface IServerMessage : IMessage;
+
+public sealed record Handshake(ushort ProtocolVersion, string Token) : IClientMessage
+{ public MessageType Type => MessageType.Handshake; }
+
+/// <summary>Desired move direction (length up to 1) for one input tick. Never a position.</summary>
+public sealed record MoveInput(uint Seq, float DirX, float DirZ) : IClientMessage
+{ public MessageType Type => MessageType.MoveInput; }
+
+public sealed record SkillIntent(uint Seq, string SkillId, uint TargetEntityId) : IClientMessage
+{ public MessageType Type => MessageType.SkillIntent; }
+
+public sealed record HandshakeResult(bool Accepted, uint PlayerEntityId, string Reason) : IServerMessage
+{ public MessageType Type => MessageType.HandshakeResult; }
+
+public readonly record struct EntityState(uint Id, float X, float Y, float Z, float Yaw, int Hp, int MaxHp);
+
+public sealed record EntitySnapshot(uint Tick, uint LastProcessedInputSeq, EntityState[] Entities) : IServerMessage
+{
+    public MessageType Type => MessageType.EntitySnapshot;
+    public bool Equals(EntitySnapshot? o) => o is not null && Tick == o.Tick
+        && LastProcessedInputSeq == o.LastProcessedInputSeq && Entities.SequenceEqual(o.Entities);
+    public override int GetHashCode() => HashCode.Combine(Tick, LastProcessedInputSeq, Entities.Length);
+}
+
+public sealed record DamageEvent(uint Tick, uint SourceId, uint TargetId, int Amount, bool Crit) : IServerMessage
+{ public MessageType Type => MessageType.DamageEvent; }
+
+public sealed record SkillRejected(uint Seq, string Reason) : IServerMessage
+{ public MessageType Type => MessageType.SkillRejected; }
+
+public sealed class ProtocolException(string message) : Exception(message);
+
+public static class Protocol
+{
+    public const ushort Version = 1;
+    public const int MaxStringBytes = 2048;       // JWTs fit; bounds what a client can make the server allocate
+    public const int MaxSnapshotEntities = 1024;
+
+    public static byte[] Write(IMessage m)
+    {
+        using var ms = new MemoryStream();
+        using var w = new BinaryWriter(ms, Encoding.UTF8);
+        w.Write((byte)m.Type);
+        switch (m)
+        {
+            case Handshake h: w.Write(h.ProtocolVersion); WriteString(w, h.Token); break;
+            case MoveInput mi: w.Write(mi.Seq); w.Write(mi.DirX); w.Write(mi.DirZ); break;
+            case SkillIntent s: w.Write(s.Seq); WriteString(w, s.SkillId); w.Write(s.TargetEntityId); break;
+            case HandshakeResult r: w.Write(r.Accepted); w.Write(r.PlayerEntityId); WriteString(w, r.Reason); break;
+            case EntitySnapshot s:
+                w.Write(s.Tick); w.Write(s.LastProcessedInputSeq); w.Write((ushort)s.Entities.Length);
+                foreach (var e in s.Entities)
+                { w.Write(e.Id); w.Write(e.X); w.Write(e.Y); w.Write(e.Z); w.Write(e.Yaw); w.Write(e.Hp); w.Write(e.MaxHp); }
+                break;
+            case DamageEvent d: w.Write(d.Tick); w.Write(d.SourceId); w.Write(d.TargetId); w.Write(d.Amount); w.Write(d.Crit); break;
+            case SkillRejected s: w.Write(s.Seq); WriteString(w, s.Reason); break;
+            default: throw new ProtocolException($"unknown message {m.GetType().Name}");
+        }
+        return ms.ToArray();
+    }
+
+    /// <summary>Server side: reads untrusted client bytes. Only intent messages are accepted.</summary>
+    public static IClientMessage ReadClient(byte[] data) =>
+        Read(data) as IClientMessage ?? throw new ProtocolException("server message sent by a client");
+
+    /// <summary>Client side: reads server bytes.</summary>
+    public static IServerMessage ReadServer(byte[] data) =>
+        Read(data) as IServerMessage ?? throw new ProtocolException("client message sent by the server");
+
+    static IMessage Read(byte[] data)
+    {
+        try
+        {
+            using var r = new BinaryReader(new MemoryStream(data), Encoding.UTF8);
+            IMessage m = (MessageType)r.ReadByte() switch
+            {
+                MessageType.Handshake => new Handshake(r.ReadUInt16(), ReadString(r)),
+                MessageType.MoveInput => ValidMove(new MoveInput(r.ReadUInt32(), r.ReadSingle(), r.ReadSingle())),
+                MessageType.SkillIntent => new SkillIntent(r.ReadUInt32(), ReadString(r), r.ReadUInt32()),
+                MessageType.HandshakeResult => new HandshakeResult(r.ReadBoolean(), r.ReadUInt32(), ReadString(r)),
+                MessageType.EntitySnapshot => ReadSnapshot(r),
+                MessageType.DamageEvent => new DamageEvent(r.ReadUInt32(), r.ReadUInt32(), r.ReadUInt32(), r.ReadInt32(), r.ReadBoolean()),
+                MessageType.SkillRejected => new SkillRejected(r.ReadUInt32(), ReadString(r)),
+                var t => throw new ProtocolException($"unknown message type {(byte)t}"),
+            };
+            if (r.BaseStream.Position != data.Length) throw new ProtocolException("trailing bytes");
+            return m;
+        }
+        catch (EndOfStreamException) { throw new ProtocolException("message truncated"); }
+    }
+
+    static MoveInput ValidMove(MoveInput m) =>
+        float.IsFinite(m.DirX) && float.IsFinite(m.DirZ) && m.DirX * m.DirX + m.DirZ * m.DirZ <= 1.0001f
+            ? m : throw new ProtocolException("invalid move direction");
+
+    static EntitySnapshot ReadSnapshot(BinaryReader r)
+    {
+        var (tick, seq, count) = (r.ReadUInt32(), r.ReadUInt32(), r.ReadUInt16());
+        if (count > MaxSnapshotEntities) throw new ProtocolException("too many entities");
+        var list = new EntityState[count];
+        for (var i = 0; i < count; i++)
+            list[i] = new(r.ReadUInt32(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadInt32(), r.ReadInt32());
+        return new EntitySnapshot(tick, seq, list);
+    }
+
+    static void WriteString(BinaryWriter w, string s)
+    {
+        var bytes = Encoding.UTF8.GetBytes(s);
+        if (bytes.Length > MaxStringBytes) throw new ProtocolException("string too long");
+        w.Write((ushort)bytes.Length);
+        w.Write(bytes);
+    }
+
+    static string ReadString(BinaryReader r)
+    {
+        var len = r.ReadUInt16();
+        if (len > MaxStringBytes) throw new ProtocolException("string too long");
+        var bytes = r.ReadBytes(len);
+        if (bytes.Length != len) throw new EndOfStreamException();
+        return Encoding.UTF8.GetString(bytes);
+    }
+}
