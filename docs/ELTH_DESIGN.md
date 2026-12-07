@@ -34,6 +34,7 @@ The owner approved the plan's direction and clarified the progression structure 
 | D14 | (2026-12-07) **JP comes from quests and monster kills**, scaled by monster rank; replaces "never generic kills". | [APPROVED] |
 | D15 | (2026-12-07) **Monster ranks:** normal x1, dungeon elite "++" x5, sub-boss "**" x15, main boss x75, final boss x150, applied to HP, damage, XP and JP. | [APPROVED] |
 | D16 | (2026-12-07) **Game title: صحوة ازفيل (Azfel Awakening).** ELTH stays the internal project/code name. | [APPROVED] |
+| D17 | (2026-12-07) **PC game, mouse and keyboard only.** Runs on Windows PCs and handhelds; no gamepad support. | [APPROVED] |
 
 **How this document reads D5 to D7.** Each companion has three forms. Stage 1 (first form) covers Companion Level 1 to 60. Stage 2 (the owner's "second evolution", the second form) starts at Companion Level 60 and covers levels up to 120. Stage 3 (the "final evolution") starts at Companion Level 120. Companion Level and Evolution Stage stay two separately stored values; the stage sets the companion's level cap, which is the link the owner chose. In older text below, "1st evolution" means the evolution into Stage 2 and "2nd evolution" means the evolution into Stage 3. Details these decisions left open were approved with D8, using the recommended options in section 9.
 

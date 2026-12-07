@@ -64,7 +64,7 @@ Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلم
 
 ## Approved decisions (frozen)
 
-- Project name ELTH; Fantasy MMORPG. (2026-12-07) D16: game title is صحوة ازفيل (Azfel Awakening); ELTH stays the internal project and code name.
+- Project name ELTH; Fantasy MMORPG. (2026-12-07) D16: game title is صحوة ازفيل (Azfel Awakening); ELTH stays the internal project and code name. D17: PC game (Windows PCs and handhelds), mouse and keyboard only, no gamepad.
 - Three races equal in total power.
 - Characters start as Trainee.
 - First specialization at Level 10 + JP 10.
