@@ -1,0 +1,11 @@
+{
+  "id": "race_a_hunter",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_HUNTER",
+  "tier": "specialization",
+  "parentClassId": "race_a_trainee",
+  "roles": [
+    "assassinRanger",
+    "tamer"
+  ]
+}

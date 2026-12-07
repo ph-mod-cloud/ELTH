@@ -1,0 +1,11 @@
+{
+  "id": "race_a_frontline_war_cry",
+  "namePlaceholder": "PLACEHOLDER_SKILL_War_Cry",
+  "ownerType": "character",
+  "ownerRef": "race_a_frontline",
+  "unlockLevel": 20,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 15
+}

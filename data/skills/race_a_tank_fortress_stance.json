@@ -1,0 +1,11 @@
+{
+  "id": "race_a_tank_fortress_stance",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Fortress_Stance",
+  "ownerType": "character",
+  "ownerRef": "race_a_tank",
+  "unlockLevel": 60,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "vitality",
+  "cooldown": 20
+}

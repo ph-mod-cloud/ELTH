@@ -1,0 +1,11 @@
+{
+  "id": "race_a_warrior_titan_blade",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Titan_Blade",
+  "ownerType": "character",
+  "ownerRef": "race_a_warrior",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "power",
+  "cooldown": 45
+}

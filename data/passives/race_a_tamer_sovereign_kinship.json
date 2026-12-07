@@ -1,0 +1,7 @@
+{
+  "id": "race_a_tamer_sovereign_kinship",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Kinship",
+  "classId": "race_a_tamer_sovereign",
+  "effect": "Companion critical hits shorten your command cooldowns by 0.5 s.",
+  "internalCooldownSeconds": 8
+}

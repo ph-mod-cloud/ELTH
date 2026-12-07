@@ -1,0 +1,11 @@
+{
+  "id": "race_a_hunter_smoke_veil",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Smoke_Veil",
+  "ownerType": "character",
+  "ownerRef": "race_a_hunter",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "agility",
+  "cooldown": 20
+}

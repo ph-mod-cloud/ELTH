@@ -1,0 +1,12 @@
+{
+  "id": "race_a_healer_renew",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Renew",
+  "ownerType": "character",
+  "ownerRef": "race_a_healer",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "spirit",
+  "cooldown": 0,
+  "element": "light"
+}

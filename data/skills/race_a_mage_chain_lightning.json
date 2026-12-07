@@ -1,0 +1,12 @@
+{
+  "id": "race_a_mage_chain_lightning",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Chain_Lightning",
+  "ownerType": "character",
+  "ownerRef": "race_a_mage",
+  "unlockLevel": 120,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "intellect",
+  "cooldown": 12,
+  "element": "air"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_a_warrior_battle_leap",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Battle_Leap",
+  "ownerType": "character",
+  "ownerRef": "race_a_warrior",
+  "unlockLevel": 120,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "power",
+  "cooldown": 15
+}

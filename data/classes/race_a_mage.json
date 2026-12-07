@@ -1,0 +1,10 @@
+{
+  "id": "race_a_mage",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_MAGE",
+  "tier": "subSpecialization",
+  "parentClassId": "race_a_arcane",
+  "roles": [
+    "mage"
+  ]
+}

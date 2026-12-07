@@ -1,0 +1,10 @@
+{
+  "id": "race_a_healer",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_HEALER",
+  "tier": "subSpecialization",
+  "parentClassId": "race_a_arcane",
+  "roles": [
+    "supportHealer"
+  ]
+}

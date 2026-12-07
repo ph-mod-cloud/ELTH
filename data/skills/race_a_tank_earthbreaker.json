@@ -1,0 +1,12 @@
+{
+  "id": "race_a_tank_earthbreaker",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Earthbreaker",
+  "ownerType": "character",
+  "ownerRef": "race_a_tank",
+  "unlockLevel": 100,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "vitality",
+  "cooldown": 12,
+  "element": "earth"
+}

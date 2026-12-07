@@ -1,0 +1,11 @@
+{
+  "id": "race_a_arcane_silence",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Silence",
+  "ownerType": "character",
+  "ownerRef": "race_a_arcane",
+  "unlockLevel": 40,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15
+}

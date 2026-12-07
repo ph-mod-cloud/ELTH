@@ -1,0 +1,10 @@
+{
+  "id": "race_a_tamer_sovereign",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_TAMER_SOVEREIGN",
+  "tier": "sovereign",
+  "parentClassId": "race_a_tamer",
+  "roles": [
+    "tamer"
+  ]
+}

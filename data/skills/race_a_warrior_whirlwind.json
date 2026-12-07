@@ -1,0 +1,11 @@
+{
+  "id": "race_a_warrior_whirlwind",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Whirlwind",
+  "ownerType": "character",
+  "ownerRef": "race_a_warrior",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "power",
+  "cooldown": 12
+}

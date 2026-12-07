@@ -1,0 +1,11 @@
+{
+  "id": "race_a_hunter_twin_fang",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Twin_Fang",
+  "ownerType": "character",
+  "ownerRef": "race_a_hunter",
+  "unlockLevel": 20,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "agility",
+  "cooldown": 12
+}

@@ -1,0 +1,7 @@
+{
+  "id": "race_a_hunter_bond",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Bond",
+  "classId": "race_a_hunter",
+  "effect": "When you and your companion hit the same target within 2 s, both gain +3% damage per rank.",
+  "statPctPerRank": 3
+}

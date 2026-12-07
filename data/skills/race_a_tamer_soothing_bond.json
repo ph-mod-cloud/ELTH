@@ -1,0 +1,11 @@
+{
+  "id": "race_a_tamer_soothing_bond",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Soothing_Bond",
+  "ownerType": "character",
+  "ownerRef": "race_a_tamer",
+  "unlockLevel": 100,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "spirit",
+  "cooldown": 20
+}

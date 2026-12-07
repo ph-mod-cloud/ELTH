@@ -1,0 +1,6 @@
+{
+  "id": "race_a_frontline_unbroken",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Unbroken",
+  "classId": "race_a_frontline",
+  "effect": "Each hit taken adds a Resolve stack (max 5, +2% defense each); Resolve fades out of combat."
+}

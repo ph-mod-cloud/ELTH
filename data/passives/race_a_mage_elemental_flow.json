@@ -1,0 +1,7 @@
+{
+  "id": "race_a_mage_elemental_flow",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Elemental_Flow",
+  "classId": "race_a_mage",
+  "effect": "Alternating elements gives +3% damage per rank.",
+  "statPctPerRank": 3
+}

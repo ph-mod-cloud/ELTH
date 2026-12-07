@@ -1,0 +1,11 @@
+{
+  "id": "race_a_arcane_blink",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Blink",
+  "ownerType": "character",
+  "ownerRef": "race_a_arcane",
+  "unlockLevel": 10,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_a_warrior_rending_strike",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Rending_Strike",
+  "ownerType": "character",
+  "ownerRef": "race_a_warrior",
+  "unlockLevel": 60,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "power",
+  "cooldown": 0
+}

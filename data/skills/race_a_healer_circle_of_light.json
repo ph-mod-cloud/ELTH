@@ -1,0 +1,12 @@
+{
+  "id": "race_a_healer_circle_of_light",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Circle_of_Light",
+  "ownerType": "character",
+  "ownerRef": "race_a_healer",
+  "unlockLevel": 80,
+  "job": "burst",
+  "basePower": 2.2,
+  "scalingStat": "spirit",
+  "cooldown": 12,
+  "element": "light"
+}

@@ -49,3 +49,14 @@ public sealed record SkillDef
     public string? MilestoneRank5 { get; init; }
     public string? MilestoneRank10 { get; init; }
 }
+
+/// <summary>A specialization's own passive (D9). Unlocks with its class tier; see Formulas.ClassPassives.</summary>
+public sealed record ClassPassiveDef
+{
+    public required string Id { get; init; }
+    public required string NamePlaceholder { get; init; }
+    public required string ClassId { get; init; }
+    public required string Effect { get; init; }
+    public double? StatPctPerRank { get; init; }          // stat passives; capped at Passives.PerPassiveCapPct at rank 5
+    public double? InternalCooldownSeconds { get; init; } // proc passives; at least Passives.MinInternalCooldownSeconds
+}

@@ -1,0 +1,12 @@
+{
+  "id": "race_a_mage_frost_nova",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Frost_Nova",
+  "ownerType": "character",
+  "ownerRef": "race_a_mage",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "intellect",
+  "cooldown": 15,
+  "element": "water"
+}

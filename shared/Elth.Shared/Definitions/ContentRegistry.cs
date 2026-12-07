@@ -11,6 +11,7 @@ public sealed class ContentRegistry
     public required IReadOnlyDictionary<string, ClassDef> Classes { get; init; }
     public required IReadOnlyDictionary<string, SkillDef> Skills { get; init; }
     public required IReadOnlyDictionary<string, CompanionSpeciesDef> Species { get; init; }
+    public required IReadOnlyDictionary<string, ClassPassiveDef> ClassPassives { get; init; }
     public required IReadOnlyDictionary<string, ItemDef> Items { get; init; }
     public required IReadOnlyDictionary<string, MonsterDef> Monsters { get; init; }
     public required IReadOnlyDictionary<string, ZoneDef> Zones { get; init; }
@@ -34,6 +35,7 @@ public sealed class ContentRegistry
             Races = LoadDir<RaceDef>(Path.Combine(dataDir, "races"), r => r.Id, errors),
             Classes = LoadDir<ClassDef>(Path.Combine(dataDir, "classes"), c => c.Id, errors),
             Skills = LoadDir<SkillDef>(Path.Combine(dataDir, "skills"), s => s.Id, errors),
+            ClassPassives = LoadDir<ClassPassiveDef>(Path.Combine(dataDir, "passives"), p => p.Id, errors),
             Species = LoadDir<CompanionSpeciesDef>(Path.Combine(dataDir, "companions"), s => s.Id, errors),
             Items = LoadDir<ItemDef>(Path.Combine(dataDir, "items"), i => i.Id, errors),
             Monsters = LoadDir<MonsterDef>(Path.Combine(dataDir, "monsters"), m => m.Id, errors),
@@ -81,8 +83,12 @@ public sealed class ContentRegistry
                 errors.Add($"skill '{s.Id}': unknown class '{s.OwnerRef}'");
             if (s.OwnerType == OwnerType.Companion && !Species.ContainsKey(s.OwnerRef))
                 errors.Add($"skill '{s.Id}': unknown species '{s.OwnerRef}'");
+            if (s.OwnerType == OwnerType.Character && Classes.TryGetValue(s.OwnerRef, out var owner)
+                && owner.Tier != ClassTier.Trainee && s.UnlockLevel < Formulas.ClassPassives.UnlockLevel(owner.Tier))
+                errors.Add($"skill '{s.Id}': unlockLevel {s.UnlockLevel} is below its class tier's level {Formulas.ClassPassives.UnlockLevel(owner.Tier)}");
             if (s.MaxSkillLevel is < 1 or > 10) errors.Add($"skill '{s.Id}': maxSkillLevel must be 1 to 10");
         }
+        CheckClassPassives(errors);
         CheckCompanions(errors);
         CheckWorld(errors);
         // Race equality (approved): every race has the same base stat total.
@@ -92,6 +98,7 @@ public sealed class ContentRegistry
         foreach (var name in Races.Values.Select(r => r.NamePlaceholder)
                      .Concat(Classes.Values.Select(c => c.NamePlaceholder))
                      .Concat(Skills.Values.Select(s => s.NamePlaceholder))
+                     .Concat(ClassPassives.Values.Select(p => p.NamePlaceholder))
                      .Concat(Species.Values.Select(s => s.NamePlaceholder))
                      .Concat(Species.Values.SelectMany(s => s.Stages.Select(st => st.NamePlaceholder)))
                      .Concat(Species.Values.SelectMany(s => s.Passives.Select(p => p.NamePlaceholder)))
@@ -101,6 +108,27 @@ public sealed class ContentRegistry
                      .Concat(Dungeons.Values.Select(d => d.NamePlaceholder))
                      .Concat(Quests.Values.Select(q => q.NamePlaceholder)))
             if (!name.StartsWith("PLACEHOLDER_")) errors.Add($"name '{name}' must start with PLACEHOLDER_");
+    }
+
+    void CheckClassPassives(List<string> errors)
+    {
+        foreach (var p in ClassPassives.Values)
+        {
+            var at = $"passive '{p.Id}'";
+            if (!Classes.TryGetValue(p.ClassId, out var c)) errors.Add($"{at}: unknown class '{p.ClassId}'");
+            else if (c.Tier == ClassTier.Trainee) errors.Add($"{at}: Trainee classes have no passive");
+            if (p.StatPctPerRank is { } pct && pct * Formulas.ClassPassives.MaxRank > Formulas.Passives.PerPassiveCapPct)
+                errors.Add($"{at}: rank {Formulas.ClassPassives.MaxRank} exceeds the {Formulas.Passives.PerPassiveCapPct}% per-passive cap");
+            if (p.InternalCooldownSeconds is { } icd && icd < Formulas.Passives.MinInternalCooldownSeconds)
+                errors.Add($"{at}: internalCooldownSeconds must be at least {Formulas.Passives.MinInternalCooldownSeconds}");
+        }
+        // D9: every specialization, sub-specialization and Sovereign class has exactly one passive of its own.
+        foreach (var c in Classes.Values.Where(c => c.Tier != ClassTier.Trainee))
+        {
+            var count = ClassPassives.Values.Count(p => p.ClassId == c.Id);
+            if (count != 1) errors.Add($"class '{c.Id}': needs exactly one passive, has {count}");
+            if (!Skills.Values.Any(s => s.OwnerRef == c.Id)) errors.Add($"class '{c.Id}': has no active skills");
+        }
     }
 
     void CheckCompanions(List<string> errors)

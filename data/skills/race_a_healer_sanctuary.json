@@ -1,0 +1,12 @@
+{
+  "id": "race_a_healer_sanctuary",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Sanctuary",
+  "ownerType": "character",
+  "ownerRef": "race_a_healer",
+  "unlockLevel": 140,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "spirit",
+  "cooldown": 45,
+  "element": "light"
+}

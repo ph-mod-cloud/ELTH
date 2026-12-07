@@ -1,0 +1,6 @@
+{
+  "id": "race_a_tamer_beast_master",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Beast_Master",
+  "classId": "race_a_tamer",
+  "effect": "Tamer advantages: taming progress x1.3, +10 roster slots, 4 loadout slots, tame up to 5 levels above."
+}

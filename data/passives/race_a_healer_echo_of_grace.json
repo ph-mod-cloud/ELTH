@@ -1,0 +1,6 @@
+{
+  "id": "race_a_healer_echo_of_grace",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Echo_of_Grace",
+  "classId": "race_a_healer",
+  "effect": "Overhealing becomes a small shield."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_a_arcane_arcane_bolt",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Arcane_Bolt",
+  "ownerType": "character",
+  "ownerRef": "race_a_arcane",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "intellect",
+  "cooldown": 0
+}

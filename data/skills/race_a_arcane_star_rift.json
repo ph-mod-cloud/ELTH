@@ -1,0 +1,11 @@
+{
+  "id": "race_a_arcane_star_rift",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Star_Rift",
+  "ownerType": "character",
+  "ownerRef": "race_a_arcane",
+  "unlockLevel": 40,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "intellect",
+  "cooldown": 45
+}

@@ -2,7 +2,7 @@ using Elth.Shared.Definitions;
 
 public class ContentTests
 {
-    static string RepoData()
+    internal static string RepoData()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "data"))) dir = dir.Parent;
@@ -95,4 +95,17 @@ public class ContentTests
         Assert.Contains(e.Errors, m => m.Contains("not a Trainee class"));
         Assert.Contains(e.Errors, m => m.Contains("PLACEHOLDER_"));
     }
+
+    [Fact]
+    public void ClassWithoutPassiveIsRejected()
+    {
+        var errors = ErrorsAfterEdit("passives/race_a_mage_elemental_flow.json", s => s.Replace("race_a_mage", "race_a_healer"));
+        Assert.Contains(errors, m => m.Contains("class 'race_a_mage': needs exactly one passive, has 0"));
+        Assert.Contains(errors, m => m.Contains("class 'race_a_healer': needs exactly one passive, has 2"));
+    }
+
+    [Fact]
+    public void SkillBelowItsTierLevelIsRejected() =>
+        Assert.Contains(ErrorsAfterEdit("skills/race_a_mage_meteor.json", s => s.Replace("\"unlockLevel\": 80", "\"unlockLevel\": 30")),
+            m => m.Contains("below its class tier's level 60"));
 }

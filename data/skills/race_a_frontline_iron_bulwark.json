@@ -1,0 +1,11 @@
+{
+  "id": "race_a_frontline_iron_bulwark",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Iron_Bulwark",
+  "ownerType": "character",
+  "ownerRef": "race_a_frontline",
+  "unlockLevel": 40,
+  "job": "signature",
+  "basePower": 3.0,
+  "scalingStat": "power",
+  "cooldown": 45
+}

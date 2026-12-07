@@ -1,0 +1,11 @@
+{
+  "id": "race_a_hunter_quick_shot",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Quick_Shot",
+  "ownerType": "character",
+  "ownerRef": "race_a_hunter",
+  "unlockLevel": 10,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "agility",
+  "cooldown": 0
+}

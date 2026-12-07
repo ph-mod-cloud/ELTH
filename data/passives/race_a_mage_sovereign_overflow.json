@@ -1,0 +1,7 @@
+{
+  "id": "race_a_mage_sovereign_overflow",
+  "namePlaceholder": "PLACEHOLDER_PASSIVE_Overflow",
+  "classId": "race_a_mage_sovereign",
+  "effect": "Critical hits refund resource.",
+  "internalCooldownSeconds": 8
+}

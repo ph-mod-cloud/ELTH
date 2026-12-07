@@ -1,0 +1,10 @@
+{
+  "id": "race_a_tank",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_TANK",
+  "tier": "subSpecialization",
+  "parentClassId": "race_a_frontline",
+  "roles": [
+    "tank"
+  ]
+}

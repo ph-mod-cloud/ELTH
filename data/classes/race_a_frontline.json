@@ -1,0 +1,11 @@
+{
+  "id": "race_a_frontline",
+  "raceId": "race_a",
+  "namePlaceholder": "PLACEHOLDER_CLASS_RACE_A_FRONTLINE",
+  "tier": "specialization",
+  "parentClassId": "race_a_trainee",
+  "roles": [
+    "tank",
+    "warrior"
+  ]
+}

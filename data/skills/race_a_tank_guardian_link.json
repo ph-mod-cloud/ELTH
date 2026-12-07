@@ -1,0 +1,11 @@
+{
+  "id": "race_a_tank_guardian_link",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Guardian_Link",
+  "ownerType": "character",
+  "ownerRef": "race_a_tank",
+  "unlockLevel": 80,
+  "job": "utility",
+  "basePower": 0.6,
+  "scalingStat": "vitality",
+  "cooldown": 15
+}

@@ -1,0 +1,11 @@
+{
+  "id": "race_a_frontline_rally",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Rally",
+  "ownerType": "character",
+  "ownerRef": "race_a_frontline",
+  "unlockLevel": 40,
+  "job": "defensive",
+  "basePower": 0.0,
+  "scalingStat": "power",
+  "cooldown": 20
+}
