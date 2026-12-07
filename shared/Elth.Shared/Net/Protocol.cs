@@ -8,9 +8,9 @@ namespace Elth.Shared.Net;
 public enum MessageType : byte
 {
     // client -> server (intent)
-    Handshake = 1, MoveInput = 2, SkillIntent = 3,
+    Handshake = 1, MoveInput = 2, SkillIntent = 3, SpendSkillPoint = 4,
     // server -> client (results)
-    HandshakeResult = 64, EntitySnapshot = 65, DamageEvent = 66, SkillRejected = 67,
+    HandshakeResult = 64, EntitySnapshot = 65, DamageEvent = 66, SkillRejected = 67, ProgressUpdate = 68, SkillRankUpdate = 69,
 }
 
 public interface IMessage { MessageType Type { get; } }
@@ -26,6 +26,10 @@ public sealed record MoveInput(uint Seq, float DirX, float DirZ) : IClientMessag
 
 public sealed record SkillIntent(uint Seq, string SkillId, uint TargetEntityId) : IClientMessage
 { public MessageType Type => MessageType.SkillIntent; }
+
+/// <summary>Task 28: raise one skill by one rank. The server checks level gates and Skill Points; rejections come back as SkillRejected.</summary>
+public sealed record SpendSkillPoint(uint Seq, string SkillId) : IClientMessage
+{ public MessageType Type => MessageType.SpendSkillPoint; }
 
 public sealed record HandshakeResult(bool Accepted, uint PlayerEntityId, string Reason) : IServerMessage
 { public MessageType Type => MessageType.HandshakeResult; }
@@ -45,6 +49,13 @@ public sealed record DamageEvent(uint Tick, uint SourceId, uint TargetId, int Am
 
 public sealed record SkillRejected(uint Seq, string Reason) : IServerMessage
 { public MessageType Type => MessageType.SkillRejected; }
+
+/// <summary>The player's own progression values, sent at spawn and whenever one changes. Kept as separate fields.</summary>
+public sealed record ProgressUpdate(int Level, long Xp, int Jp, int UnspentSkillPoints) : IServerMessage
+{ public MessageType Type => MessageType.ProgressUpdate; }
+
+public sealed record SkillRankUpdate(string SkillId, int SkillLevel) : IServerMessage
+{ public MessageType Type => MessageType.SkillRankUpdate; }
 
 public sealed class ProtocolException(string message) : Exception(message);
 
@@ -72,6 +83,9 @@ public static class Protocol
                 break;
             case DamageEvent d: w.Write(d.Tick); w.Write(d.SourceId); w.Write(d.TargetId); w.Write(d.Amount); w.Write(d.Crit); break;
             case SkillRejected s: w.Write(s.Seq); WriteString(w, s.Reason); break;
+            case SpendSkillPoint s: w.Write(s.Seq); WriteString(w, s.SkillId); break;
+            case ProgressUpdate u: w.Write(u.Level); w.Write(u.Xp); w.Write(u.Jp); w.Write(u.UnspentSkillPoints); break;
+            case SkillRankUpdate u: WriteString(w, u.SkillId); w.Write(u.SkillLevel); break;
             default: throw new ProtocolException($"unknown message {m.GetType().Name}");
         }
         return ms.ToArray();
@@ -99,6 +113,9 @@ public static class Protocol
                 MessageType.EntitySnapshot => ReadSnapshot(r),
                 MessageType.DamageEvent => new DamageEvent(r.ReadUInt32(), r.ReadUInt32(), r.ReadUInt32(), r.ReadInt32(), r.ReadBoolean()),
                 MessageType.SkillRejected => new SkillRejected(r.ReadUInt32(), ReadString(r)),
+                MessageType.SpendSkillPoint => new SpendSkillPoint(r.ReadUInt32(), ReadString(r)),
+                MessageType.ProgressUpdate => new ProgressUpdate(r.ReadInt32(), r.ReadInt64(), r.ReadInt32(), r.ReadInt32()),
+                MessageType.SkillRankUpdate => new SkillRankUpdate(ReadString(r), r.ReadInt32()),
                 var t => throw new ProtocolException($"unknown message type {(byte)t}"),
             };
             if (r.BaseStream.Position != data.Length) throw new ProtocolException("trailing bytes");

@@ -224,4 +224,71 @@ public class ZoneTests
         Assert.Equal(["out of range", "skill not available", "invalid target"], reasons);
         Assert.Empty(c.Received.OfType<DamageEvent>());
     }
+
+    // Task 28: XP, JP, level, Skill Points.
+
+    sealed class RecordingSource(SpawnInfo template) : ICharacterSource
+    {
+        public readonly List<(Elth.Shared.Formulas.CharacterProgress Progress, Dictionary<string, int> Skills)> Saves = [];
+        public Task<SpawnInfo?> LoadForAccount(long a) => Task.FromResult<SpawnInfo?>(template with { CharacterId = a });
+        public Task SaveProgress(long id, Elth.Shared.Formulas.CharacterProgress p, IReadOnlyDictionary<string, int> s)
+        {
+            lock (Saves) Saves.Add((p, new(s)));
+            return Task.CompletedTask;
+        }
+    }
+
+    static (ZoneServer, TestClient) StartWith(ICharacterSource source)
+    {
+        var zone = new ZoneServer(new TokenService(Key), source, Elth.Shared.Definitions.ContentRegistry.Load(DataDir()), new Random(1));
+        zone.Start(0);
+        var c = new TestClient(zone.Port);
+        RunUntil(zone, c, () => c.Server is not null);
+        c.Send(new Handshake(Protocol.Version, new TokenService(Key).Issue(7).Token));
+        RunUntil(zone, c, () => c.Received.OfType<ProgressUpdate>().Any());
+        return (zone, c);
+    }
+
+    [Fact]
+    public void KillGrantsXpAndJpByRankAndLevelUpGrantsSkillPoints()
+    {
+        // 199 of the 200 XP Level 1 needs: one kill levels the character up.
+        var source = new RecordingSource(new SpawnInfo(0, 0, 0, 0, 1000, 1000, Xp: 199));
+        var (zone, c) = StartWith(source);
+        using var _z = zone; using var _c = c;
+        Assert.Equal(new ProgressUpdate(1, 199, 0, 0), c.Received.OfType<ProgressUpdate>().First());
+        var imp = zone.SpawnMonster("ember_imp", 3, 0);
+
+        uint seq = 0;
+        RunUntil(zone, [c], () => { c.Send(new SkillIntent(++seq, "race_a_trainee_strike", imp)); return c.Received.OfType<ProgressUpdate>().Count() >= 2; },
+            maxMs: 30000);
+
+        // ember_imp: Level 12, normal rank. XP 10 + 5 x 12 = 70, JP 1 + 12 / 20 = 1 (MonsterRanks starter values).
+        var expected = Elth.Shared.Formulas.CharacterProgress.New with { Xp = 199 };
+        expected = expected.AddXp(Elth.Shared.Formulas.MonsterRanks.XpForKill(12, Elth.Shared.Definitions.MonsterRank.Normal))
+                           .AddJp(Elth.Shared.Formulas.MonsterRanks.JpForKill(12, Elth.Shared.Definitions.MonsterRank.Normal));
+        var after = c.Received.OfType<ProgressUpdate>().Last();
+        Assert.Equal(new ProgressUpdate(2, expected.Xp, 1, 2), after);
+        zone.PendingSaves.Wait();
+        Assert.Equal(expected, source.Saves.Last().Progress);
+    }
+
+    [Fact]
+    public void SpendingSkillPointsRaisesRanksWithinTheLevelGate()
+    {
+        var source = new RecordingSource(new SpawnInfo(0, 0, 0, 0, 100, 100, UnspentSkillPoints: 5));
+        var (zone, c) = StartWith(source);
+        using var _z = zone; using var _c = c;
+
+        for (uint i = 1; i <= 3; i++) c.Send(new SpendSkillPoint(i, "race_a_trainee_strike"));
+        c.Send(new SpendSkillPoint(4, "race_c_trainee_race_c_trainee_strike"));
+        RunUntil(zone, c, () => c.Received.OfType<SkillRejected>().Count() >= 2);
+
+        Assert.Equal([2, 3], c.Received.OfType<SkillRankUpdate>().Select(u => u.SkillLevel));   // Level 1 caps ranks at 3
+        Assert.Equal(["rank locked until a higher character level", "skill not available"],
+            c.Received.OfType<SkillRejected>().OrderBy(r => r.Seq).Select(r => r.Reason));
+        Assert.Equal(3, c.Received.OfType<ProgressUpdate>().Last().UnspentSkillPoints);           // ranks 2 and 3 cost 1 each
+        zone.PendingSaves.Wait();
+        Assert.Equal(3, source.Saves.Last().Skills["race_a_trainee_strike"]);
+    }
 }

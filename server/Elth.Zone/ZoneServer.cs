@@ -5,12 +5,16 @@ using LiteNetLib;
 
 namespace Elth.Zone;
 
-public sealed record SpawnInfo(long CharacterId, float X, float Y, float Z, int Hp, int MaxHp, int Level = 1, string RaceId = "race_a");
+public sealed record SpawnInfo(long CharacterId, float X, float Y, float Z, int Hp, int MaxHp, int Level = 1, string RaceId = "race_a",
+    long Xp = 0, int Jp = 0, int UnspentSkillPoints = 0, IReadOnlyDictionary<string, int>? SkillLevels = null);
 
 /// <summary>Loads the character an account plays in this zone. Null means "no character here".</summary>
 public interface ICharacterSource
 {
     Task<SpawnInfo?> LoadForAccount(long accountId);
+
+    /// <summary>Task 28: stores progression and skill ranks. Sources without storage keep nothing.</summary>
+    Task SaveProgress(long characterId, CharacterProgress progress, IReadOnlyDictionary<string, int> skillLevels) => Task.CompletedTask;
 }
 
 /// <summary>shortcut: spawns every account at the origin; replace with the Elth.Persistence source once task 20 lands.</summary>
@@ -55,7 +59,10 @@ public sealed class ZoneServer : IDisposable
         public readonly Queue<MoveInput> Inputs = new();
         public uint LastProcessedSeq;
         public int InputsThisTick;
-        public int Level = spawn.Level;
+        public CharacterProgress Progress = new(spawn.Level, spawn.Xp, spawn.Jp, spawn.UnspentSkillPoints);
+        public int Level => Progress.Level;
+        public readonly Dictionary<string, int> SkillLevels = new(spawn.SkillLevels ?? new Dictionary<string, int>());
+        public Task SaveChain = Task.CompletedTask;
         public string RaceId = spawn.RaceId;
         public uint GcdReadyTick;
         public readonly Dictionary<string, uint> SkillReadyTick = [];
@@ -165,6 +172,9 @@ public sealed class ZoneServer : IDisposable
             case SkillIntent s when player is not null:
                 if (WhySkillRejected(player, s) is { } reason) Send(peer, new SkillRejected(s.Seq, reason));
                 break;
+            case SpendSkillPoint sp when player is not null:
+                if (WhySpendRejected(player, sp) is { } why) Send(peer, new SkillRejected(sp.Seq, why));
+                break;
             default:
                 net.DisconnectPeer(peer);   // anything before a handshake, or a second handshake
                 break;
@@ -192,6 +202,7 @@ public sealed class ZoneServer : IDisposable
             var player = new Player(peer, nextEntityId++, spawn);
             players[peer.Id] = player;
             Send(peer, new HandshakeResult(true, player.EntityId, ""));
+            SendProgress(player);
         }
     }
 
@@ -220,10 +231,7 @@ public sealed class ZoneServer : IDisposable
     {
         if (content is null) return "skills are not available in this zone";
         if (p.Hp <= 0) return "dead";
-        var race = content.Races.GetValueOrDefault(p.RaceId);
-        // shortcut: only the race's Trainee kit until the character's class is loaded into the zone (task 28+).
-        if (race is null || !content.Skills.TryGetValue(s.SkillId, out var skill) || skill.OwnerType != OwnerType.Character
-            || skill.OwnerRef != race.TrainingClassId || skill.UnlockLevel > p.Level) return "skill not available";
+        if (AvailableSkill(p, s.SkillId) is not var (race, skill)) return "skill not available";
         if (skill.Job is SkillJob.Defensive or SkillJob.Utility) return "skill effect not implemented yet";
         if (CurrentTick < p.GcdReadyTick || CurrentTick < p.SkillReadyTick.GetValueOrDefault(skill.Id)) return "on cooldown";
         if (!monsters.TryGetValue(s.TargetEntityId, out var target) || !target.Alive) return "invalid target";
@@ -234,15 +242,67 @@ public sealed class ZoneServer : IDisposable
         p.SkillReadyTick[skill.Id] = CurrentTick + Ticks((float)skill.Cooldown);
         var crit = rng.NextDouble() < CritChance;
         var stat = StatValue(race.BaseStats, skill.ScalingStat);
-        // shortcut: Skill Level 1 until character_skill ranks are loaded (task 28).
-        var amount = Math.Max(1, (int)Math.Round(Combat.Damage(skill.BasePower, stat, 1, p.Level,
+        var amount = Math.Max(1, (int)Math.Round(Combat.Damage(skill.BasePower, stat, RankOf(p, skill.Id), p.Level,
             target.Def.Stats.Defense, 0, crit, 1.0, Mode.PvE, isCompanion: false)));
         target.Hp = Math.Max(0, target.Hp - amount);
         target.Target ??= p;
         SendNear(target.X, target.Z, new DamageEvent(CurrentTick, p.EntityId, target.EntityId, amount, crit));
-        if (!target.Alive) { target.Target = null; target.RespawnTick = CurrentTick + Ticks(target.RespawnSeconds); }
+        if (!target.Alive)
+        {
+            target.Target = null;
+            target.RespawnTick = CurrentTick + Ticks(target.RespawnSeconds);
+            Reward(p, target.Def);
+        }
         return null;
     }
+
+    /// <summary>
+    /// Trainee kit only (shortcut: the character's class is not loaded into the zone yet). Rank 1 is free on unlock.
+    /// </summary>
+    (RaceDef, SkillDef)? AvailableSkill(Player p, string skillId) =>
+        content is not null && content.Races.TryGetValue(p.RaceId, out var race)
+        && content.Skills.TryGetValue(skillId, out var skill) && skill.OwnerType == OwnerType.Character
+        && skill.OwnerRef == race.TrainingClassId && skill.UnlockLevel <= p.Level
+            ? (race, skill) : null;
+
+    static int RankOf(Player p, string skillId) => p.SkillLevels.GetValueOrDefault(skillId, 1);
+
+    /// <summary>Task 28 and D14: the killing blow earns Character XP and JP scaled by monster rank (D15).</summary>
+    // shortcut: the last hitter gets the whole reward; party and damage-share rules come with group content.
+    void Reward(Player p, MonsterDef m)
+    {
+        p.Progress = p.Progress.AddXp(MonsterRanks.XpForKill(m.Level, m.Rank)).AddJp(MonsterRanks.JpForKill(m.Level, m.Rank));
+        SendProgress(p);
+        Save(p);
+    }
+
+    string? WhySpendRejected(Player p, SpendSkillPoint s)
+    {
+        if (AvailableSkill(p, s.SkillId) is not var (_, skill)) return "skill not available";
+        var rank = RankOf(p, skill.Id);
+        if (Skills.WhyCannotRaise(p.Level, p.Progress.UnspentSkillPoints, rank, skill.MaxSkillLevel) is { } why) return why;
+        p.Progress = p.Progress with { UnspentSkillPoints = p.Progress.UnspentSkillPoints - Skills.RankCost(rank + 1) };
+        p.SkillLevels[skill.Id] = rank + 1;
+        Send(p.Peer, new SkillRankUpdate(skill.Id, rank + 1));
+        SendProgress(p);
+        Save(p);
+        return null;
+    }
+
+    void SendProgress(Player p) =>
+        Send(p.Peer, new ProgressUpdate(p.Progress.Level, p.Progress.Xp, p.Progress.Jp, p.Progress.UnspentSkillPoints));
+
+    /// <summary>Saves run one after another per character, so an older save never lands after a newer one.</summary>
+    void Save(Player p)
+    {
+        var (progress, skills) = (p.Progress, new Dictionary<string, int>(p.SkillLevels));
+        p.SaveChain = p.SaveChain.ContinueWith(_ => characters.SaveProgress(p.CharacterId, progress, skills)).Unwrap();
+        p.SaveChain.ContinueWith(t => Console.Error.WriteLine($"save failed for character {p.CharacterId}: {t.Exception?.GetBaseException().Message}"),
+            TaskContinuationOptions.OnlyOnFaulted);
+    }
+
+    /// <summary>Tests: waits until every queued save has finished.</summary>
+    public Task PendingSaves => Task.WhenAll(players.Values.Select(p => p.SaveChain));
 
     void MonsterAct(Monster m)
     {

@@ -153,6 +153,19 @@ public sealed class CharacterRepositoryTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task ZoneSavesProgressionAndSkillRanksAndLoadsThemBack()
+    {
+        var id = await CreateAsync();
+        var source = new Elth.Zone.DbCharacterSource(Repo, "zone_01");
+        await source.SaveProgress(id, new Elth.Shared.Formulas.CharacterProgress(3, 40, 7, 2),
+            new Dictionary<string, int> { ["race_a_trainee_strike"] = 3 });
+
+        var spawn = (await source.LoadForAccount(_accountId))!;
+        Assert.Equal((3, 40L, 7, 2), (spawn.Level, spawn.Xp, spawn.Jp, spawn.UnspentSkillPoints));
+        Assert.Equal(3, spawn.SkillLevels!["race_a_trainee_strike"]);
+    }
+
+    [DbFact]
     public async Task MissingCharacterReturnsNull() =>
         Assert.Null(await Repo.GetAsync(long.MaxValue));
 }

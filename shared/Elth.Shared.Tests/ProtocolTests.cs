@@ -11,6 +11,9 @@ public class ProtocolTests
         new EntitySnapshot(900, 41, [new(1001, 1.5f, 0, -3, 90, 80, 100), new(2002, 4, 0, 4, 0, 10, 10)]),
         new DamageEvent(900, 1001, 2002, 37, true),
         new SkillRejected(7, "on cooldown"),
+        new SpendSkillPoint(8, "race_a_trainee_strike"),
+        new ProgressUpdate(12, 3400, 15, 4),
+        new SkillRankUpdate("race_a_trainee_strike", 3),
     ];
 
     [Theory, MemberData(nameof(Messages))]
