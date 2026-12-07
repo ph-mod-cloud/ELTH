@@ -1,0 +1,2 @@
+# Keep content data LF on every OS (tests edit it by exact text).
+data/** text eol=lf
