@@ -34,7 +34,9 @@ public sealed record SpendSkillPoint(uint Seq, string SkillId) : IClientMessage
 public sealed record HandshakeResult(bool Accepted, uint PlayerEntityId, string Reason) : IServerMessage
 { public MessageType Type => MessageType.HandshakeResult; }
 
-public readonly record struct EntityState(uint Id, float X, float Y, float Z, float Yaw, int Hp, int MaxHp);
+public enum EntityKind : byte { Player, Monster }
+
+public readonly record struct EntityState(uint Id, float X, float Y, float Z, float Yaw, int Hp, int MaxHp, EntityKind Kind = EntityKind.Player);
 
 public sealed record EntitySnapshot(uint Tick, uint LastProcessedInputSeq, EntityState[] Entities) : IServerMessage
 {
@@ -61,7 +63,7 @@ public sealed class ProtocolException(string message) : Exception(message);
 
 public static class Protocol
 {
-    public const ushort Version = 1;
+    public const ushort Version = 2;   // 2: EntityState.Kind
     public const int MaxStringBytes = 2048;       // JWTs fit; bounds what a client can make the server allocate
     public const int MaxSnapshotEntities = 1024;
 
@@ -79,7 +81,7 @@ public static class Protocol
             case EntitySnapshot s:
                 w.Write(s.Tick); w.Write(s.LastProcessedInputSeq); w.Write((ushort)s.Entities.Length);
                 foreach (var e in s.Entities)
-                { w.Write(e.Id); w.Write(e.X); w.Write(e.Y); w.Write(e.Z); w.Write(e.Yaw); w.Write(e.Hp); w.Write(e.MaxHp); }
+                { w.Write(e.Id); w.Write(e.X); w.Write(e.Y); w.Write(e.Z); w.Write(e.Yaw); w.Write(e.Hp); w.Write(e.MaxHp); w.Write((byte)e.Kind); }
                 break;
             case DamageEvent d: w.Write(d.Tick); w.Write(d.SourceId); w.Write(d.TargetId); w.Write(d.Amount); w.Write(d.Crit); break;
             case SkillRejected s: w.Write(s.Seq); WriteString(w, s.Reason); break;
@@ -134,9 +136,12 @@ public static class Protocol
         if (count > MaxSnapshotEntities) throw new ProtocolException("too many entities");
         var list = new EntityState[count];
         for (var i = 0; i < count; i++)
-            list[i] = new(r.ReadUInt32(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadInt32(), r.ReadInt32());
+            list[i] = new(r.ReadUInt32(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadSingle(), r.ReadInt32(), r.ReadInt32(), ReadKind(r));
         return new EntitySnapshot(tick, seq, list);
     }
+
+    static EntityKind ReadKind(BinaryReader r) =>
+        r.ReadByte() is var k && k <= (byte)EntityKind.Monster ? (EntityKind)k : throw new ProtocolException("unknown entity kind");
 
     static void WriteString(BinaryWriter w, string s)
     {

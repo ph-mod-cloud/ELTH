@@ -194,6 +194,8 @@ public class ZoneTests
         var (zone, c, me) = StartCombat(out var imp);
         using var _z = zone; using var _c = c;
         RunUntil(zone, c, () => c.Received.OfType<EntitySnapshot>().Any(s => s.Entities.Any(e => e.Id == imp)));
+        Assert.Equal(EntityKind.Monster, c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == imp).Kind);
+        Assert.Equal(EntityKind.Player, c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == me).Kind);
         var maxHp = c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == imp).MaxHp;
 
         uint seq = 0;
@@ -257,6 +259,8 @@ public class ZoneTests
         var (zone, c) = StartWith(source);
         using var _z = zone; using var _c = c;
         Assert.Equal(new ProgressUpdate(1, 199, 0, 0), c.Received.OfType<ProgressUpdate>().First());
+        // Task 29: the hotbar list at spawn holds the Level 1 Trainee skills, fillers first (burst unlocks at Level 6).
+        Assert.Equal(["race_a_trainee_strike", "race_a_trainee_guard"], c.Received.OfType<SkillRankUpdate>().Select(u => u.SkillId));
         var imp = zone.SpawnMonster("ember_imp", 3, 0);
 
         uint seq = 0;
@@ -284,7 +288,7 @@ public class ZoneTests
         c.Send(new SpendSkillPoint(4, "race_c_trainee_race_c_trainee_strike"));
         RunUntil(zone, c, () => c.Received.OfType<SkillRejected>().Count() >= 2);
 
-        Assert.Equal([2, 3], c.Received.OfType<SkillRankUpdate>().Select(u => u.SkillLevel));   // Level 1 caps ranks at 3
+        Assert.Equal([1, 2, 3], c.Received.OfType<SkillRankUpdate>().Where(u => u.SkillId == "race_a_trainee_strike").Select(u => u.SkillLevel)); // spawn list, then 2 raises; Level 1 caps ranks at 3
         Assert.Equal(["rank locked until a higher character level", "skill not available"],
             c.Received.OfType<SkillRejected>().OrderBy(r => r.Seq).Select(r => r.Reason));
         Assert.Equal(3, c.Received.OfType<ProgressUpdate>().Last().UnspentSkillPoints);           // ranks 2 and 3 cost 1 each

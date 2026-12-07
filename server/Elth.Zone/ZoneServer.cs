@@ -203,6 +203,7 @@ public sealed class ZoneServer : IDisposable
             players[peer.Id] = player;
             Send(peer, new HandshakeResult(true, player.EntityId, ""));
             SendProgress(player);
+            SendSkills(player);
         }
     }
 
@@ -271,9 +272,20 @@ public sealed class ZoneServer : IDisposable
     // shortcut: the last hitter gets the whole reward; party and damage-share rules come with group content.
     void Reward(Player p, MonsterDef m)
     {
+        var level = p.Level;
         p.Progress = p.Progress.AddXp(MonsterRanks.XpForKill(m.Level, m.Rank)).AddJp(MonsterRanks.JpForKill(m.Level, m.Rank));
         SendProgress(p);
+        if (p.Level != level) SendSkills(p);   // a level-up can unlock skills
         Save(p);
+    }
+
+    /// <summary>Task 29: the skills the player can use, with ranks, so the client can fill its hotbar (fillers first).</summary>
+    void SendSkills(Player p)
+    {
+        if (content is null) return;
+        foreach (var skill in content.Skills.Values.Where(k => AvailableSkill(p, k.Id) is not null)
+                     .OrderBy(k => k.Job).ThenBy(k => k.UnlockLevel).ThenBy(k => k.Id))
+            Send(p.Peer, new SkillRankUpdate(skill.Id, RankOf(p, skill.Id)));
     }
 
     string? WhySpendRejected(Player p, SpendSkillPoint s)
@@ -370,7 +382,7 @@ public sealed class ZoneServer : IDisposable
         {
             if (!m.Alive) continue;
             if (!grid.TryGetValue(CellOf(m.X, m.Z), out var list)) grid[CellOf(m.X, m.Z)] = list = [];
-            list.Add(new EntityState(m.EntityId, m.X, 0, m.Z, m.Yaw, m.Hp, m.MaxHp));
+            list.Add(new EntityState(m.EntityId, m.X, 0, m.Z, m.Yaw, m.Hp, m.MaxHp, EntityKind.Monster));
         }
         foreach (var p in players.Values)
         {

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using Elth.Shared.Formulas;
 using Elth.Shared.Net;
 using Godot;
 using LiteNetLib;
@@ -11,6 +12,10 @@ namespace ElthClient;
 /// Tasks 25 and 26: login screen, zone connection, input, prediction and rendering.
 /// No game rules here: movement comes from <see cref="Movement"/> and <see cref="ClientPrediction"/> in Elth.Shared,
 /// and the server decides every position. The client sends intent (move direction) only.
+///
+/// Task 29: click a monster to target it, double-click to auto-attack (basic skill once a second, walking closer
+/// when far), keys 1-3 use hotbar skills on the target, "+" spends a Skill Point. Damage, HP and progression all come
+/// from server messages.
 ///
 /// Dev command line (after "--"): --auth URL --zone HOST:PORT --email E --password P --register --autologin
 ///   --bot (walks in a circle, for testing) --screenshot FILE --screenshot-after SECONDS --quit-after SECONDS
@@ -35,16 +40,33 @@ public partial class Main : Node3D
     private Vector3 _renderError;      // visual-only offset after a correction, decays to zero
     private Vector2 _prevPredicted, _currPredicted;
 
+    // Task 29: combat UI state. Values shown here always come from the server.
+    private const float PickRadiusPixels = 40f;
+    private const float AutoAttackApproach = 20f;     // walk closer until this far; the server allows skills up to 25 m
+    private const double AutoAttackInterval = 1.0;    // the server's global cooldown is 1 s
+    private uint _targetId;
+    private bool _autoAttack;
+    private double _nextAutoAttack;
+    private uint _intentSeq;
+    private ProgressUpdate _progress = new(1, 0, 0, 0);
+    private readonly List<(string Id, int Rank)> _skills = new();
+    private string _lastMessage = "";
+    private HBoxContainer _hotbar = null!;
+
     private LineEdit _authUrl = null!, _zoneAddr = null!, _email = null!, _password = null!;
     private Label _status = null!, _hud = null!;
     private Control _loginPanel = null!;
     private Camera3D _camera = null!;
 
-    private sealed class Avatar(Node3D node, bool local)
+    private sealed class Avatar(Node3D node, bool local, EntityKind kind, Label3D label, Node3D hpFill)
     {
         public Node3D Node { get; } = node;
         public bool Local { get; } = local;
+        public EntityKind Kind { get; } = kind;
+        public Label3D Label { get; } = label;
+        public Node3D HpFill { get; } = hpFill;
         public Vector3 Target;
+        public int Hp, MaxHp;
     }
 
     public override void _Ready()
@@ -116,8 +138,9 @@ public partial class Main : Node3D
         return ImageTexture.CreateFromImage(img);
     }
 
-    private Avatar CreateAvatar(uint id, bool local)
+    private Avatar CreateAvatar(uint id, bool local, EntityKind kind)
     {
+        var monster = kind == EntityKind.Monster;
         var root = new Node3D();
         var body = new MeshInstance3D
         {
@@ -125,7 +148,7 @@ public partial class Main : Node3D
             Position = new Vector3(0, 0.9f, 0),
             MaterialOverride = new StandardMaterial3D
             {
-                AlbedoColor = local ? new Color(0.25f, 0.55f, 1f) : new Color(1f, 0.55f, 0.2f),
+                AlbedoColor = local ? new Color(0.25f, 0.55f, 1f) : monster ? new Color(0.8f, 0.15f, 0.15f) : new Color(1f, 0.55f, 0.2f),
             },
         };
         var nose = new MeshInstance3D
@@ -135,18 +158,38 @@ public partial class Main : Node3D
         };
         var label = new Label3D
         {
-            Text = local ? "You" : $"Player {id}",
-            Position = new Vector3(0, 2.2f, 0),
+            Text = local ? "You" : monster ? $"Monster {id}" : $"Player {id}",
+            Position = new Vector3(0, 2.5f, 0),
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
             FontSize = 48,
             OutlineSize = 8,
         };
+        // HP bar: a red back quad and a green fill quad scaled by HP / MaxHp, both facing the camera.
+        var bar = new Node3D { Position = new Vector3(0, 2.15f, 0) };
+        bar.AddChild(BarQuad(new Color(0.35f, 0.05f, 0.05f), 0));
+        var fill = new Node3D();
+        fill.AddChild(BarQuad(new Color(0.2f, 0.85f, 0.25f), 0.001f));
+        bar.AddChild(fill);
         root.AddChild(body);
         root.AddChild(nose);
         root.AddChild(label);
+        root.AddChild(bar);
         AddChild(root);
-        return new Avatar(root, local);
+        return new Avatar(root, local, kind, label, fill);
     }
+
+    private static MeshInstance3D BarQuad(Color color, float zOffset) => new()
+    {
+        Mesh = new QuadMesh { Size = new Vector2(1.2f, 0.12f) },
+        Position = new Vector3(0, 0, zOffset),
+        MaterialOverride = new StandardMaterial3D
+        {
+            AlbedoColor = color,
+            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
+            BillboardMode = BaseMaterial3D.BillboardModeEnum.Enabled,
+            NoDepthTest = true,
+        },
+    };
 
     private void BuildLoginUi()
     {
@@ -155,6 +198,11 @@ public partial class Main : Node3D
 
         _hud = new Label { Position = new Vector2(12, 8) };
         layer.AddChild(_hud);
+
+        _hotbar = new HBoxContainer();
+        _hotbar.SetAnchorsPreset(Control.LayoutPreset.CenterBottom);
+        _hotbar.Position += new Vector2(-200, -60);
+        layer.AddChild(_hotbar);
 
         var center = new CenterContainer();
         center.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -276,6 +324,10 @@ public partial class Main : Node3D
     private void LeaveZone(string message)
     {
         _inZone = false;
+        _targetId = 0;
+        _autoAttack = false;
+        _skills.Clear();
+        RebuildHotbar();
         _peer = null;
         foreach (var a in _avatars.Values) a.Node.QueueFree();
         _avatars.Clear();
@@ -297,6 +349,23 @@ public partial class Main : Node3D
             case EntitySnapshot s:
                 ApplySnapshot(s);
                 break;
+            case DamageEvent d:
+                if (_avatars.TryGetValue(d.TargetId, out var hit)) ShowDamage(hit, d.Amount, d.Crit);
+                break;
+            case SkillRejected r:
+                _lastMessage = r.Reason;
+                if (r.Reason == "invalid target") _autoAttack = false;
+                break;
+            case ProgressUpdate p:
+                if (p.Level > _progress.Level && _progress.Level > 0 && _inZone) _lastMessage = $"Level up! Level {p.Level}";
+                _progress = p;
+                RebuildHotbar();
+                break;
+            case SkillRankUpdate u:
+                var i = _skills.FindIndex(k => k.Id == u.SkillId);
+                if (i >= 0) _skills[i] = (u.SkillId, u.SkillLevel); else _skills.Add((u.SkillId, u.SkillLevel));
+                RebuildHotbar();
+                break;
         }
     }
 
@@ -309,11 +378,15 @@ public partial class Main : Node3D
             var local = e.Id == _myEntityId;
             if (!_avatars.TryGetValue(e.Id, out var avatar))
             {
-                avatar = _avatars[e.Id] = CreateAvatar(e.Id, local);
+                avatar = _avatars[e.Id] = CreateAvatar(e.Id, local, e.Kind);
                 avatar.Node.Position = new Vector3(e.X, e.Y, e.Z);
                 if (local) _prevPredicted = _currPredicted = new Vector2(e.X, e.Z);
             }
             avatar.Node.Rotation = new Vector3(0, Mathf.DegToRad(e.Yaw), 0);
+            avatar.Hp = e.Hp;
+            avatar.MaxHp = e.MaxHp;
+            avatar.HpFill.Scale = new Vector3(e.MaxHp > 0 ? Mathf.Max(0.001f, (float)e.Hp / e.MaxHp) : 0, 1, 1);
+            avatar.Label.Modulate = e.Id == _targetId ? new Color(1, 0.9f, 0.2f) : Colors.White;
 
             if (local)
             {
@@ -334,6 +407,7 @@ public partial class Main : Node3D
             if (seen.Contains(id)) continue;
             _avatars[id].Node.QueueFree();   // left our area of interest
             _avatars.Remove(id);
+            if (id == _targetId) { _targetId = 0; _autoAttack = false; }   // died or out of view
         }
     }
 
@@ -365,6 +439,8 @@ public partial class Main : Node3D
             {
                 _tickAccumulator -= Movement.TickSeconds;
                 var dir = ReadDirection();
+                if (dir != Vector2.Zero) _autoAttack = false;   // moving by hand cancels auto-attack
+                else if (_autoAttack) dir = AutoAttack();
                 _prevPredicted = new Vector2(_prediction.X, _prediction.Z);
                 Send(_prediction.Apply(dir.X, dir.Y), DeliveryMethod.Sequenced);
                 _currPredicted = new Vector2(_prediction.X, _prediction.Z);
@@ -372,9 +448,7 @@ public partial class Main : Node3D
             RenderAvatars(delta);
         }
 
-        _hud.Text = _inZone
-            ? $"Entity {_myEntityId}  players in view: {_avatars.Count}  pending inputs: {_prediction.PendingCount}  ping: {_peer?.Ping ?? 0} ms\nWASD / arrows to move"
-            : "";
+        _hud.Text = _inZone ? HudText() : "";
 
         HandleDevAutomation();
     }
@@ -404,6 +478,113 @@ public partial class Main : Node3D
     // ---------- dev automation ----------
 
     private bool _screenshotTaken;
+
+    // ---------- combat UI (task 29) ----------
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (!_inZone) return;
+        if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } click)
+        {
+            _targetId = PickMonster(click.Position);
+            _autoAttack = _targetId != 0 && click.DoubleClick;
+            _nextAutoAttack = 0;
+        }
+        else if (e is InputEventKey { Pressed: true, Echo: false } key && key.Keycode is >= Key.Key1 and <= Key.Key3)
+        {
+            UseSkill((int)(key.Keycode - Key.Key1));
+        }
+    }
+
+    /// <summary>The monster drawn closest to the cursor, within a few pixels; 0 when none.</summary>
+    private uint PickMonster(Vector2 mouse)
+    {
+        uint best = 0;
+        var bestDistance = PickRadiusPixels;
+        foreach (var (id, a) in _avatars)
+        {
+            var point = a.Node.Position + new Vector3(0, 0.9f, 0);
+            if (a.Kind != EntityKind.Monster || _camera.IsPositionBehind(point)) continue;
+            var d = _camera.UnprojectPosition(point).DistanceTo(mouse);
+            if (d < bestDistance) (best, bestDistance) = (id, d);
+        }
+        return best;
+    }
+
+    private void UseSkill(int slot)
+    {
+        if (slot >= _skills.Count) return;
+        if (_targetId == 0) { _lastMessage = "no target: click a monster"; return; }
+        Send(new SkillIntent(++_intentSeq, _skills[slot].Id, _targetId), DeliveryMethod.ReliableOrdered);
+    }
+
+    /// <summary>Auto-attack: walk towards the target while far, otherwise use the first hotbar skill once a second.</summary>
+    private Vector2 AutoAttack()
+    {
+        if (!_avatars.TryGetValue(_targetId, out var target) || !_avatars.TryGetValue(_myEntityId, out var me))
+        {
+            _autoAttack = false;
+            return Vector2.Zero;
+        }
+        var offset = new Vector2(target.Node.Position.X - me.Node.Position.X, target.Node.Position.Z - me.Node.Position.Z);
+        if (offset.Length() > AutoAttackApproach) return offset.Normalized();
+        if (_clock >= _nextAutoAttack)
+        {
+            _nextAutoAttack = _clock + AutoAttackInterval;
+            UseSkill(0);
+        }
+        return Vector2.Zero;
+    }
+
+    private void RebuildHotbar()
+    {
+        foreach (var child in _hotbar.GetChildren()) child.QueueFree();
+        for (var i = 0; i < _skills.Count && i < 3; i++)
+        {
+            var slot = i;
+            var (id, rank) = _skills[i];
+            var use = new Button { Text = $"[{i + 1}] {ShortName(id)}  r{rank}", CustomMinimumSize = new Vector2(150, 40) };
+            use.Pressed += () => UseSkill(slot);
+            _hotbar.AddChild(use);
+            var raise = new Button { Text = "+", Disabled = _progress.UnspentSkillPoints == 0, TooltipText = "Spend a Skill Point" };
+            raise.Pressed += () => Send(new SpendSkillPoint(++_intentSeq, id), DeliveryMethod.ReliableOrdered);
+            _hotbar.AddChild(raise);
+        }
+    }
+
+    private static string ShortName(string skillId) => skillId[(skillId.LastIndexOf('_') + 1)..];
+
+    private void ShowDamage(Avatar target, int amount, bool crit)
+    {
+        var text = new Label3D
+        {
+            Text = crit ? $"{amount}!" : amount.ToString(),
+            Modulate = crit ? new Color(1, 0.85f, 0.1f) : target.Local ? new Color(1, 0.3f, 0.3f) : Colors.White,
+            FontSize = crit ? 96 : 64,
+            OutlineSize = 12,
+            Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
+            NoDepthTest = true,
+            Position = target.Node.Position + new Vector3(0, 2.8f, 0),
+        };
+        AddChild(text);
+        var tween = CreateTween();
+        tween.TweenProperty(text, "position:y", text.Position.Y + 1.5f, 1.0);
+        tween.Parallel().TweenProperty(text, "modulate:a", 0f, 1.0);
+        tween.TweenCallback(Callable.From(text.QueueFree));
+    }
+
+    private string HudText()
+    {
+        var p = _progress;
+        var xpNeeded = p.Level < Progression.LevelCap ? Progression.XpToNext(p.Level).ToString() : "max";
+        var target = _avatars.TryGetValue(_targetId, out var t)
+            ? $"Target: Monster {_targetId}  HP {t.Hp}/{t.MaxHp}{(_autoAttack ? "  (auto-attack)" : "")}"
+            : "Target: none (click a monster, double-click to attack)";
+        var sp = p.UnspentSkillPoints > 0 ? $"  Skill Points: {p.UnspentSkillPoints} unspent (press +)" : "  Skill Points: 0";
+        var me = _avatars.TryGetValue(_myEntityId, out var a) ? $"  HP {a.Hp}/{a.MaxHp}" : "";
+        return $"Level {p.Level}  XP {p.Xp}/{xpNeeded}  JP {p.Jp}{sp}{me}\n{target}\n{_lastMessage}\n" +
+               $"WASD / arrows to move, 1-3 skills   ping {_peer?.Ping ?? 0} ms";
+    }
 
     private void HandleDevAutomation()
     {

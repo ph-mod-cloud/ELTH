@@ -8,7 +8,7 @@ public class ProtocolTests
         new MoveInput(42, 0.6f, -0.8f),
         new SkillIntent(7, "race_a_trainee_strike", 1001),
         new HandshakeResult(true, 1001, ""),
-        new EntitySnapshot(900, 41, [new(1001, 1.5f, 0, -3, 90, 80, 100), new(2002, 4, 0, 4, 0, 10, 10)]),
+        new EntitySnapshot(900, 41, [new(1001, 1.5f, 0, -3, 90, 80, 100), new(2002, 4, 0, 4, 0, 10, 10, EntityKind.Monster)]),
         new DamageEvent(900, 1001, 2002, 37, true),
         new SkillRejected(7, "on cooldown"),
         new SpendSkillPoint(8, "race_a_trainee_strike"),
