@@ -75,3 +75,18 @@ Every sub-specialization has a Sovereign version at Level 150 (D4). Each special
 | Guild | Creation fee 100,000 gold (sink); guild chat. |
 | Guild dungeons | Two copies per siege dungeon; one weekly siege window; owner guild sets a tax of 0 to 10%; anyone may enter. |
 | Auction | Buyout and bids; listing fee 1% plus the approved 5% sale tax; delivery to an auction storage box. |
+
+## 6. Backlog additions (after task 30)
+
+| # | Task | Output |
+|---|---|---|
+| 31 | Server: taming flow (use card, creature turns hostile, 60 s fight, server roll, card consumed or activated, taming_log row with card level and chance). | Server + tests |
+| 32 | Server: card merging and companion fusion intents, with audit entries. | Server + tests |
+| 33 | Companion gear: weapon and armor slots on companion item instances; gems; counts toward the companion budget. | Migration + server |
+| 34 | Care farm NPC and farm cards (3 and 7 days); offline XP job. | Server |
+| 35 | Cities: one capital per race, shared cities, a pass-gated hidden town; NPC roles (teleporter, vendor, blacksmith, gem expert, guild master, quest givers) as data. | Data + server |
+| 36 | Blacksmith, gem expert and cube fusion services using Formulas/Gear.cs, with ledger entries. | Server + tests |
+| 37 | Guilds: creation fee, chat, roster. | Server |
+| 38 | Guild siege dungeons: two copies, weekly siege window, owner tax 0-10%, direct teleport for owners. | Server |
+| 39 | Auction house: buyout and bids, listing fee, storage box, 5% sale tax. | Server + tests |
+| 40 | Cosmetics: costumes, hair and dyes, permanent and temporary wings (no stats). | Data + client |
