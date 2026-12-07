@@ -18,8 +18,8 @@ ICharacterSource characters = db is null
     ? new DevCharacterSource()
     : new DbCharacterSource(new CharacterRepository(db), zoneId);
 
-// Content: ELTH_DATA, or the nearest "data" folder above the working directory.
-var dataDir = Environment.GetEnvironmentVariable("ELTH_DATA") ?? FindDataDir(Directory.GetCurrentDirectory())
+// Content: ELTH_DATA, or the nearest "data" folder above the working directory or the executable.
+var dataDir = Environment.GetEnvironmentVariable("ELTH_DATA") ?? FindDataDir(Directory.GetCurrentDirectory()) ?? FindDataDir(AppContext.BaseDirectory)
               ?? throw new InvalidOperationException("data folder not found; set ELTH_DATA");
 var content = ContentRegistry.Load(dataDir);
 
