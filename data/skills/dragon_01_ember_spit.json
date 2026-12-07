@@ -1,0 +1,12 @@
+{
+  "id": "dragon_01_ember_spit",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Ember_Spit",
+  "ownerType": "companion",
+  "ownerRef": "dragon_01",
+  "unlockLevel": 1,
+  "job": "filler",
+  "basePower": 1.0,
+  "scalingStat": "power",
+  "cooldown": 0,
+  "element": "fire"
+}

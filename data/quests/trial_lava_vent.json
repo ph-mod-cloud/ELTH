@@ -1,0 +1,7 @@
+{
+  "id": "trial_lava_vent",
+  "namePlaceholder": "PLACEHOLDER_QUEST_TRIAL_LAVA_VENT",
+  "zoneId": "zone_volcanic_01",
+  "type": "trial",
+  "rewards": {}
+}

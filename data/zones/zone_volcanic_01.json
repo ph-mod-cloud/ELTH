@@ -1,0 +1,26 @@
+{
+  "id": "zone_volcanic_01",
+  "namePlaceholder": "PLACEHOLDER_ZONE_VOLCANIC_01",
+  "regionRaceId": "race_a",
+  "levelMin": 10,
+  "levelMax": 15,
+  "biome": "volcanic",
+  "monsterSpawns": [
+    {
+      "monsterId": "ember_imp",
+      "count": 12,
+      "respawnSeconds": 60
+    }
+  ],
+  "tameableSpawns": [
+    {
+      "speciesId": "dragon_01",
+      "levelMin": 10,
+      "levelMax": 14,
+      "conditions": [
+        "weather:ash_storm"
+      ],
+      "respawnSeconds": 1800
+    }
+  ]
+}

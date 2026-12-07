@@ -1,0 +1,12 @@
+{
+  "id": "dragon_01_tail_lash",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Tail_Lash",
+  "ownerType": "companion",
+  "ownerRef": "dragon_01",
+  "unlockLevel": 1,
+  "job": "utility",
+  "basePower": 0.8,
+  "scalingStat": "power",
+  "cooldown": 8,
+  "element": "fire"
+}

@@ -14,7 +14,63 @@ public class ContentTests
     {
         var reg = ContentRegistry.Load(RepoData());
         Assert.NotEmpty(reg.Races);
-        Assert.All(reg.Skills.Values, s => Assert.True(reg.Classes.ContainsKey(s.OwnerRef)));
+        Assert.All(reg.Skills.Values, s => Assert.True(reg.Classes.ContainsKey(s.OwnerRef) || reg.Species.ContainsKey(s.OwnerRef)));
+        Assert.NotEmpty(reg.Species);
+        Assert.NotEmpty(reg.Items);
+        Assert.NotEmpty(reg.Monsters);
+        Assert.NotEmpty(reg.Zones);
+        Assert.NotEmpty(reg.Dungeons);
+        Assert.NotEmpty(reg.Bosses);
+        Assert.NotEmpty(reg.Quests);
+    }
+
+    /// <summary>Copies the repo data to a temp folder, applies <paramref name="edit"/> to one file, and returns the load errors.</summary>
+    static IReadOnlyList<string> ErrorsAfterEdit(string relativeFile, Func<string, string> edit)
+    {
+        var src = RepoData();
+        var dir = Directory.CreateTempSubdirectory().FullName;
+        foreach (var f in Directory.EnumerateFiles(src, "*.json", SearchOption.AllDirectories))
+        {
+            var dest = Path.Combine(dir, Path.GetRelativePath(src, f));
+            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+            File.Copy(f, dest);
+        }
+        var target = Path.Combine(dir, relativeFile);
+        var before = File.ReadAllText(target);
+        var after = edit(before);
+        Assert.NotEqual(before, after);
+        File.WriteAllText(target, after);
+        return Assert.Throws<ContentException>(() => ContentRegistry.Load(dir)).Errors;
+    }
+
+    [Fact]
+    public void StageWithoutSilhouetteChangeIsRejected() =>
+        Assert.Contains(ErrorsAfterEdit("companions/dragon_01.json",
+                s => s.Replace("\"silhouetteChange\": true,", "")),
+            m => m.Contains("silhouetteChange"));
+
+    [Fact]
+    public void StageThatOnlyAddsNumbersIsRejected() =>
+        Assert.Contains(ErrorsAfterEdit("companions/dragon_01.json",
+                s => s.Replace("\"gameplayChange\": true", "\"gameplayChange\": false")),
+            m => m.Contains("changeChecklist must confirm"));
+
+    [Fact]
+    public void PassiveAboveCapIsRejected() =>
+        Assert.Contains(ErrorsAfterEdit("companions/dragon_01.json",
+                s => s.Replace("\"statPctPerRank\": 3, \"upgradeMaterials\": [\"volcanic_shard\"] },\n    { \"key\": \"b\"",
+                               "\"statPctPerRank\": 4, \"upgradeMaterials\": [\"volcanic_shard\"] },\n    { \"key\": \"b\"")),
+            m => m.Contains("per-passive cap"));
+
+    [Fact]
+    public void BrokenWorldReferencesAreRejected()
+    {
+        Assert.Contains(ErrorsAfterEdit("zones/zone_volcanic_01.json", s => s.Replace("\"ember_imp\"", "\"missing_monster\"")),
+            m => m.Contains("unknown monster 'missing_monster'"));
+        Assert.Contains(ErrorsAfterEdit("dungeons/caldera_depths.json", s => s.Replace("boss_ember_guardian", "missing_boss")),
+            m => m.Contains("unknown boss 'missing_boss'"));
+        Assert.Contains(ErrorsAfterEdit("companions/dragon_01.json", s => s.Replace("\"trial_lava_vent\"", "\"story_ash_road\"")),
+            m => m.Contains("is not a trial quest"));
     }
 
     [Fact]

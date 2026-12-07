@@ -1,0 +1,11 @@
+{
+  "id": "caldera_depths",
+  "namePlaceholder": "PLACEHOLDER_DUNGEON_CALDERA_DEPTHS",
+  "zoneId": "zone_volcanic_01",
+  "levelMin": 13,
+  "levelMax": 15,
+  "partySize": 5,
+  "bossIds": [
+    "boss_ember_guardian"
+  ]
+}

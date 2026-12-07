@@ -1,0 +1,16 @@
+{
+  "id": "trainee_blade",
+  "namePlaceholder": "PLACEHOLDER_ITEM_TRAINEE_BLADE",
+  "slot": "weapon",
+  "itemRarity": 1,
+  "itemLevel": 1,
+  "requiredLevel": 1,
+  "classRestrictions": [
+    "race_a_trainee"
+  ],
+  "stats": {
+    "power": 3
+  },
+  "bindRule": "onEquip",
+  "enhanceable": true
+}

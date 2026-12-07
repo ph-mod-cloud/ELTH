@@ -1,0 +1,7 @@
+{
+  "id": "volcanic_shard",
+  "namePlaceholder": "PLACEHOLDER_ITEM_VOLCANIC_SHARD",
+  "slot": "material",
+  "itemRarity": 2,
+  "stackSize": 99
+}

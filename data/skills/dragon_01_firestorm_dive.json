@@ -1,0 +1,12 @@
+{
+  "id": "dragon_01_firestorm_dive",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Firestorm_Dive",
+  "ownerType": "companion",
+  "ownerRef": "dragon_01",
+  "unlockLevel": 120,
+  "job": "signature",
+  "basePower": 4.0,
+  "scalingStat": "power",
+  "cooldown": 60,
+  "element": "fire"
+}

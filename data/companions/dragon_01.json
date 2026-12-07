@@ -1,0 +1,71 @@
+{
+  "id": "dragon_01",
+  "namePlaceholder": "PLACEHOLDER_DRAGON_01",
+  "category": "dragon",
+  "element": "fire",
+  "rarityTier": 3,
+  "combatRole": "damageDealer",
+  "baseStats": { "hp": 18, "attack": 40, "defense": 12, "resistance": 12, "speed": 18 },
+  "growthPerLevelPct": 6,
+  "identityAnchors": ["ember core", "orange seam pattern", "whip tail"],
+  "tamingRules": {
+    "conditions": ["weather:ash_storm"],
+    "preferredMethods": ["bait:charred_meat"],
+    "dislikedMethods": ["song"],
+    "minPlayerLevel": 12
+  },
+  "strengths": ["groups that stand still", "sustained area damage", "synergy with Frontline tanks"],
+  "weaknesses": ["low HP and Defense", "fire-resistant and fast-moving enemies", "poor at finishing targets", "kiting enemies and PvP"],
+  "combatStyle": "Zone denial through burning ground; short range on foot, then wing repositioning, then aerial strafing.",
+  "stages": [
+    {
+      "stageIndex": 1,
+      "namePlaceholder": "PLACEHOLDER_DRAGON_01_S1",
+      "size": "small",
+      "lookDescription": "Wingless four-legged drakeling, ember core in chest cracks, blunt horns, charcoal scales with orange seams.",
+      "skillsUnlocked": ["dragon_01_ember_spit", "dragon_01_tail_lash"]
+    },
+    {
+      "stageIndex": 2,
+      "namePlaceholder": "PLACEHOLDER_DRAGON_01_S2",
+      "size": "medium",
+      "lookDescription": "Membranous gliding wings, swept-back crest, cooled-lava shoulder plates, semi-upright stance, core glows through the throat.",
+      "statBudgetBonusPct": 15,
+      "requirement": {
+        "materials": [{ "itemId": "volcanic_shard", "count": 10 }],
+        "trialQuestId": "trial_lava_vent"
+      },
+      "skillsUnlocked": ["dragon_01_wing_gust"],
+      "passivesUnlocked": ["a"],
+      "skillTreeId": "dragon_01_tree",
+      "changeChecklist": {
+        "categories": ["body structure", "head", "natural armor", "movement", "new skill"],
+        "silhouetteChange": true,
+        "gameplayChange": true
+      }
+    },
+    {
+      "stageIndex": 3,
+      "namePlaceholder": "PLACEHOLDER_DRAGON_01_S3",
+      "size": "large",
+      "lookDescription": "Large flying dragon, crown of molten spikes, armor plates pulse with its heartbeat, heat-shimmer aura and falling ash.",
+      "statBudgetBonusPct": 15,
+      "requirement": {
+        "materials": [{ "itemId": "heart_of_caldera", "count": 1 }, { "itemId": "volcanic_shard", "count": 30 }],
+        "trialQuestId": "trial_ember_guardian"
+      },
+      "skillsUnlocked": ["dragon_01_firestorm_dive"],
+      "skillTreeId": "dragon_01_advanced_tree",
+      "changeChecklist": {
+        "categories": ["size", "movement", "attack style", "aura", "vfx", "signature skill"],
+        "silhouetteChange": true,
+        "gameplayChange": true
+      }
+    }
+  ],
+  "passives": [
+    { "key": "a", "namePlaceholder": "PLACEHOLDER_PASSIVE_KINDLED_CORE", "effect": "fire damage +3% per rank", "statPctPerRank": 3, "upgradeMaterials": ["volcanic_shard"] },
+    { "key": "b", "namePlaceholder": "PLACEHOLDER_PASSIVE_SPREADING_FLAME", "effect": "burns spread to one nearby enemy", "internalCooldownSeconds": 8, "upgradeMaterials": ["volcanic_shard"] },
+    { "key": "c", "namePlaceholder": "PLACEHOLDER_PASSIVE_ASHEN_HIDE", "effect": "fire resistance +3% per rank; 5% less damage from burning sources", "statPctPerRank": 3, "upgradeMaterials": ["volcanic_shard"] }
+  ]
+}

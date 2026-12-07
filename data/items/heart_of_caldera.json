@@ -1,0 +1,8 @@
+{
+  "id": "heart_of_caldera",
+  "namePlaceholder": "PLACEHOLDER_ITEM_HEART_OF_CALDERA",
+  "slot": "material",
+  "itemRarity": 4,
+  "stackSize": 10,
+  "bindRule": "onPickup"
+}

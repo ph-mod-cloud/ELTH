@@ -1,0 +1,12 @@
+{
+  "id": "dragon_01_heat_haze",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Heat_Haze",
+  "ownerType": "companion",
+  "ownerRef": "dragon_01",
+  "unlockLevel": 20,
+  "job": "defensive",
+  "basePower": 0,
+  "scalingStat": "power",
+  "cooldown": 20,
+  "element": "fire"
+}

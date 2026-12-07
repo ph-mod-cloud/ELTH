@@ -1,0 +1,25 @@
+{
+  "id": "boss_ember_guardian",
+  "monsterId": "ember_guardian",
+  "phases": [
+    {
+      "startsBelowHpPct": 100,
+      "mechanics": [
+        "lava sweep: tank turns it away from the party"
+      ]
+    },
+    {
+      "startsBelowHpPct": 50,
+      "mechanics": [
+        "vents erupt: party spreads",
+        "burning debuff on all: healer check"
+      ]
+    }
+  ],
+  "roleChecks": [
+    "tank",
+    "healer",
+    "damage"
+  ],
+  "companionMechanic": "companions douse vents while characters hold the boss"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "dragon_01_molten_pool",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Molten_Pool",
+  "ownerType": "companion",
+  "ownerRef": "dragon_01",
+  "unlockLevel": 40,
+  "job": "burst",
+  "basePower": 2.0,
+  "scalingStat": "power",
+  "cooldown": 25,
+  "element": "fire"
+}

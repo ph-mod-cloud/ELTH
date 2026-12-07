@@ -1,0 +1,11 @@
+{
+  "id": "trial_ember_guardian",
+  "namePlaceholder": "PLACEHOLDER_QUEST_TRIAL_EMBER_GUARDIAN",
+  "zoneId": "zone_volcanic_01",
+  "type": "trial",
+  "rewards": {
+    "items": [
+      "heart_of_caldera"
+    ]
+  }
+}

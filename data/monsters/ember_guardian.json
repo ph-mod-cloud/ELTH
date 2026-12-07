@@ -1,0 +1,13 @@
+{
+  "id": "ember_guardian",
+  "namePlaceholder": "PLACEHOLDER_BOSS_EMBER_GUARDIAN",
+  "level": 15,
+  "rank": "boss",
+  "stats": {
+    "hp": 40,
+    "attack": 25,
+    "defense": 15,
+    "resistance": 15,
+    "speed": 5
+  }
+}

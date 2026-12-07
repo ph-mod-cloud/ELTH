@@ -1,0 +1,13 @@
+{
+  "id": "ember_imp",
+  "namePlaceholder": "PLACEHOLDER_MONSTER_EMBER_IMP",
+  "level": 12,
+  "rank": "normal",
+  "stats": {
+    "hp": 20,
+    "attack": 30,
+    "defense": 15,
+    "resistance": 20,
+    "speed": 15
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "story_ash_road",
+  "namePlaceholder": "PLACEHOLDER_QUEST_STORY_ASH_ROAD",
+  "zoneId": "zone_volcanic_01",
+  "type": "story",
+  "rewards": {
+    "xp": 2000,
+    "gold": 50,
+    "items": [
+      "volcanic_shard"
+    ]
+  }
+}

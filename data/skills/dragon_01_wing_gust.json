@@ -1,0 +1,12 @@
+{
+  "id": "dragon_01_wing_gust",
+  "namePlaceholder": "PLACEHOLDER_SKILL_Wing_Gust",
+  "ownerType": "companion",
+  "ownerRef": "dragon_01",
+  "unlockLevel": 60,
+  "job": "utility",
+  "basePower": 1.2,
+  "scalingStat": "power",
+  "cooldown": 15,
+  "element": "fire"
+}
