@@ -23,6 +23,7 @@
     <ProjectReference Include="..\..\shared\Elth.Shared\Elth.Shared.csproj" />
     <ProjectReference Include="..\Elth.Zone\Elth.Zone.csproj" />
     <ProjectReference Include="..\Elth.Auth\Elth.Auth.csproj" />
+    <ProjectReference Include="..\Elth.Persistence\Elth.Persistence.csproj" />
   </ItemGroup>
 
 </Project>

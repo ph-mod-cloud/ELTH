@@ -2,6 +2,8 @@ using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.RateLimiting;
+using Elth.Persistence;
+using Npgsql;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
@@ -9,8 +11,17 @@ var builder = WebApplication.CreateBuilder(args);
 var tokens = new TokenService(builder.Configuration["Auth:SigningKey"]
     ?? throw new InvalidOperationException("Auth:SigningKey is not configured"));
 builder.Services.AddSingleton(tokens);
-// shortcut: in-memory accounts, lost on restart; the PostgreSQL store comes with Elth.Persistence (task 20).
-builder.Services.AddSingleton<IAccountStore, InMemoryAccountStore>();
+// PostgreSQL accounts when ConnectionStrings:Elth is set; otherwise in-memory accounts, lost on restart.
+if (builder.Configuration.GetConnectionString("Elth") is { Length: > 0 } elthDb)
+{
+    builder.Services.AddSingleton(NpgsqlDataSource.Create(elthDb));
+    builder.Services.AddSingleton<AccountRepository>();
+    builder.Services.AddSingleton<IAccountStore, PostgresAccountStore>();
+}
+else
+{
+    builder.Services.AddSingleton<IAccountStore, InMemoryAccountStore>();
+}
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -69,6 +80,12 @@ public sealed class InMemoryAccountStore : IAccountStore
 
     public Task<(long Id, string PasswordHash)?> Find(string emailHash) =>
         Task.FromResult(accounts.TryGetValue(emailHash, out var a) ? a : ((long, string)?)null);
+}
+
+public sealed class PostgresAccountStore(AccountRepository accounts) : IAccountStore
+{
+    public Task<bool> TryCreate(string emailHash, string passwordHash) => accounts.TryCreateAsync(emailHash, passwordHash);
+    public Task<(long Id, string PasswordHash)?> Find(string emailHash) => accounts.FindAsync(emailHash);
 }
 
 public static class Passwords
