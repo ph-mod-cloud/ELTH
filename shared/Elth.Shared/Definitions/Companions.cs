@@ -61,6 +61,15 @@ public sealed record PassiveDef
     public string[] UpgradeMaterials { get; init; } = [];
 }
 
+/// <summary>Which companion gear the species wears (docs/INSPIRATION_MAP.md row 11).</summary>
+public enum GearStyle { Physical, Magic, Ranged }
+
+/// <summary>Unit skill: an aura that buffs the companion and its owner while summoned (row 10).</summary>
+public sealed record UnitSkill(string NamePlaceholder, Stat Stat, double PctAtMaxRank);
+
+/// <summary>Pocket bonus: owner stat bonus while the companion is in the loadout; unlocks at Companion Level 40, grows at 90.</summary>
+public sealed record PocketBonus(Stat Stat, double PctAt40, double PctAt90);
+
 public sealed record CompanionSpeciesDef
 {
     public required string Id { get; init; }
@@ -78,4 +87,8 @@ public sealed record CompanionSpeciesDef
     public required string CombatStyle { get; init; }
     public required EvolutionStageDef[] Stages { get; init; }
     public required PassiveDef[] Passives { get; init; }
+    public required UnitSkill UnitSkill { get; init; }
+    public required PocketBonus PocketBonus { get; init; }
+    public required GearStyle GearStyle { get; init; }
+    public bool Rideable { get; init; }                         // mount from Companion Level 100 (row 12)
 }

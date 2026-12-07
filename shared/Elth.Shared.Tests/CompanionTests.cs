@@ -68,4 +68,17 @@ public class CompanionTests
         Assert.Equal(2, c.AddXp(500, 150).Enhancement);
         Assert.Equal(2, c.Evolve(true, true).Enhancement);
     }
+
+    [Fact]
+    public void PocketBonusUnlocksAt40AndGrowsAt90()
+    {
+        var bonus = new Elth.Shared.Definitions.PocketBonus(Elth.Shared.Definitions.Stat.Power, 2, 4);
+        Assert.Equal(0, CompanionExtras.PocketBonusPct(bonus, 39));
+        Assert.Equal(2, CompanionExtras.PocketBonusPct(bonus, 40));
+        Assert.Equal(4, CompanionExtras.PocketBonusPct(bonus, 90));
+    }
+
+    [Fact]
+    public void FarmNeverLevelsAboveTheOwner() =>
+        Assert.Equal(20, CompanionExtras.FarmXp(CompanionProgress.New, 1_000_000_000, ownerLevel: 20).Level);
 }

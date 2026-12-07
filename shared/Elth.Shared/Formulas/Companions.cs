@@ -54,10 +54,10 @@ public readonly record struct CompanionProgress(int Level, long Xp, int Stage)
         : this with { Level = 1, Xp = 0, Enhancement = Enhancement + 1 };
 
     /// <summary>Adds XP; levels stop at the stage cap and at owner level + 5, XP keeps accumulating.</summary>
-    public CompanionProgress AddXp(long amount, int ownerLevel)
+    public CompanionProgress AddXp(long amount, int ownerLevel, int maxLevelsAboveOwner = Companions.MaxLevelsAboveOwner)
     {
         if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount));
-        var cap = Math.Min(Companions.LevelCap(Stage), ownerLevel + Companions.MaxLevelsAboveOwner);
+        var cap = Math.Min(Companions.LevelCap(Stage), ownerLevel + maxLevelsAboveOwner);
         var (level, xp) = (Level, Xp + amount);
         while (level < cap && xp >= Companions.XpToNext(level))
         {
@@ -72,4 +72,23 @@ public readonly record struct CompanionProgress(int Level, long Xp, int Stage)
         Companions.WhyCannotEvolve(this, hasMaterials, trialPassed) is { } why
             ? throw new InvalidOperationException(why)
             : this with { Stage = Stage + 1 };
+}
+
+/// <summary>Companion extras from the reference structure (docs/INSPIRATION_MAP.md rows 10 to 14).</summary>
+public static class CompanionExtras
+{
+    public const double MaxPocketBonusPct = 5;
+    public const int PocketBonusLevel1 = 40, PocketBonusLevel2 = 90;
+    public const int MountLevel = 100;
+
+    /// <summary>Owner stat bonus in percent from a companion in the loadout.</summary>
+    public static double PocketBonusPct(Definitions.PocketBonus bonus, int companionLevel) =>
+        companionLevel >= PocketBonusLevel2 ? bonus.PctAt90 : companionLevel >= PocketBonusLevel1 ? bonus.PctAt40 : 0;
+
+    public static bool CanRide(Definitions.CompanionSpeciesDef species, int companionLevel) =>
+        species.Rideable && companionLevel >= MountLevel;
+
+    /// <summary>Care farm: XP over time, never above the owner's level or the stage cap.</summary>
+    public static CompanionProgress FarmXp(CompanionProgress c, long xp, int ownerLevel) =>
+        c.AddXp(xp, ownerLevel, maxLevelsAboveOwner: 0);
 }

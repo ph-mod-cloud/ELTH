@@ -155,6 +155,11 @@ public sealed class ContentRegistry
         {
             var at = $"species '{sp.Id}'";
             if (sp.BaseStats.Total != 100) errors.Add($"{at}: base stat total must be 100 (budget), got {sp.BaseStats.Total}");
+            if (!sp.UnitSkill.NamePlaceholder.StartsWith("PLACEHOLDER_")) errors.Add($"{at}: unit skill name must start with PLACEHOLDER_");
+            if (sp.UnitSkill.PctAtMaxRank > Formulas.Passives.PerPassiveCapPct)
+                errors.Add($"{at}: unit skill exceeds the {Formulas.Passives.PerPassiveCapPct}% per-passive cap");
+            if (sp.PocketBonus.PctAt40 > sp.PocketBonus.PctAt90 || sp.PocketBonus.PctAt90 > Formulas.CompanionExtras.MaxPocketBonusPct)
+                errors.Add($"{at}: pocket bonus must grow from level 40 to 90 and stay at most {Formulas.CompanionExtras.MaxPocketBonusPct}%");
             if (sp.RarityTier is < 1 or > 6) errors.Add($"{at}: rarityTier must be 1 to 6"); // D11: six tiers
             if (!sp.Stages.Select(s => s.StageIndex).SequenceEqual([1, 2, 3])) errors.Add($"{at}: stages must be exactly 1, 2, 3 in order");
             if (!sp.Passives.Select(p => p.Key).Order().SequenceEqual([PassiveKey.A, PassiveKey.B, PassiveKey.C]))

@@ -16,6 +16,10 @@
   },
   "strengths": ["groups that stand still", "sustained area damage", "synergy with Frontline tanks"],
   "weaknesses": ["low HP and Defense", "fire-resistant and fast-moving enemies", "poor at finishing targets", "kiting enemies and PvP"],
+  "unitSkill": { "namePlaceholder": "PLACEHOLDER_UNIT_EMBER_AURA", "stat": "power", "pctAtMaxRank": 6 },
+  "pocketBonus": { "stat": "intellect", "pctAt40": 2, "pctAt90": 4 },
+  "gearStyle": "magic",
+  "rideable": true,
   "combatStyle": "Zone denial through burning ground; short range on foot, then wing repositioning, then aerial strafing.",
   "stages": [
     {
