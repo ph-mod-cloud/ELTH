@@ -1,0 +1,427 @@
+using System.Collections.Generic;
+using System.Net.Http.Json;
+using System.Threading.Tasks;
+using Elth.Shared.Net;
+using Godot;
+using LiteNetLib;
+
+namespace ElthClient;
+
+/// <summary>
+/// Tasks 25 and 26: login screen, zone connection, input, prediction and rendering.
+/// No game rules here: movement comes from <see cref="Movement"/> and <see cref="ClientPrediction"/> in Elth.Shared,
+/// and the server decides every position. The client sends intent (move direction) only.
+///
+/// Dev command line (after "--"): --auth URL --zone HOST:PORT --email E --password P --register --autologin
+///   --bot (walks in a circle, for testing) --screenshot FILE --screenshot-after SECONDS --quit-after SECONDS
+/// </summary>
+public partial class Main : Node3D
+{
+    private const string ZoneKey = "elth"; // must match ZoneServer.ConnectionKey
+
+    private static readonly System.Net.Http.HttpClient Http = new() { Timeout = System.TimeSpan.FromSeconds(10) };
+
+    private readonly Dictionary<string, string> _args = new();
+    private readonly Dictionary<uint, Avatar> _avatars = new();
+    private readonly ClientPrediction _prediction = new();
+
+    private NetManager? _net;
+    private NetPeer? _peer;
+    private string _token = "";
+    private uint _myEntityId;
+    private bool _inZone;
+    private double _tickAccumulator;
+    private double _clock;
+    private Vector3 _renderError;      // visual-only offset after a correction, decays to zero
+    private Vector2 _prevPredicted, _currPredicted;
+
+    private LineEdit _authUrl = null!, _zoneAddr = null!, _email = null!, _password = null!;
+    private Label _status = null!, _hud = null!;
+    private Control _loginPanel = null!;
+    private Camera3D _camera = null!;
+
+    private sealed class Avatar(Node3D node, bool local)
+    {
+        public Node3D Node { get; } = node;
+        public bool Local { get; } = local;
+        public Vector3 Target;
+    }
+
+    public override void _Ready()
+    {
+        ParseArgs();
+        BuildWorld();
+        BuildLoginUi();
+        if (_args.ContainsKey("autologin")) _ = LoginAsync(_args.ContainsKey("register"));
+    }
+
+    private void ParseArgs()
+    {
+        var a = OS.GetCmdlineUserArgs();
+        for (var i = 0; i < a.Length; i++)
+        {
+            if (!a[i].StartsWith("--")) continue;
+            var key = a[i][2..];
+            var hasValue = i + 1 < a.Length && !a[i + 1].StartsWith("--");
+            _args[key] = hasValue ? a[++i] : "true";
+        }
+    }
+
+    private string Arg(string key, string fallback) => _args.TryGetValue(key, out var v) ? v : fallback;
+
+    // ---------- scene ----------
+
+    private void BuildWorld()
+    {
+        var env = new WorldEnvironment
+        {
+            Environment = new Godot.Environment
+            {
+                BackgroundMode = Godot.Environment.BGMode.Color,
+                BackgroundColor = new Color(0.13f, 0.12f, 0.16f),
+                AmbientLightSource = Godot.Environment.AmbientSource.Color,
+                AmbientLightColor = new Color(0.55f, 0.55f, 0.6f),
+            },
+        };
+        AddChild(env);
+
+        var sun = new DirectionalLight3D { ShadowEnabled = true };
+        sun.RotationDegrees = new Vector3(-55, 35, 0);
+        AddChild(sun);
+
+        var ground = new MeshInstance3D
+        {
+            Mesh = new PlaneMesh { Size = new Vector2(200, 200), SubdivideWidth = 0, SubdivideDepth = 0 },
+            MaterialOverride = new StandardMaterial3D
+            {
+                AlbedoTexture = CheckerTexture(),
+                Uv1Scale = new Vector3(100, 100, 1),
+                TextureFilter = BaseMaterial3D.TextureFilterEnum.NearestWithMipmaps,
+            },
+        };
+        AddChild(ground);
+
+        _camera = new Camera3D { Position = new Vector3(0, 9, 9), Current = true };
+        AddChild(_camera);
+        _camera.LookAt(Vector3.Zero);
+    }
+
+    private static ImageTexture CheckerTexture()
+    {
+        var img = Image.CreateEmpty(2, 2, false, Image.Format.Rgb8);
+        var a = new Color(0.32f, 0.28f, 0.26f);
+        var b = new Color(0.27f, 0.24f, 0.22f);
+        img.SetPixel(0, 0, a); img.SetPixel(1, 1, a);
+        img.SetPixel(1, 0, b); img.SetPixel(0, 1, b);
+        return ImageTexture.CreateFromImage(img);
+    }
+
+    private Avatar CreateAvatar(uint id, bool local)
+    {
+        var root = new Node3D();
+        var body = new MeshInstance3D
+        {
+            Mesh = new CapsuleMesh { Radius = 0.4f, Height = 1.8f },
+            Position = new Vector3(0, 0.9f, 0),
+            MaterialOverride = new StandardMaterial3D
+            {
+                AlbedoColor = local ? new Color(0.25f, 0.55f, 1f) : new Color(1f, 0.55f, 0.2f),
+            },
+        };
+        var nose = new MeshInstance3D
+        {
+            Mesh = new BoxMesh { Size = new Vector3(0.2f, 0.2f, 0.3f) },
+            Position = new Vector3(0, 1.4f, 0.45f),
+        };
+        var label = new Label3D
+        {
+            Text = local ? "You" : $"Player {id}",
+            Position = new Vector3(0, 2.2f, 0),
+            Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
+            FontSize = 48,
+            OutlineSize = 8,
+        };
+        root.AddChild(body);
+        root.AddChild(nose);
+        root.AddChild(label);
+        AddChild(root);
+        return new Avatar(root, local);
+    }
+
+    private void BuildLoginUi()
+    {
+        var layer = new CanvasLayer();
+        AddChild(layer);
+
+        _hud = new Label { Position = new Vector2(12, 8) };
+        layer.AddChild(_hud);
+
+        var center = new CenterContainer();
+        center.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        layer.AddChild(center);
+        _loginPanel = center;
+
+        var panel = new PanelContainer { CustomMinimumSize = new Vector2(360, 0) };
+        center.AddChild(panel);
+        var box = new VBoxContainer();
+        box.AddThemeConstantOverride("separation", 8);
+        var margin = new MarginContainer();
+        foreach (var side in new[] { "left", "right", "top", "bottom" }) margin.AddThemeConstantOverride($"margin_{side}", 16);
+        panel.AddChild(margin);
+        margin.AddChild(box);
+
+        box.AddChild(new Label { Text = "ELTH", HorizontalAlignment = HorizontalAlignment.Center });
+        _authUrl = Field(box, "Auth service", Arg("auth", "http://localhost:5004"));
+        _zoneAddr = Field(box, "Zone server", Arg("zone", "127.0.0.1:7777"));
+        _email = Field(box, "Email", Arg("email", ""));
+        _password = Field(box, "Password", Arg("password", ""));
+        _password.Secret = true;
+
+        var buttons = new HBoxContainer();
+        var login = new Button { Text = "Log in", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var register = new Button { Text = "Register (dev)", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        login.Pressed += () => _ = LoginAsync(register: false);
+        register.Pressed += () => _ = LoginAsync(register: true);
+        buttons.AddChild(login);
+        buttons.AddChild(register);
+        box.AddChild(buttons);
+
+        _status = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        box.AddChild(_status);
+    }
+
+    private static LineEdit Field(VBoxContainer box, string label, string value)
+    {
+        box.AddChild(new Label { Text = label });
+        var edit = new LineEdit { Text = value };
+        box.AddChild(edit);
+        return edit;
+    }
+
+    // ---------- login (task 25) ----------
+
+    private sealed record LoginResponse(string Token, System.DateTime ExpiresAt);
+
+    private async Task LoginAsync(bool register)
+    {
+        var url = _authUrl.Text.TrimEnd('/');
+        var creds = new { email = _email.Text, password = _password.Text };
+        try
+        {
+            if (register)
+            {
+                _status.Text = "Registering...";
+                var r = await Http.PostAsJsonAsync($"{url}/register", creds);
+                if (!r.IsSuccessStatusCode && r.StatusCode != System.Net.HttpStatusCode.Conflict)
+                {
+                    _status.Text = $"Register failed: {(int)r.StatusCode} {await r.Content.ReadAsStringAsync()}";
+                    return;
+                }
+            }
+            _status.Text = "Logging in...";
+            var res = await Http.PostAsJsonAsync($"{url}/login", creds);
+            if (!res.IsSuccessStatusCode)
+            {
+                _status.Text = res.StatusCode == System.Net.HttpStatusCode.Unauthorized
+                    ? "Wrong email or password."
+                    : $"Login failed: {(int)res.StatusCode}";
+                return;
+            }
+            var body = await res.Content.ReadFromJsonAsync<LoginResponse>();
+            _token = body!.Token;
+            ConnectZone();
+        }
+        catch (System.Exception e)
+        {
+            _status.Text = $"Cannot reach the auth service: {e.Message}";
+        }
+    }
+
+    // ---------- zone (task 26) ----------
+
+    private void ConnectZone()
+    {
+        var parts = _zoneAddr.Text.Split(':');
+        var host = parts[0];
+        var port = parts.Length > 1 ? int.Parse(parts[1]) : 7777;
+
+        var listener = new EventBasedNetListener();
+        listener.PeerConnectedEvent += peer =>
+        {
+            _peer = peer;
+            Send(new Handshake(Protocol.Version, _token), DeliveryMethod.ReliableOrdered);
+            _status.Text = "Connected, joining zone...";
+        };
+        listener.NetworkReceiveEvent += (_, reader, _, _) =>
+        {
+            var bytes = reader.GetRemainingBytes();
+            reader.Recycle();
+            OnServerMessage(Protocol.ReadServer(bytes));
+        };
+        listener.PeerDisconnectedEvent += (_, info) =>
+        {
+            var reason = info.Reason.ToString();
+            if (info.AdditionalData.AvailableBytes > 0
+                && Protocol.ReadServer(info.AdditionalData.GetRemainingBytes()) is HandshakeResult { Accepted: false } r)
+                reason = r.Reason;
+            LeaveZone($"Disconnected: {reason}");
+        };
+
+        _net = new NetManager(listener) { AutoRecycle = false };
+        _net.Start();
+        _net.Connect(host, port, ZoneKey);
+        _status.Text = $"Connecting to {host}:{port}...";
+    }
+
+    private void LeaveZone(string message)
+    {
+        _inZone = false;
+        _peer = null;
+        foreach (var a in _avatars.Values) a.Node.QueueFree();
+        _avatars.Clear();
+        _loginPanel.Visible = true;
+        _status.Text = message;
+    }
+
+    private void Send(IClientMessage m, DeliveryMethod method) => _peer?.Send(Protocol.Write(m), method);
+
+    private void OnServerMessage(IServerMessage msg)
+    {
+        switch (msg)
+        {
+            case HandshakeResult { Accepted: true } r:
+                _myEntityId = r.PlayerEntityId;
+                _inZone = true;
+                _loginPanel.Visible = false;
+                break;
+            case EntitySnapshot s:
+                ApplySnapshot(s);
+                break;
+        }
+    }
+
+    private void ApplySnapshot(EntitySnapshot s)
+    {
+        var seen = new HashSet<uint>();
+        foreach (var e in s.Entities)
+        {
+            seen.Add(e.Id);
+            var local = e.Id == _myEntityId;
+            if (!_avatars.TryGetValue(e.Id, out var avatar))
+            {
+                avatar = _avatars[e.Id] = CreateAvatar(e.Id, local);
+                avatar.Node.Position = new Vector3(e.X, e.Y, e.Z);
+                if (local) _prevPredicted = _currPredicted = new Vector2(e.X, e.Z);
+            }
+            avatar.Node.Rotation = new Vector3(0, Mathf.DegToRad(e.Yaw), 0);
+
+            if (local)
+            {
+                var before = new Vector2(_prediction.X, _prediction.Z);
+                _prediction.Reconcile(e.X, e.Z, s.LastProcessedInputSeq);
+                var after = new Vector2(_prediction.X, _prediction.Z);
+                _renderError += new Vector3(before.X - after.X, 0, before.Y - after.Y);
+                _prevPredicted += after - before;
+                _currPredicted = after;
+            }
+            else
+            {
+                avatar.Target = new Vector3(e.X, e.Y, e.Z);
+            }
+        }
+        foreach (var id in new List<uint>(_avatars.Keys))
+        {
+            if (seen.Contains(id)) continue;
+            _avatars[id].Node.QueueFree();   // left our area of interest
+            _avatars.Remove(id);
+        }
+    }
+
+    private Vector2 ReadDirection()
+    {
+        if (_args.ContainsKey("bot"))
+        {
+            var phase = (float)_clock * 0.8f + _myEntityId * 2f;
+            return new Vector2(Mathf.Cos(phase), Mathf.Sin(phase));
+        }
+        if (_email.HasFocus() || _password.HasFocus()) return Vector2.Zero;
+        var d = Vector2.Zero;
+        if (Input.IsKeyPressed(Key.W) || Input.IsKeyPressed(Key.Up)) d.Y -= 1;
+        if (Input.IsKeyPressed(Key.S) || Input.IsKeyPressed(Key.Down)) d.Y += 1;
+        if (Input.IsKeyPressed(Key.A) || Input.IsKeyPressed(Key.Left)) d.X -= 1;
+        if (Input.IsKeyPressed(Key.D) || Input.IsKeyPressed(Key.Right)) d.X += 1;
+        return d.LengthSquared() > 1 ? d.Normalized() : d;
+    }
+
+    public override void _Process(double delta)
+    {
+        _clock += delta;
+        _net?.PollEvents();
+
+        if (_inZone)
+        {
+            _tickAccumulator += delta;
+            while (_tickAccumulator >= Movement.TickSeconds)
+            {
+                _tickAccumulator -= Movement.TickSeconds;
+                var dir = ReadDirection();
+                _prevPredicted = new Vector2(_prediction.X, _prediction.Z);
+                Send(_prediction.Apply(dir.X, dir.Y), DeliveryMethod.Sequenced);
+                _currPredicted = new Vector2(_prediction.X, _prediction.Z);
+            }
+            RenderAvatars(delta);
+        }
+
+        _hud.Text = _inZone
+            ? $"Entity {_myEntityId}  players in view: {_avatars.Count}  pending inputs: {_prediction.PendingCount}  ping: {_peer?.Ping ?? 0} ms\nWASD / arrows to move"
+            : "";
+
+        HandleDevAutomation();
+    }
+
+    private void RenderAvatars(double delta)
+    {
+        var alpha = (float)(_tickAccumulator / Movement.TickSeconds);
+        _renderError *= Mathf.Exp(-10f * (float)delta);
+        var smooth = 1f - Mathf.Exp(-15f * (float)delta);
+
+        foreach (var (id, a) in _avatars)
+        {
+            if (a.Local)
+            {
+                var p = _prevPredicted.Lerp(_currPredicted, alpha);
+                a.Node.Position = new Vector3(p.X, a.Node.Position.Y, p.Y) + _renderError;
+                _camera.Position = a.Node.Position + new Vector3(0, 9, 9);
+                _camera.LookAt(a.Node.Position);
+            }
+            else
+            {
+                a.Node.Position = a.Node.Position.Lerp(a.Target, smooth);
+            }
+        }
+    }
+
+    // ---------- dev automation ----------
+
+    private bool _screenshotTaken;
+
+    private void HandleDevAutomation()
+    {
+        if (!_screenshotTaken && _args.TryGetValue("screenshot", out var file)
+            && _clock >= double.Parse(Arg("screenshot-after", "5"), System.Globalization.CultureInfo.InvariantCulture))
+        {
+            _screenshotTaken = true;
+            GetViewport().GetTexture().GetImage().SavePng(file);
+            GD.Print($"Screenshot saved: {file}");
+        }
+        if (_args.TryGetValue("quit-after", out var q)
+            && _clock >= double.Parse(q, System.Globalization.CultureInfo.InvariantCulture))
+            GetTree().Quit();
+    }
+
+    public override void _ExitTree()
+    {
+        _peer?.Disconnect();
+        _net?.Stop();
+    }
+}

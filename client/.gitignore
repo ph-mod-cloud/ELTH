@@ -1,0 +1,6 @@
+# Godot cache and build output
+.godot/
+.import/
+bin/
+obj/
+export/

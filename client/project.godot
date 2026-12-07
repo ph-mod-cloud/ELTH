@@ -1,0 +1,19 @@
+; Engine configuration file.
+; ELTH client (task 25). Game rules live in shared/Elth.Shared; this project handles input, rendering and prediction only.
+
+config_version=5
+
+[application]
+
+config/name="ELTH"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=600
+
+[dotnet]
+
+project/assembly_name="ElthClient"
