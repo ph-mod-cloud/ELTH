@@ -34,3 +34,15 @@ All three peoples descend from survivors of one ancient civilization, **Azmar** 
 | race_a | light, water, earth; defense and healing; stats 12/9/8/12/9 | **Seraph** |
 | race_b | neutral, four elements; balanced; stats 10 x 5 | **Eilthar** |
 | race_c | shadow, fire, air; evasion and burst; stats 9/14/11/7/9 | **Darkar** |
+
+## Owner update (2026-12-08)
+- Owner (verbatim): "التعديلات رهيبه موافق بس فيه نقطة الخصائص ما ابيها ابغى بس القصه للشكل اما القدرات نخصصها بعدين والمهم تتساوى كل الشعوب"
+- Approved edits:
+  - **Seraph is renamed Serafel** (سيرافيل) to keep the name unique to ELTH.
+  - **Darkar is renamed** to avoid the plain "Dark": Dravkar or Varkar, the owner picks one (pending).
+  - Eilthar's bond with companions is flavor and look only, never extra power.
+  - Story hook: **Azfel** is the being or power asleep inside the **Heart of the World**; its awakening is the coming catastrophe that the three peoples face (gives meaning to the title, D16).
+  - Reference images from other games are inspiration only; nothing is copied.
+- **The lore defines story and look only.** Abilities, elements and stats per people are decided later; all peoples stay equal. The element change proposed for Eilthar is NOT adopted.
+- The race mapping above (race_a = Serafel, race_b = Eilthar, race_c = Darkar's new name) is accepted; the first vertical slice uses Serafel.
+
