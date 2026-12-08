@@ -89,6 +89,15 @@ Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلم
 - (2026-12-07) D10 to D13: the owner adopted the reference game's whole system (structure and mechanics). `docs/INSPIRATION_MAP.md` is approved and overrides older design text where they differ: a companion specialization per race with 1 sub-specialization, 6 companion rarity tiers, card + fight + chance taming with card merging, companion fusion (Companion Enhancement is a seventh stored value). Names, content and numbers stay ELTH's own.
 - (2026-12-07) D14: JP comes from quests and monster kills, scaled by rank. D15: monster ranks normal x1, elite "++" x5, sub-boss "**" x15, main boss x75, final boss x150 (HP, damage, XP, JP).
 
+## Owner's art rule (2026-12-08, strict)
+
+Owner (verbatim): "تمام الحين احفظها عندك وخلك صارم صارم المجسم ٣ دي يكون طبق الاصل"
+
+- Every 3D model is an exact copy of its approved reference sheet in `art/reference/` (shape, proportions, parts, colors, materials). No additions, removals or "improvements".
+- Where one view of a sheet is broken (for example a wrong top view), follow the other views of the same sheet; never invent.
+- Glows and auras are game effects, added in Godot, not in the model.
+- New reference sheets use the templates in `art/reference/BLENDER_REFERENCE_PROMPTS.md`.
+
 ## Working conventions
 
 - One task, one focused commit; tests pass before committing.
