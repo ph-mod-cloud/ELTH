@@ -20,8 +20,11 @@
 - Someone of another people or another specialization cannot wear it: the game refuses.
 - Exception, a **style** item: made for one people and one style (combat, magic or taming), for example "Serafel combat style". Any specialization of that people with that style can wear it.
 
+- Owner (verbatim): "ممتاز برضو الملابس تطون بالقاعده ذي والجزمه والخوذه والقفازات كلها على كل الشعوب ماعدى الزينه والاكسسوارات تنفتح للجميع هذا شيء"
+- The rule covers body clothing, boots, helmets and gloves, for every people.
+- Cosmetics (costumes, wings and other decoration) and accessories are open to everyone.
+
 ## Details [PROPOSAL – needs owner approval]
-- Accessories, costumes and wings stay shared by everyone.
 - Which style (combat, magic or taming) each specialization belongs to is set per specialization in data.
 - A sub-specialization and its Sovereign can also wear the gear of the specialization they come from.
 - Trainee (Level 1 to 9) has its own starter gear per people.
