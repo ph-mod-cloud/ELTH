@@ -9,5 +9,5 @@
 - Owner (2026-12-08): "خله تي ٥ و تي٦ نحط ٣ اساطير قويه. بالنسبه لتي ١ شرايك نخليها مرافقين هطوف؟ مثلا نمر ابيض بانياب طويله و دب بقرون و سلحفاه مدرعه"
   - The dragon line is **T5**.
   - **T6** holds three powerful legendary creatures (to be designed and named with the owner).
-  - **T1** starter companions are beasts: a white tiger with long fangs, a horned bear, an armored turtle (placeholder names until the owner names them). Each must keep its own combat role and look (AI rules 6 and 13).
+  - **T1** starter companions are beasts: a white tiger with long fangs, a horned bear, an armored turtle (placeholder names until the owner names them). Each must keep its own combat role and look (AI rules 6 and 13). Owner: "ويكونون الاضعف بين كل المرافقين": these T1 starters are the weakest of all companions.
 
