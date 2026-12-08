@@ -15,3 +15,8 @@
 
 ## Ground companions as mounts (owner choice, 2026-12-08)
 - Owner picked "بعضهم ينركب بعدين" (some can be ridden later): selected ground species gain "ride" late in progression, as in INSPIRATION_MAP (after Stage 3). Which species is decided per companion.
+- Owner (verbatim): "وتكون مهارة باسيف تنفتح وتسمح ميزة الركوب وكل ماكانت الندره عاليه زادت سرعته عشان تميز المرافق وطبعا كل ما ارتفعت رتبة المرافق زادت قوته ويفرق عن اللي قبله حتى بوفاته تفرق والاشياء ذي عشان يكون لكل كلاس ميزه"
+  - Riding is a **passive skill** of the companion that unlocks and allows riding (winged and selected ground companions).
+  - The higher the companion's rarity tier, the faster it moves as a mount, so rarity is felt.
+  - The higher the tier, the stronger the companion, and it differs from the tier below, including its buffs, so every tier has its own advantage.
+  - Exact speeds and buff lists are set per companion later.
