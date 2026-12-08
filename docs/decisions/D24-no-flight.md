@@ -13,5 +13,5 @@
 - Every other companion walks on the ground.
 - Companion names are decided later.
 
-## Open point
-- Whether ground (non-winged) companions can also be ridden. The approved mount rule (INSPIRATION_MAP: selected species gain "ride" late in progression) stays until the owner answers.
+## Ground companions as mounts (owner choice, 2026-12-08)
+- Owner picked "بعضهم ينركب بعدين" (some can be ridden later): selected ground species gain "ride" late in progression, as in INSPIRATION_MAP (after Stage 3). Which species is decided per companion.
