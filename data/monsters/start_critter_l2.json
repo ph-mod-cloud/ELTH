@@ -1,0 +1,13 @@
+{
+  "id": "start_critter_l2",
+  "namePlaceholder": "PLACEHOLDER_MONSTER_START_L2",
+  "level": 2,
+  "rank": "normal",
+  "stats": {
+    "hp": 20,
+    "attack": 20,
+    "defense": 6,
+    "resistance": 6,
+    "speed": 10
+  }
+}

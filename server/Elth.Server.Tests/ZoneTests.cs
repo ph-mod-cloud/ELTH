@@ -308,6 +308,22 @@ public class ZoneTests
     }
 
     [Fact]
+    public void NewLevel1CharacterBeatsALevel1StartingCityMonster()
+    {
+        var source = new RecordingSource(new SpawnInfo(0, 0, 0, 0, 100, 100));
+        var (zone, c) = StartWith(source);
+        using var _z = zone; using var _c = c;
+        var critter = zone.SpawnMonster("start_critter_l1", 3, 0);
+
+        uint seq = 0;
+        RunUntil(zone, [c], () => { c.Send(new SkillIntent(++seq, "race_a_trainee_strike", critter)); return c.Received.OfType<ProgressUpdate>().Count() >= 2; },
+            maxMs: 60000);
+
+        Assert.True(c.Received.OfType<ProgressUpdate>().Last().Xp > 0);   // the kill paid XP, not a death penalty
+        Assert.Contains(c.Received.OfType<DamageEvent>(), d => d.SourceId == critter);   // it fought back
+    }
+
+    [Fact]
     public void SpendingSkillPointsRaisesRanksWithinTheLevelGate()
     {
         var source = new RecordingSource(new SpawnInfo(0, 0, 0, 0, 100, 100, UnspentSkillPoints: 5));

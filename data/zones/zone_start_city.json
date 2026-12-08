@@ -1,0 +1,14 @@
+{
+  "id": "zone_start_city",
+  "namePlaceholder": "PLACEHOLDER_ZONE_START_CITY",
+  "levelMin": 1,
+  "levelMax": 10,
+  "biome": "city",
+  "monsterSpawns": [
+    { "monsterId": "start_critter_l1", "count": 4, "respawnSeconds": 30 },
+    { "monsterId": "start_critter_l2", "count": 4, "respawnSeconds": 30 },
+    { "monsterId": "start_critter_l3", "count": 4, "respawnSeconds": 30 },
+    { "monsterId": "start_critter_l4", "count": 4, "respawnSeconds": 30 },
+    { "monsterId": "start_critter_l5", "count": 4, "respawnSeconds": 30 }
+  ]
+}

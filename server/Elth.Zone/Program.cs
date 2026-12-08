@@ -11,7 +11,7 @@ var key = Environment.GetEnvironmentVariable("ELTH_SIGNING_KEY")
 var port = args.Length > 0 ? int.Parse(args[0]) : 7777;
 
 // Characters come from PostgreSQL when ConnectionStrings__Elth or ELTH_DB is set; otherwise everyone spawns at the origin.
-var zoneId = Environment.GetEnvironmentVariable("ELTH_ZONE_ID") ?? "zone_volcanic_01";
+var zoneId = Environment.GetEnvironmentVariable("ELTH_ZONE_ID") ?? "zone_start_city";   // vertical slice: players start in the starting city (D18)
 var dbConnection = Environment.GetEnvironmentVariable("ConnectionStrings__Elth") ?? Environment.GetEnvironmentVariable("ELTH_DB");
 await using var db = string.IsNullOrEmpty(dbConnection) ? null : NpgsqlDataSource.Create(dbConnection);
 ICharacterSource characters = db is null
@@ -24,13 +24,15 @@ var dataDir = Environment.GetEnvironmentVariable("ELTH_DATA") ?? FindDataDir(Dir
 var content = ContentRegistry.Load(dataDir);
 
 using var zone = new ZoneServer(new TokenService(key), characters, content);
-// shortcut: zone data has no spawn points yet, so monsters stand in a ring 15-35 m around the origin.
+// shortcut: zone data has no spawn points yet, so monsters stand in rings around the origin (the respawn point),
+// one ring per monster level: Level 1 closest (about 18 m), each level about 8 m further out.
 if (content.Zones.TryGetValue(zoneId, out var zoneDef))
     foreach (var spawn in zoneDef.MonsterSpawns)
         for (var i = 0; i < spawn.Count; i++)
         {
-            var angle = i * 2 * MathF.PI / spawn.Count;
-            var radius = 15 + 20 * (i % 2);
+            var level = content.Monsters[spawn.MonsterId].Level;
+            var angle = (i + 0.5f * level) * 2 * MathF.PI / spawn.Count;
+            var radius = 10 + 8 * level + 3 * (i % 2);
             zone.SpawnMonster(spawn.MonsterId, radius * MathF.Cos(angle), radius * MathF.Sin(angle), spawn.RespawnSeconds);
         }
 zone.Anomaly += (characterId, kind) => Console.WriteLine($"ANOMALY character={characterId} {kind}"); // shortcut: console until audit_event writes are wired
