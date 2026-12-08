@@ -27,7 +27,9 @@
 ## Starting gear (owner update, 2026-12-08, approved)
 - Owner (verbatim): "طبعا الشخصيات تبدا بدون اسلحه ولا دروع ومع التطور والسقوط من الوحوش تطيح دروب وكذا"
 - Characters start with no weapon and no armor. Gear comes with progress: monster drops (and buying, above).
-- [PROPOSAL] A new character wears simple plain clothes of its people (not armor), so the base 3D body can take every gear piece on top.
+- Owner (verbatim): "يكون لبس بدايه فقط يزيد كل حاجه تخدم الشعب +٤ وخلصنا"
+- A new character wears a starter outfit of its people (simple clothes, not armor). It gives +4 to each stat that serves its people.
+- [PROPOSAL] Which stats serve each people is set when people abilities are decided (D20); every people gets the same number of +4 stats so all stay equal in total power.
 
 ## Details [PROPOSAL – needs owner approval]
 - Which style (combat, magic or taming) each specialization belongs to is set per specialization in data.
