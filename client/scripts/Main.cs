@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using Elth.Shared.Formulas;
@@ -496,6 +497,20 @@ public partial class Main : Node3D
         {
             UseSkill((int)(key.Keycode - Key.Key1));
         }
+    }
+
+    /// <summary>Tab: target the next monster by distance (nearest first, then further out, then back to the nearest).
+    /// Handled in _Input so the UI's focus navigation does not take the Tab key.</summary>
+    public override void _Input(InputEvent e)
+    {
+        if (!_inZone || e is not InputEventKey { Pressed: true, Echo: false, Keycode: Key.Tab }) return;
+        GetViewport().SetInputAsHandled();
+        if (!_avatars.TryGetValue(_myEntityId, out var me)) return;
+        var byDistance = _avatars.Where(kv => kv.Value.Kind == EntityKind.Monster && kv.Value.Hp > 0)
+            .OrderBy(kv => kv.Value.Node.Position.DistanceTo(me.Node.Position)).Select(kv => kv.Key).ToList();
+        if (byDistance.Count == 0) return;
+        _targetId = byDistance[(byDistance.IndexOf(_targetId) + 1) % byDistance.Count];   // IndexOf is -1 with no target
+        _autoAttack = false;
     }
 
     /// <summary>The monster drawn closest to the cursor, within a few pixels; 0 when none.</summary>
