@@ -39,7 +39,7 @@ All three peoples descend from survivors of one ancient civilization, **Azmar** 
 - Owner (verbatim): "التعديلات رهيبه موافق بس فيه نقطة الخصائص ما ابيها ابغى بس القصه للشكل اما القدرات نخصصها بعدين والمهم تتساوى كل الشعوب"
 - Approved edits:
   - **Seraph is renamed Serafel** (سيرافيل) to keep the name unique to ELTH.
-  - **Darkar is renamed** to avoid the plain "Dark": Dravkar or Varkar, the owner picks one (pending).
+  - **Darkar is renamed** to avoid the plain "Dark": the owner picked **Varkar** (فاركار), verbatim: "فاركار".
   - Eilthar's bond with companions is flavor and look only, never extra power.
   - Story hook: **Azfel** is the being or power asleep inside the **Heart of the World**; its awakening is the coming catastrophe that the three peoples face (gives meaning to the title, D16).
   - Reference images from other games are inspiration only; nothing is copied.
