@@ -175,7 +175,7 @@ public class ZoneTests
         public Task<SpawnInfo?> LoadForAccount(long a) => Task.FromResult<SpawnInfo?>(new(a, 0, 0, 0, 1000, 1000));
     }
 
-    static (ZoneServer Zone, TestClient Client, uint PlayerId) StartCombat(out uint monsterId, float monsterX = 5)
+    static (ZoneServer Zone, TestClient Client, uint PlayerId) StartCombat(out uint monsterId, float monsterX = 2)
     {
         var zone = new ZoneServer(new TokenService(Key), new TankySource(),
             Elth.Shared.Definitions.ContentRegistry.Load(DataDir()), new Random(1));
@@ -211,6 +211,16 @@ public class ZoneTests
         Assert.Contains(c.Received.OfType<SkillRejected>(), r => r.Reason == "on cooldown");
         Assert.Contains(c.Received.OfType<DamageEvent>(), d => d.SourceId == imp && d.TargetId == me); // the monster fought back
         RunUntil(zone, c, () => c.Received.OfType<EntitySnapshot>().Last().Entities.All(e => e.Id != imp)); // dead monsters leave snapshots
+    }
+
+    [Fact]
+    public void MeleeSkillsNeedToStandNextToTheTarget()
+    {
+        var (zone, c, _) = StartCombat(out var imp, monsterX: 5);
+        using var _z = zone; using var _c = c;
+        c.Send(new SkillIntent(1, "race_a_trainee_strike", imp));
+        RunUntil(zone, c, () => c.Received.OfType<SkillRejected>().Any());
+        Assert.Equal("out of range", c.Received.OfType<SkillRejected>().Single().Reason);
     }
 
     [Fact]

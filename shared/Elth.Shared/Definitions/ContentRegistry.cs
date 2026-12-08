@@ -79,6 +79,7 @@ public sealed class ContentRegistry
         }
         foreach (var s in Skills.Values)
         {
+            if (s.Range <= 0) errors.Add($"skill '{s.Id}': range must be above 0");
             if (s.OwnerType == OwnerType.Character && !Classes.ContainsKey(s.OwnerRef))
                 errors.Add($"skill '{s.Id}': unknown class '{s.OwnerRef}'");
             if (s.OwnerType == OwnerType.Companion && !Species.ContainsKey(s.OwnerRef))

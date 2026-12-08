@@ -42,7 +42,7 @@ public partial class Main : Node3D
 
     // Task 29: combat UI state. Values shown here always come from the server.
     private const float PickRadiusPixels = 40f;
-    private const float AutoAttackApproach = 20f;     // walk closer until this far; the server allows skills up to 25 m
+    private const float AutoAttackApproach = (float)Elth.Shared.Definitions.SkillDef.MeleeRange - 0.5f;   // walk next to the target; slot 0 is a melee skill
     private const double AutoAttackInterval = 1.0;    // the server's global cooldown is 1 s
     private uint _targetId;
     private bool _autoAttack;

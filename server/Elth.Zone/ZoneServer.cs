@@ -37,8 +37,7 @@ public sealed class ZoneServer : IDisposable
     public const float CellSize = 32f;                 // interest grid: each player sees its cell and the 8 around it
     public const int MaxInputsPerTick = 3;             // a 20 Hz client sends 1; more is flooding
 
-    // Task 27 starter values (proposal, docs/ELTH_DESIGN.md 2.8): SkillDef has no range or resource fields yet.
-    public const float SkillRange = 25f;
+    // Task 27 starter values (proposal, docs/ELTH_DESIGN.md 2.8): SkillDef has no resource fields yet.
     public const float GlobalCooldownSeconds = 1f;
     public const double CritChance = 0.05;
     public const float MonsterMeleeRange = 2f;
@@ -239,7 +238,7 @@ public sealed class ZoneServer : IDisposable
         if (skill.Job is SkillJob.Defensive or SkillJob.Utility) return "skill effect not implemented yet";
         if (CurrentTick < p.GcdReadyTick || CurrentTick < p.SkillReadyTick.GetValueOrDefault(skill.Id)) return "on cooldown";
         if (!monsters.TryGetValue(s.TargetEntityId, out var target) || !target.Alive) return "invalid target";
-        if (Distance(p.X, p.Z, target.X, target.Z) > SkillRange) return "out of range";
+        if (Distance(p.X, p.Z, target.X, target.Z) > skill.Range) return "out of range";
         // shortcut: no resource check, SkillDef has no resourceCost yet.
 
         p.GcdReadyTick = CurrentTick + Ticks(GlobalCooldownSeconds);

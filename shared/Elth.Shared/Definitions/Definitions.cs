@@ -44,6 +44,9 @@ public sealed record SkillDef
     public required double BasePower { get; init; }
     public required Stat ScalingStat { get; init; }
     public required double Cooldown { get; init; }
+    /// <summary>Meters to the target. Melee by default; bow, staff and magic skills set a longer range in data.</summary>
+    public double Range { get; init; } = MeleeRange;
+    public const double MeleeRange = 3;                  // proposal: standing next to the target
     public Element Element { get; init; } = Element.None;
     public int MaxSkillLevel { get; init; } = 10;
     public string? MilestoneRank5 { get; init; }
