@@ -14,8 +14,15 @@
 - How a weapon is held depends on the specialization. Example: the assassin specialization unlocks dual wielding (two swords) through a skill at a set Level and JP; other specializations keep one sword, or sword and shield, and so on.
 - The exact Level and JP of each such unlock are decided later.
 
+## Clothing and armor (owner update, 2026-12-08, approved)
+- Owner (verbatim): "الملابس خلها لكل عرق ولكل تخصص لبس معين يشتريه ويلبسه ولو حاول احد ثاني من عرق اخر او تخصص مختلف يلبسه ما يقبل الا لو كان نمط معين يعني تخصص حربي شعب سيرافيل او تخصص سحري سيرافيل او تخصص ترويض شعب سيرافيل"
+- Each people and each specialization has its own clothing, which the player buys and wears.
+- Someone of another people or another specialization cannot wear it: the game refuses.
+- Exception, a **style** item: made for one people and one style (combat, magic or taming), for example "Serafel combat style". Any specialization of that people with that style can wear it.
+
 ## Details [PROPOSAL – needs owner approval]
-- The people-and-specialization rule applies to armor. Accessories, costumes and wings stay shared by everyone.
+- Accessories, costumes and wings stay shared by everyone.
+- Which style (combat, magic or taming) each specialization belongs to is set per specialization in data.
 - A sub-specialization and its Sovereign can also wear the gear of the specialization they come from.
 - Trainee (Level 1 to 9) has its own starter gear per people.
 - The item tooltip shows the people and the specialization by name.
