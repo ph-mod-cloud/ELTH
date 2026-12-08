@@ -3,6 +3,7 @@
   "namePlaceholder": "PLACEHOLDER_MONSTER_START_L4",
   "level": 4,
   "rank": "normal",
+  "aggressive": true,
   "stats": {
     "hp": 20,
     "attack": 20,

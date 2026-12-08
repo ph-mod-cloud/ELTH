@@ -324,6 +324,21 @@ public class ZoneTests
     }
 
     [Fact]
+    public void AggressiveMonstersAttackNearbyPlayersPassiveOnesWaitToBeHit()
+    {
+        var (zone, c) = StartWith(new RecordingSource(new SpawnInfo(0, 0, 0, 0, 1000, 1000)));
+        using var _z = zone; using var _c = c;
+        var passive = zone.SpawnMonster("start_critter_l1", 3, 0);
+        var aggressive = zone.SpawnMonster("start_critter_l5", -5, 0);
+        var far = zone.SpawnMonster("start_critter_l5", 0, 20);   // outside the aggro range
+
+        RunUntil(zone, c, () => c.Received.OfType<DamageEvent>().Any(d => d.SourceId == aggressive), maxMs: 10000);
+        for (var i = 0; i < 60; i++) zone.Tick();   // 3 s more: enough for any monster to swing
+        c.Net.PollEvents();
+        Assert.DoesNotContain(c.Received.OfType<DamageEvent>(), d => d.SourceId == passive || d.SourceId == far);
+    }
+
+    [Fact]
     public void SpendingSkillPointsRaisesRanksWithinTheLevelGate()
     {
         var source = new RecordingSource(new SpawnInfo(0, 0, 0, 0, 100, 100, UnspentSkillPoints: 5));

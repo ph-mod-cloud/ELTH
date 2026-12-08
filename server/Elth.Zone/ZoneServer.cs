@@ -45,6 +45,7 @@ public sealed class ZoneServer : IDisposable
     public const float MonsterMoveSpeed = 4f;
     public const float MonsterLeashRange = 30f;        // a monster pulled further than this from its spawn resets
     public const float MonsterAttackSeconds = 2f;
+    public const float AggroRange = 8f;                // proposal: an aggressive monster notices a living player this close
     public const float RespawnSeconds = 5f;            // D21 proposal: delay before a dead player comes back
 
     /// <summary>Raised for suspicious input: (characterId, kind). The host writes these to audit_event.</summary>
@@ -325,6 +326,9 @@ public sealed class ZoneServer : IDisposable
             if (CurrentTick >= m.RespawnTick) { m.Hp = m.MaxHp; (m.X, m.Z) = (m.SpawnX, m.SpawnZ); }
             return;
         }
+        if (m.Target is null && m.Def.Aggressive)
+            m.Target = players.Values.Where(p => p.Hp > 0 && Distance(p.X, p.Z, m.X, m.Z) <= AggroRange)
+                .MinBy(p => Distance(p.X, p.Z, m.X, m.Z));
         var t = m.Target;
         if (t is null || t.Hp <= 0 || Distance(t.X, t.Z, m.SpawnX, m.SpawnZ) > MonsterLeashRange)
         {

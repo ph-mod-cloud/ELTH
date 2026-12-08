@@ -53,6 +53,8 @@ public sealed record MonsterDef
     public required MonsterRank Rank { get; init; }
     public required CombatStats Stats { get; init; }
     public string[] Skills { get; init; } = [];
+    /// <summary>Aggressive monsters attack players who come near; the rest only fight back when hit.</summary>
+    public bool Aggressive { get; init; }
 }
 
 public sealed record MonsterSpawn(string MonsterId, int Count, int RespawnSeconds);
