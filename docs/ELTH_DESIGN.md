@@ -36,6 +36,7 @@ The owner approved the plan's direction and clarified the progression structure 
 | D16 | (2026-12-07) **Game title: صحوة ازفيل (Azfel Awakening).** ELTH stays the internal project/code name. | [APPROVED] |
 | D17 | (2026-12-07) **PC game, mouse and keyboard only.** Runs on Windows PCs and handhelds; no gamepad support. | [APPROVED] |
 | D18 | (2026-12-07) **Shared starting city with 3 race districts** (Level 1 to 10: training, kills, quests); at Level 10 the character moves to its race's city; a teleporter takes anyone to any city. | [APPROVED] |
+| D19 | (2026-12-08) **Rarity follows progression:** the starting city has only T1/T2 creatures; dragons are among the rarest, around Level 150, in dungeons. | [APPROVED] |
 
 **How this document reads D5 to D7.** Each companion has three forms. Stage 1 (first form) covers Companion Level 1 to 60. Stage 2 (the owner's "second evolution", the second form) starts at Companion Level 60 and covers levels up to 120. Stage 3 (the "final evolution") starts at Companion Level 120. Companion Level and Evolution Stage stay two separately stored values; the stage sets the companion's level cap, which is the link the owner chose. In older text below, "1st evolution" means the evolution into Stage 2 and "2nd evolution" means the evolution into Stage 3. Details these decisions left open were approved with D8, using the recommended options in section 9.
 

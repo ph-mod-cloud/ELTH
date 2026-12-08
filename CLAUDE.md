@@ -64,7 +64,7 @@ Owner (2026-12-07, verbatim): "عدل المطلوب منك فقط ولا تلم
 
 ## Approved decisions (frozen)
 
-- Project name ELTH; Fantasy MMORPG. (2026-12-07) D16: game title is صحوة ازفيل (Azfel Awakening); ELTH stays the internal project and code name. D17: PC game (Windows PCs and handhelds), mouse and keyboard only, no gamepad. D18: shared starting city with 3 race districts (Level 1 to 10), then each race moves to its own city; a teleporter reaches any city.
+- Project name ELTH; Fantasy MMORPG. (2026-12-07) D16: game title is صحوة ازفيل (Azfel Awakening); ELTH stays the internal project and code name. D17: PC game (Windows PCs and handhelds), mouse and keyboard only, no gamepad. D18: shared starting city with 3 race districts (Level 1 to 10), then each race moves to its own city; a teleporter reaches any city. D19: starting city has only T1/T2 creatures; dragons are among the rarest, around Level 150, in dungeons.
 - Three races equal in total power.
 - Characters start as Trainee.
 - First specialization at Level 10 + JP 10.
