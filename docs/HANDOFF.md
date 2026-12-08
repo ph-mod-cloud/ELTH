@@ -1,7 +1,7 @@
-# ELTH handoff: where the project stands (2026-12-09)
+# Azfel Awakening handoff: where the project stands (2026-12-09)
 
 Read this first if you are a new person or a new Claude session joining the project.
-Owner: Mod. Game title: **صحوة ازفيل (Azfel Awakening)**. Internal code name: **ELTH**.
+Owner: Mod. Game title: **صحوة ازفيل (Azfel Awakening)**. Internal code name: **Azfel Awakening**.
 
 ## 1. What the game is
 
