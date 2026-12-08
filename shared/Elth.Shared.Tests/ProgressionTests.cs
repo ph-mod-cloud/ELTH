@@ -30,6 +30,39 @@ public class ProgressionTests
         Assert.Equal(118, p.UnspentSkillPoints);
     }
 
+    [Fact]
+    public void DeathCostsFivePercentOfNextLevel()
+    {
+        var p = new CharacterProgress(2, 100, 3, 2).ApplyDeathPenalty();
+        var loss = (long)Math.Ceiling(Progression.XpToNext(2) * 0.05);
+        Assert.Equal(new CharacterProgress(2, 100 - loss, 3, 2, 2), p);
+    }
+
+    [Fact]
+    public void DeathBelowTheLossDropsALevel()
+    {
+        var p = new CharacterProgress(3, 4, 0, 4).ApplyDeathPenalty();
+        var loss = (long)Math.Ceiling(Progression.XpToNext(3) * 0.05);
+        Assert.Equal(2, p.Level);
+        Assert.Equal(Progression.XpToNext(2) - (loss - 4), p.Xp);
+        Assert.Equal(4, p.UnspentSkillPoints);
+        Assert.Equal(3, p.HighestLevel);
+    }
+
+    [Fact]
+    public void DeathNeverGoesBelowLevel1() =>
+        Assert.Equal(new CharacterProgress(1, 0, 0, 0, 1), new CharacterProgress(1, 3, 0, 0).ApplyDeathPenalty());
+
+    [Fact]
+    public void RegainingALostLevelGrantsNoSkillPointsAgain()
+    {
+        var p = new CharacterProgress(3, 0, 0, 4).ApplyDeathPenalty();
+        Assert.Equal(2, p.Level);
+        p = p.AddXp(Progression.XpToNext(2) + Progression.XpToNext(3));
+        Assert.Equal(4, p.Level);
+        Assert.Equal(6, p.UnspentSkillPoints);   // only Level 4 is new
+    }
+
     [Fact] public void JpDoesNotTouchLevelOrSkillPoints() =>
         Assert.Equal(CharacterProgress.New with { Jp = 7 }, CharacterProgress.New.AddJp(7));
 

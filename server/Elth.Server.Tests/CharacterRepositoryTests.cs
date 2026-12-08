@@ -168,4 +168,15 @@ public sealed class CharacterRepositoryTests : IAsyncLifetime
     [DbFact]
     public async Task MissingCharacterReturnsNull() =>
         Assert.Null(await Repo.GetAsync(long.MaxValue));
+
+    [DbFact]
+    public async Task HighestLevelSurvivesALevelLostOnDeath()
+    {
+        var id = await CreateAsync();
+        var source = new Elth.Zone.DbCharacterSource(Repo, "zone_01");
+        await source.SaveProgress(id, new Elth.Shared.Formulas.CharacterProgress(4, 0, 0, 6).ApplyDeathPenalty(), new Dictionary<string, int>());
+
+        var spawn = (await source.LoadForAccount(_accountId))!;
+        Assert.Equal((3, 4), (spawn.Level, spawn.HighestLevel));
+    }
 }

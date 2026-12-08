@@ -18,7 +18,7 @@ public sealed class DbCharacterSource(CharacterRepository characters, string zon
         if (await characters.GetAsync(found.Id) is not { } state) return null;
         var c = state.Character;
         return new SpawnInfo(c.Id, c.PosX, c.PosY, c.PosZ, PlaceholderMaxHp, PlaceholderMaxHp, c.CharacterLevel, c.RaceId,
-            c.CharacterXp, c.Jp, c.UnspentSkillPoints, state.Skills.ToDictionary(k => k.SkillId, k => k.SkillLevel));
+            c.CharacterXp, c.Jp, c.UnspentSkillPoints, state.Skills.ToDictionary(k => k.SkillId, k => k.SkillLevel), c.HighestLevel);
     }
 
     /// <summary>Task 28: writes progression and skill ranks; position and class are kept as stored.</summary>
@@ -28,6 +28,7 @@ public sealed class DbCharacterSource(CharacterRepository characters, string zon
         var c = state.Character with
         {
             CharacterLevel = progress.Level, CharacterXp = progress.Xp, Jp = progress.Jp, UnspentSkillPoints = progress.UnspentSkillPoints,
+            HighestLevel = Math.Max(progress.HighestLevel, progress.Level),
         };
         await characters.SaveAsync(new CharacterState(c, [.. skillLevels.Select(k => new CharacterSkillRecord(k.Key, k.Value))]));
     }

@@ -6,7 +6,7 @@ using LiteNetLib;
 namespace Elth.Zone;
 
 public sealed record SpawnInfo(long CharacterId, float X, float Y, float Z, int Hp, int MaxHp, int Level = 1, string RaceId = "race_a",
-    long Xp = 0, int Jp = 0, int UnspentSkillPoints = 0, IReadOnlyDictionary<string, int>? SkillLevels = null);
+    long Xp = 0, int Jp = 0, int UnspentSkillPoints = 0, IReadOnlyDictionary<string, int>? SkillLevels = null, int HighestLevel = 0);
 
 /// <summary>Loads the character an account plays in this zone. Null means "no character here".</summary>
 public interface ICharacterSource
@@ -45,6 +45,7 @@ public sealed class ZoneServer : IDisposable
     public const float MonsterMoveSpeed = 4f;
     public const float MonsterLeashRange = 30f;        // a monster pulled further than this from its spawn resets
     public const float MonsterAttackSeconds = 2f;
+    public const float RespawnSeconds = 5f;            // D21 proposal: delay before a dead player comes back
 
     /// <summary>Raised for suspicious input: (characterId, kind). The host writes these to audit_event.</summary>
     public event Action<long, string>? Anomaly;
@@ -59,12 +60,12 @@ public sealed class ZoneServer : IDisposable
         public readonly Queue<MoveInput> Inputs = new();
         public uint LastProcessedSeq;
         public int InputsThisTick;
-        public CharacterProgress Progress = new(spawn.Level, spawn.Xp, spawn.Jp, spawn.UnspentSkillPoints);
+        public CharacterProgress Progress = new(spawn.Level, spawn.Xp, spawn.Jp, spawn.UnspentSkillPoints, spawn.HighestLevel);
         public int Level => Progress.Level;
         public readonly Dictionary<string, int> SkillLevels = new(spawn.SkillLevels ?? new Dictionary<string, int>());
         public Task SaveChain = Task.CompletedTask;
         public string RaceId = spawn.RaceId;
-        public uint GcdReadyTick;
+        public uint GcdReadyTick, RespawnTick;
         public readonly Dictionary<string, uint> SkillReadyTick = [];
     }
 
@@ -143,7 +144,7 @@ public sealed class ZoneServer : IDisposable
     {
         net.PollEvents();
         FinishHandshakes();
-        foreach (var p in players.Values) { Move(p); p.InputsThisTick = 0; }
+        foreach (var p in players.Values) { Respawn(p); Move(p); p.InputsThisTick = 0; }
         foreach (var m in monsters.Values) MonsterAct(m);
         CurrentTick++;
         Broadcast();
@@ -214,6 +215,7 @@ public sealed class ZoneServer : IDisposable
     {
         // One queued input per tick, the same step the client predicts with; no input means no movement.
         if (!p.Inputs.TryDequeue(out var m)) return;
+        if (p.Hp <= 0) { p.LastProcessedSeq = m.Seq; return; }   // the dead do not move; the client snaps back
         var (oldX, oldZ) = (p.X, p.Z);
         (p.X, p.Z) = Movement.Step(p.X, p.Z, m.DirX, m.DirZ);
         // Teleport check: no code path may move a player further than one tick of max speed.
@@ -342,8 +344,29 @@ public sealed class ZoneServer : IDisposable
         if (CurrentTick < m.NextAttackTick) return;
         m.NextAttackTick = CurrentTick + Ticks(MonsterAttackSeconds);
         var amount = (int)MonsterRanks.Scale(MonsterRanks.BaseHitDamage(m.Def.Level), m.Def.Rank);
-        t.Hp = Math.Max(0, t.Hp - amount); // shortcut: a player at 0 HP stays down; death and respawn come later
+        t.Hp = Math.Max(0, t.Hp - amount);
         SendNear(t.X, t.Z, new DamageEvent(CurrentTick, m.EntityId, t.EntityId, amount, false));
+        if (t.Hp == 0) Die(t);
+    }
+
+    /// <summary>D21: death costs XP (may drop a level) and removes all buffs (none exist yet). Skill ranks and SP stay.</summary>
+    void Die(Player p)
+    {
+        p.Progress = p.Progress.ApplyDeathPenalty();
+        p.RespawnTick = CurrentTick + Ticks(RespawnSeconds);
+        SendProgress(p);
+        Save(p);
+    }
+
+    /// <summary>
+    /// D21: brings a dead player back with full HP at the respawn point.
+    /// shortcut: the zone origin until the starting city and its messenger (registered respawn city) exist.
+    /// </summary>
+    void Respawn(Player p)
+    {
+        if (p.Hp > 0 || CurrentTick < p.RespawnTick) return;
+        p.Hp = p.MaxHp;
+        (p.X, p.Y, p.Z) = (0, 0, 0);
     }
 
     static uint Ticks(float seconds) => (uint)MathF.Ceiling(seconds * TickRate);

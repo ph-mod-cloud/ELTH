@@ -278,6 +278,36 @@ public class ZoneTests
     }
 
     [Fact]
+    public void DeathCostsXpThenRespawnsWithFullHpAtTheRespawnPoint()
+    {
+        // D21: 10 HP dies to one ember_imp hit; Level 2 with 5 XP is below the 5% loss, so it drops to Level 1.
+        var source = new RecordingSource(new SpawnInfo(0, 4, 0, 0, 10, 10, Level: 2, Xp: 5, UnspentSkillPoints: 2));
+        var (zone, c) = StartWith(source);
+        using var _z = zone; using var _c = c;
+        var imp = zone.SpawnMonster("ember_imp", 5, 0);
+        var me = c.Received.OfType<HandshakeResult>().Single().PlayerEntityId;
+        c.Send(new SkillIntent(1, "race_a_trainee_strike", imp));   // pull it; one hit cannot kill a Level 12 monster
+
+        RunUntil(zone, c, () => c.Received.OfType<ProgressUpdate>().Count() >= 2, maxMs: 30000);
+        var died = c.Received.OfType<ProgressUpdate>().Last();
+        var expected = new Elth.Shared.Formulas.CharacterProgress(2, 5, 0, 2).ApplyDeathPenalty();
+        Assert.Equal(new ProgressUpdate(1, expected.Xp, 0, 2), died);   // Skill Points are kept
+
+        EntityState Self() => c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == me);
+
+        // Dead: movement is acknowledged but ignored.
+        for (uint seq = 1; seq <= 5; seq++) c.Send(new MoveInput(seq, 1, 0));
+        RunUntil(zone, c, () => c.Received.OfType<EntitySnapshot>().Last().LastProcessedInputSeq == 5);
+        Assert.Equal((0, 4f), (Self().Hp, Self().X));
+
+        // Back after the respawn delay at the respawn point (the origin for now) with full HP.
+        RunUntil(zone, c, () => Self().Hp == 10, maxMs: 30000);
+        Assert.Equal(0f, Self().X);
+        zone.PendingSaves.Wait();
+        Assert.Equal(expected, source.Saves.Last().Progress);
+    }
+
+    [Fact]
     public void SpendingSkillPointsRaisesRanksWithinTheLevelGate()
     {
         var source = new RecordingSource(new SpawnInfo(0, 0, 0, 0, 100, 100, UnspentSkillPoints: 5));

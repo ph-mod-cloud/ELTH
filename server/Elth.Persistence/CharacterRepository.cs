@@ -18,7 +18,8 @@ public sealed record CharacterRecord(
     float PosY,
     float PosZ,
     long Gold,
-    DateTimeOffset CreatedAt);
+    DateTimeOffset CreatedAt,
+    int HighestLevel = 1);
 
 /// <summary>Row of the <c>character_skill</c> table.</summary>
 public sealed record CharacterSkillRecord(string SkillId, int SkillLevel);
@@ -33,7 +34,7 @@ public sealed class CharacterRepository(NpgsqlDataSource db)
 {
     private const string Columns =
         "id, account_id, name, race_id, class_id, character_level, character_xp, jp, unspent_skill_points, " +
-        "zone_id, pos_x, pos_y, pos_z, gold, created_at";
+        "zone_id, pos_x, pos_y, pos_z, gold, created_at, highest_level";
 
     public async Task<long> CreateAsync(NewCharacter c, CancellationToken ct = default)
     {
@@ -63,7 +64,7 @@ public sealed class CharacterRepository(NpgsqlDataSource db)
         r.GetInt64(0), r.GetInt64(1), r.GetString(2), r.GetString(3), r.GetString(4),
         r.GetInt32(5), r.GetInt64(6), r.GetInt32(7), r.GetInt32(8),
         r.GetString(9), r.GetFloat(10), r.GetFloat(11), r.GetFloat(12),
-        r.GetInt64(13), r.GetFieldValue<DateTimeOffset>(14));
+        r.GetInt64(13), r.GetFieldValue<DateTimeOffset>(14), r.GetInt32(15));
 
     public async Task<CharacterState?> GetAsync(long id, CancellationToken ct = default)
     {
@@ -104,7 +105,7 @@ public sealed class CharacterRepository(NpgsqlDataSource db)
 
         await using (var cmd = new NpgsqlCommand(
             "UPDATE \"character\" SET class_id = $2, character_level = $3, character_xp = $4, jp = $5, " +
-            "unspent_skill_points = $6, zone_id = $7, pos_x = $8, pos_y = $9, pos_z = $10 WHERE id = $1", conn, tx))
+            "unspent_skill_points = $6, zone_id = $7, pos_x = $8, pos_y = $9, pos_z = $10, highest_level = $11 WHERE id = $1", conn, tx))
         {
             cmd.Parameters.Add(new() { Value = c.Id });
             cmd.Parameters.Add(new() { Value = c.ClassId });
@@ -116,6 +117,7 @@ public sealed class CharacterRepository(NpgsqlDataSource db)
             cmd.Parameters.Add(new() { Value = c.PosX });
             cmd.Parameters.Add(new() { Value = c.PosY });
             cmd.Parameters.Add(new() { Value = c.PosZ });
+            cmd.Parameters.Add(new() { Value = c.HighestLevel });
             if (await cmd.ExecuteNonQueryAsync(ct) != 1)
                 throw new InvalidOperationException($"Character {c.Id} does not exist.");
         }
