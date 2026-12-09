@@ -58,6 +58,9 @@ public partial class Main : Node3D
     private Label _status = null!, _hud = null!;
     private Control _loginPanel = null!;
     private Camera3D _camera = null!;
+    // Right mouse drag orbits the camera around the player; defaults give the old fixed (0, 9, 9) offset.
+    private float _camYaw, _camPitch = Mathf.Pi / 4;
+    private const float CamDistance = 12.7279f;   // length of (0, 9, 9)
 
     private sealed class Avatar(Node3D node, bool local, EntityKind kind, Label3D label, Node3D hpFill)
     {
@@ -468,7 +471,8 @@ public partial class Main : Node3D
             {
                 var p = _prevPredicted.Lerp(_currPredicted, alpha);
                 a.Node.Position = new Vector3(p.X, a.Node.Position.Y, p.Y) + _renderError;
-                _camera.Position = a.Node.Position + new Vector3(0, 9, 9);
+                var flat = CamDistance * Mathf.Cos(_camPitch);
+                _camera.Position = a.Node.Position + new Vector3(flat * Mathf.Sin(_camYaw), CamDistance * Mathf.Sin(_camPitch), flat * Mathf.Cos(_camYaw));
                 _camera.LookAt(a.Node.Position);
             }
             else
@@ -487,7 +491,12 @@ public partial class Main : Node3D
     public override void _UnhandledInput(InputEvent e)
     {
         if (!_inZone) return;
-        if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } click)
+        if (e is InputEventMouseMotion motion && (motion.ButtonMask & MouseButtonMask.Right) != 0)
+        {
+            _camYaw -= motion.Relative.X * 0.005f;
+            _camPitch = Mathf.Clamp(_camPitch + motion.Relative.Y * 0.005f, Mathf.DegToRad(10), Mathf.DegToRad(80));
+        }
+        else if (e is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } click)
         {
             _targetId = PickMonster(click.Position);
             _autoAttack = _targetId != 0 && click.DoubleClick;
