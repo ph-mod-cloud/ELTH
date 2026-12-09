@@ -205,6 +205,7 @@ public sealed class ZoneServer : IDisposable
             Send(peer, new HandshakeResult(true, player.EntityId, ""));
             SendProgress(player);
             SendSkills(player);
+            foreach (var m in monsters.Values) Send(peer, new MonsterInfo(m.EntityId, m.Def.NamePlaceholder, m.Def.Level));
         }
     }
 

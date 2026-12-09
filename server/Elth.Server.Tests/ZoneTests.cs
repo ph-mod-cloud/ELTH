@@ -196,6 +196,7 @@ public class ZoneTests
         RunUntil(zone, c, () => c.Received.OfType<EntitySnapshot>().Any(s => s.Entities.Any(e => e.Id == imp)));
         Assert.Equal(EntityKind.Monster, c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == imp).Kind);
         Assert.Equal(EntityKind.Player, c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == me).Kind);
+        Assert.Contains(c.Received.OfType<MonsterInfo>(), i => i.EntityId == imp && i.Level > 0 && i.Name.Length > 0);   // target frame data
         var maxHp = c.Received.OfType<EntitySnapshot>().Last().Entities.Single(e => e.Id == imp).MaxHp;
 
         uint seq = 0;

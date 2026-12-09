@@ -48,6 +48,9 @@ public partial class Main : Node3D
     private uint _targetId;
     private bool _autoAttack;
     private double _nextAutoAttack;
+    private int? _queuedSkill;   // a number key pressed with a target: cast it at the next chance, then keep auto-attacking
+    private readonly Dictionary<uint, (string Name, int Level)> _monsterInfo = [];
+    private RichTextLabel _targetFrame = null!;
     private uint _intentSeq;
     private ProgressUpdate _progress = new(1, 0, 0, 0);
     private readonly List<(string Id, int Rank)> _skills = new();
@@ -164,7 +167,7 @@ public partial class Main : Node3D
         };
         var label = new Label3D
         {
-            Text = local ? "You" : monster ? $"Monster {id}" : $"Player {id}",
+            Text = local ? "You" : monster ? (_monsterInfo.TryGetValue(id, out var info) ? info.Name : $"Monster {id}") : $"Player {id}",
             Position = new Vector3(0, 2.5f, 0),
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled,
             FontSize = 48,
@@ -205,6 +208,13 @@ public partial class Main : Node3D
 
         _hud = new Label { Position = new Vector2(12, 8) };
         layer.AddChild(_hud);
+
+        // Target frame: name, level and HP of the selected monster, top center.
+        _targetFrame = new RichTextLabel { BbcodeEnabled = true, FitContent = true, ScrollActive = false, MouseFilter = Control.MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(320, 0) };
+        _targetFrame.AddThemeFontSizeOverride("normal_font_size", 20);
+        _targetFrame.SetAnchorsPreset(Control.LayoutPreset.CenterTop);
+        _targetFrame.Position += new Vector2(-160, 8);
+        layer.AddChild(_targetFrame);
 
         _hotbar = new HBoxContainer();
         _hotbar.SetAnchorsPreset(Control.LayoutPreset.CenterBottom);
@@ -368,6 +378,10 @@ public partial class Main : Node3D
                 _progress = p;
                 RebuildHotbar();
                 break;
+            case MonsterInfo info:
+                _monsterInfo[info.EntityId] = (info.Name.Replace("PLACEHOLDER_", ""), info.Level);
+                if (_avatars.TryGetValue(info.EntityId, out var named)) named.Label.Text = _monsterInfo[info.EntityId].Name;
+                break;
             case SkillRankUpdate u:
                 var i = _skills.FindIndex(k => k.Id == u.SkillId);
                 if (i >= 0) _skills[i] = (u.SkillId, u.SkillLevel); else _skills.Add((u.SkillId, u.SkillLevel));
@@ -393,7 +407,7 @@ public partial class Main : Node3D
             avatar.Hp = e.Hp;
             avatar.MaxHp = e.MaxHp;
             avatar.HpFill.Scale = new Vector3(e.MaxHp > 0 ? Mathf.Max(0.001f, (float)e.Hp / e.MaxHp) : 0, 1, 1);
-            avatar.Label.Modulate = e.Id == _targetId ? new Color(1, 0.9f, 0.2f) : Colors.White;
+            avatar.Label.Modulate = e.Id == _targetId ? new Color(0.3f, 0.6f, 1f) : Colors.White;   // selected target: blue name
 
             if (local)
             {
@@ -450,6 +464,7 @@ public partial class Main : Node3D
                 {
                     _autoAttack = false;   // moving by hand or dying cancels auto-attack
                     _moveTarget = null;
+                    _queuedSkill = null;
                 }
                 else if (_autoAttack) dir = AutoAttack();
                 else if (_moveTarget is { } goal) dir = WalkTo(goal);
@@ -461,6 +476,7 @@ public partial class Main : Node3D
         }
 
         _hud.Text = _inZone ? HudText() : "";
+        _targetFrame.Text = _inZone ? TargetFrameText() : "";   // bbcode
 
         HandleDevAutomation();
     }
@@ -506,12 +522,18 @@ public partial class Main : Node3D
         {
             _targetId = PickMonster(click.Position);
             _autoAttack = _targetId != 0 && click.DoubleClick;
+            _queuedSkill = null;
             _moveTarget = _targetId == 0 ? GroundPoint(click.Position) : null;
             _nextAutoAttack = 0;
         }
         else if (e is InputEventKey { Pressed: true, Echo: false } key && key.Keycode is >= Key.Key1 and <= Key.Key3)
         {
-            UseSkill((int)(key.Keycode - Key.Key1));
+            var slot = (int)(key.Keycode - Key.Key1);
+            if (_targetId != 0 && slot < _skills.Count)
+            {
+                (_queuedSkill, _autoAttack, _nextAutoAttack, _moveTarget) = (slot, true, 0, null);
+            }
+            else UseSkill(slot);
         }
     }
 
@@ -583,7 +605,8 @@ public partial class Main : Node3D
         if (_clock >= _nextAutoAttack)
         {
             _nextAutoAttack = _clock + AutoAttackInterval;
-            UseSkill(0);
+            UseSkill(_queuedSkill ?? 0);
+            _queuedSkill = null;
         }
         return Vector2.Zero;
     }
@@ -623,6 +646,14 @@ public partial class Main : Node3D
         tween.TweenProperty(text, "position:y", text.Position.Y + 1.5f, 1.0);
         tween.Parallel().TweenProperty(text, "modulate:a", 0f, 1.0);
         tween.TweenCallback(Callable.From(text.QueueFree));
+    }
+
+    private string TargetFrameText()
+    {
+        if (!_avatars.TryGetValue(_targetId, out var t)) return "";
+        var (name, level) = _monsterInfo.GetValueOrDefault(_targetId, ($"Monster {_targetId}", 0));
+        var lv = Mathf.Abs(level - _progress.Level) >= 20 ? $"[color=red]Lv {level}[/color]" : $"Lv {level}";   // 20+ level gap: red
+        return $"[center]{name}   {lv}\nHP {t.Hp} / {t.MaxHp}[/center]";
     }
 
     private string HudText()

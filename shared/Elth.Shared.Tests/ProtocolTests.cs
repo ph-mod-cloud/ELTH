@@ -14,6 +14,7 @@ public class ProtocolTests
         new SpendSkillPoint(8, "race_a_trainee_strike"),
         new ProgressUpdate(12, 3400, 15, 4),
         new SkillRankUpdate("race_a_trainee_strike", 3),
+        new MonsterInfo(2002, "PLACEHOLDER_Ember Imp", 4),
     ];
 
     [Theory, MemberData(nameof(Messages))]

@@ -10,7 +10,7 @@ public enum MessageType : byte
     // client -> server (intent)
     Handshake = 1, MoveInput = 2, SkillIntent = 3, SpendSkillPoint = 4,
     // server -> client (results)
-    HandshakeResult = 64, EntitySnapshot = 65, DamageEvent = 66, SkillRejected = 67, ProgressUpdate = 68, SkillRankUpdate = 69,
+    HandshakeResult = 64, EntitySnapshot = 65, DamageEvent = 66, SkillRejected = 67, ProgressUpdate = 68, SkillRankUpdate = 69, MonsterInfo = 70,
 }
 
 public interface IMessage { MessageType Type { get; } }
@@ -59,11 +59,15 @@ public sealed record ProgressUpdate(int Level, long Xp, int Jp, int UnspentSkill
 public sealed record SkillRankUpdate(string SkillId, int SkillLevel) : IServerMessage
 { public MessageType Type => MessageType.SkillRankUpdate; }
 
+/// <summary>A monster's name and level, sent once per monster when a player joins, for the target frame.</summary>
+public sealed record MonsterInfo(uint EntityId, string Name, int Level) : IServerMessage
+{ public MessageType Type => MessageType.MonsterInfo; }
+
 public sealed class ProtocolException(string message) : Exception(message);
 
 public static class Protocol
 {
-    public const ushort Version = 2;   // 2: EntityState.Kind
+    public const ushort Version = 3;   // 2: EntityState.Kind, 3: MonsterInfo
     public const int MaxStringBytes = 2048;       // JWTs fit; bounds what a client can make the server allocate
     public const int MaxSnapshotEntities = 1024;
 
@@ -88,6 +92,7 @@ public static class Protocol
             case SpendSkillPoint s: w.Write(s.Seq); WriteString(w, s.SkillId); break;
             case ProgressUpdate u: w.Write(u.Level); w.Write(u.Xp); w.Write(u.Jp); w.Write(u.UnspentSkillPoints); break;
             case SkillRankUpdate u: WriteString(w, u.SkillId); w.Write(u.SkillLevel); break;
+            case MonsterInfo i: w.Write(i.EntityId); WriteString(w, i.Name); w.Write(i.Level); break;
             default: throw new ProtocolException($"unknown message {m.GetType().Name}");
         }
         return ms.ToArray();
@@ -118,6 +123,7 @@ public static class Protocol
                 MessageType.SpendSkillPoint => new SpendSkillPoint(r.ReadUInt32(), ReadString(r)),
                 MessageType.ProgressUpdate => new ProgressUpdate(r.ReadInt32(), r.ReadInt64(), r.ReadInt32(), r.ReadInt32()),
                 MessageType.SkillRankUpdate => new SkillRankUpdate(ReadString(r), r.ReadInt32()),
+                MessageType.MonsterInfo => new MonsterInfo(r.ReadUInt32(), ReadString(r), r.ReadInt32()),
                 var t => throw new ProtocolException($"unknown message type {(byte)t}"),
             };
             if (r.BaseStream.Position != data.Length) throw new ProtocolException("trailing bytes");
