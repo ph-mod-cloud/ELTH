@@ -445,7 +445,10 @@ public partial class Main : Node3D
         if (Input.IsKeyPressed(Key.S) || Input.IsKeyPressed(Key.Down)) d.Y += 1;
         if (Input.IsKeyPressed(Key.A) || Input.IsKeyPressed(Key.Left)) d.X -= 1;
         if (Input.IsKeyPressed(Key.D) || Input.IsKeyPressed(Key.Right)) d.X += 1;
-        return d.LengthSquared() > 1 ? d.Normalized() : d;
+        if (d.LengthSquared() > 1) d = d.Normalized();
+        // Keys move relative to the camera: W is away from the camera, D is the camera's right.
+        var (sin, cos) = (Mathf.Sin(_camYaw), Mathf.Cos(_camYaw));
+        return new Vector2(d.X * cos + d.Y * sin, -d.X * sin + d.Y * cos);
     }
 
     public override void _Process(double delta)
