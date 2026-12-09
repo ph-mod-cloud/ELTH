@@ -60,6 +60,8 @@ public partial class Main : Node3D
     private Camera3D _camera = null!;
     // Right mouse drag orbits the camera around the player; defaults give the old fixed (0, 9, 9) offset.
     private float _camYaw, _camPitch = Mathf.Pi / 4;
+    // Left click on the ground walks there; keys, a monster click or arriving clear it.
+    private Vector2? _moveTarget;
     private const float CamDistance = 12.7279f;   // length of (0, 9, 9)
 
     private sealed class Avatar(Node3D node, bool local, EntityKind kind, Label3D label, Node3D hpFill)
@@ -445,8 +447,12 @@ public partial class Main : Node3D
                 _tickAccumulator -= Movement.TickSeconds;
                 var dir = ReadDirection();
                 if (dir != Vector2.Zero || (_avatars.TryGetValue(_myEntityId, out var self) && self.Hp <= 0))
+                {
                     _autoAttack = false;   // moving by hand or dying cancels auto-attack
+                    _moveTarget = null;
+                }
                 else if (_autoAttack) dir = AutoAttack();
+                else if (_moveTarget is { } goal) dir = WalkTo(goal);
                 _prevPredicted = new Vector2(_prediction.X, _prediction.Z);
                 Send(_prediction.Apply(dir.X, dir.Y), DeliveryMethod.Sequenced);
                 _currPredicted = new Vector2(_prediction.X, _prediction.Z);
@@ -500,6 +506,7 @@ public partial class Main : Node3D
         {
             _targetId = PickMonster(click.Position);
             _autoAttack = _targetId != 0 && click.DoubleClick;
+            _moveTarget = _targetId == 0 ? GroundPoint(click.Position) : null;
             _nextAutoAttack = 0;
         }
         else if (e is InputEventKey { Pressed: true, Echo: false } key && key.Keycode is >= Key.Key1 and <= Key.Key3)
@@ -545,6 +552,25 @@ public partial class Main : Node3D
     }
 
     /// <summary>Auto-attack: walk towards the target while far, otherwise use the first hotbar skill once a second.</summary>
+    /// <summary>Where the cursor ray meets the ground plane under the player; null when it points at the sky.</summary>
+    private Vector2? GroundPoint(Vector2 mouse)
+    {
+        var y = _avatars.TryGetValue(_myEntityId, out var me) ? me.Node.Position.Y : 0f;
+        var origin = _camera.ProjectRayOrigin(mouse);
+        var ray = _camera.ProjectRayNormal(mouse);
+        if (ray.Y >= -0.001f) return null;
+        var hit = origin + ray * ((y - origin.Y) / ray.Y);
+        return new Vector2(hit.X, hit.Z);
+    }
+
+    private Vector2 WalkTo(Vector2 goal)
+    {
+        var offset = goal - new Vector2(_prediction.X, _prediction.Z);
+        if (offset.Length() > 0.3f) return offset.Normalized();
+        _moveTarget = null;
+        return Vector2.Zero;
+    }
+
     private Vector2 AutoAttack()
     {
         if (!_avatars.TryGetValue(_targetId, out var target) || !_avatars.TryGetValue(_myEntityId, out var me))
