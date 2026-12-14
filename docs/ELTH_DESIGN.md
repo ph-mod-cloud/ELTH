@@ -47,6 +47,7 @@ The owner approved the plan's direction and clarified the progression structure 
 | D27 | (2026-12-09) **First slice scope:** Serafel only; turtle + tiger; Serafel starting square and its road only; two monster types (passive Lv1-3, aggressive Lv4-5). | [APPROVED] |
 | D28 | (2026-12-14) **Riding unlocks at Companion Level 120:** a rideable companion gains its riding skill at Companion Level 120 (Stage 3). | [APPROVED] |
 | D29 | (2026-12-14) **Slice starter cards:** in the first slice every character starts with 3 empty taming cards per T1 species in the bag (no vendor); the player still has to tame with them (D12). The full game keeps D23: T1 cards from main-city merchants, all others drop by rarity. | [APPROVED] |
+| D30 | (2026-12-14) **Balance Audit CI mode:** the audit tool runs in report-only mode during CI; the CI step **must never fail the build**. | [APPROVED] |
 
 **How this document reads D5 to D7.** Each companion has three forms. Stage 1 (first form) covers Companion Level 1 to 60. Stage 2 (the owner's "second evolution", the second form) starts at Companion Level 60 and covers levels up to 120. Stage 3 (the "final evolution") starts at Companion Level 120. Companion Level and Evolution Stage stay two separately stored values; the stage sets the companion's level cap, which is the link the owner chose. In older text below, "1st evolution" means the evolution into Stage 2 and "2nd evolution" means the evolution into Stage 3. Details these decisions left open were approved with D8, using the recommended options in section 9.
 

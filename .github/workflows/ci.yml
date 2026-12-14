@@ -16,3 +16,4 @@ jobs:
       - run: dotnet build
       - run: dotnet test --no-build
       - run: dotnet run --project tools/Elth.DataValidator
+      - run: dotnet run --project tools/Elth.BalanceAudit data
