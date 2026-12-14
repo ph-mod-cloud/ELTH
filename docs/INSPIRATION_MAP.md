@@ -70,7 +70,7 @@ Every sub-specialization has a Sovereign version at Level 150 (D4). Each special
 | Unit skill | One aura per species that buffs the companion and its owner while summoned; counts toward the passive caps. |
 | Pocket bonus | A small owner stat bonus while the companion is in the loadout: unlocks at Companion Level 40, grows at 90; at most +5% per stat. |
 | Companion gear | Weapon and armor slots by companion style (physical, magic, ranged); gems allowed. |
-| Mounts | Selected species gain "ride" at Companion Level 100. |
+| Mounts | Selected species gain "ride" at Companion Level 120 (D28). |
 | Care farm | A one-use farm card (3 or 7 days) levels a left companion over time; never above the owner's level or the stage cap. |
 | Guild | Creation fee 100,000 gold (sink); guild chat. |
 | Guild dungeons | Two copies per siege dungeon; one weekly siege window; owner guild sets a tax of 0 to 10%; anyone may enter. |
